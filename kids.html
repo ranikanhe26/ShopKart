@@ -1,0 +1,3340 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopKart - Kids Collection</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f3f3;
+            color: #111;
+        }
+
+        /* =====================================================
+                           NAVBAR
+        ===================================================== */
+
+        .top-navbar {
+            background: #131921;
+            color: white;
+            min-height: 70px;
+
+            display: grid;
+            grid-template-columns: 1fr minmax(350px, 650px) 1fr;
+
+            align-items: center;
+
+            gap: 30px;
+            padding: 10px 25px;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand-logo {
+            justify-self: start;
+
+            font-size: 28px;
+            font-weight: bold;
+
+            color: white;
+            cursor: pointer;
+        }
+
+        .brand-logo span {
+            color: #ff9900;
+        }
+
+
+        /* SEARCH */
+
+        .search-area {
+            width: 100%;
+            height: 42px;
+
+            display: flex;
+            justify-self: center;
+        }
+
+        .search-area input {
+            width: 100%;
+
+            border: none;
+            outline: none;
+
+            padding: 0 15px;
+
+            font-size: 15px;
+
+            border-radius: 5px 0 0 5px;
+        }
+
+        .search-btn {
+            width: 52px;
+
+            border: none;
+
+            background: #febd69;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            border-radius: 0 5px 5px 0;
+        }
+
+        .search-btn:hover {
+            background: #f3a847;
+        }
+
+
+        /* RIGHT NAV */
+
+        .nav-right {
+            justify-self: end;
+
+            display: flex;
+            align-items: center;
+
+            gap: 12px;
+
+            white-space: nowrap;
+        }
+
+        .nav-link-box {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 8px;
+            cursor: pointer;
+        }
+
+        .nav-link-box:hover {
+            border: 1px solid white;
+            border-radius: 3px;
+            color: white;
+        }
+
+        .nav-link-box i {
+            margin-right: 5px;
+        }
+
+
+        /* CART */
+
+        .cart-nav {
+            color: white;
+
+            display: flex;
+            align-items: center;
+
+            gap: 6px;
+
+            cursor: pointer;
+
+            padding: 10px 8px;
+        }
+
+        .cart-nav:hover {
+            border: 1px solid white;
+
+            border-radius: 3px;
+        }
+
+        .cart-nav i {
+            font-size: 24px;
+        }
+
+        .cart-text {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .cart-count {
+            background: #ff9900;
+
+            color: #111;
+
+            min-width: 20px;
+            height: 20px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* =====================================================
+                           PAGE HEADER
+        ===================================================== */
+
+        .page-header {
+            background: white;
+            text-align: center;
+            padding: 35px 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .page-header h1 {
+            margin: 0 0 10px;
+            font-size: 34px;
+            font-weight: 800;
+        }
+
+        .page-header p {
+            margin: 0;
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* =====================================================
+                           PRODUCTS
+        ===================================================== */
+
+        .products-section {
+            max-width: 1400px;
+            margin: auto;
+            padding: 35px 25px;
+        }
+
+        .products-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .products-heading h2 {
+            margin: 0;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        .product-count {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        /* =====================================================
+                           PRODUCT CARD
+        ===================================================== */
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            border: 1px solid #ddd;
+            transition: .25s;
+            height: 100%;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, .12);
+        }
+
+        .product-image {
+            height: 240px;
+            width: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .like-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+            cursor: pointer;
+            font-size: 18px;
+            z-index: 2;
+        }
+
+        .like-btn.liked {
+            color: #e63946 !important;
+        }
+
+        .like-btn.liked i {
+            color: #e63946 !important;
+        }
+
+        .product-info {
+            padding: 16px;
+        }
+
+        .product-info h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin: 0 0 8px;
+            min-height: 42px;
+        }
+
+        .product-category {
+            display: inline-block;
+            background: #f1f1f1;
+            color: #555;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 21px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 12px;
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .add-cart-btn,
+        .details-btn {
+            flex: 1;
+            border: none;
+            padding: 10px 6px;
+            border-radius: 5px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .add-cart-btn {
+            background: #ffd814;
+            color: #111;
+        }
+
+        .add-cart-btn:hover {
+            background: #f7ca00;
+        }
+
+        .details-btn {
+            background: #e7e9ec;
+            color: #111;
+        }
+
+        .details-btn:hover {
+            background: #d5d9d9;
+        }
+        
+        .old-price {
+    color: #777;
+    text-decoration: line-through;
+    font-size: 14px;
+    margin-left: 8px;
+}
+
+.discount {
+    color: #008000;
+    font-size: 14px;
+    margin-left: 6px;
+    font-weight: 600;
+}
+        /* =====================================================
+                           INFO SECTION
+        ===================================================== */
+
+        .info-section {
+            background: white;
+            padding: 55px 25px;
+            border-top: 1px solid #ddd;
+        }
+
+        .info-container {
+            max-width: 1200px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .info-container h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .info-intro {
+            max-width: 850px;
+            margin: 0 auto 35px;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .info-features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .info-box {
+            padding: 25px 18px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fafafa;
+            transition: .2s;
+        }
+
+        .info-box:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .08);
+        }
+
+        .info-icon {
+            width: 55px;
+            height: 55px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: #ffd814;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .info-box h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* =====================================================
+                           BACK TO TOP
+        ===================================================== */
+
+        .back-top {
+            display: block;
+            background: #37475a;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            padding: 15px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .back-top:hover {
+            background: #485769;
+            color: white;
+        }
+
+        /* =====================================================
+                           FOOTER
+        ===================================================== */
+
+        footer {
+            background: #232f3e;
+            color: white;
+            padding: 45px 25px 20px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 35px;
+        }
+
+        footer h4 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        footer p,
+        footer a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        footer a {
+            display: block;
+        }
+
+        footer a:hover {
+            color: #ffd814;
+        }
+
+        .footer-bottom {
+            background: #131a22;
+
+            padding: 25px;
+
+            text-align: center;
+
+            color: #ddd;
+
+            font-size: 13px;
+        }
+
+        .footer-bottom .brand-logo {
+            display: block;
+
+            width: 100%;
+
+            text-align: center;
+
+            margin: 0 auto 10px;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            color: white;
+        }
+
+        .footer-bottom .brand-logo span {
+            color: #ff9900;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+        }
+
+        /* =====================================================
+                           MODAL
+        ===================================================== */
+
+        .modal-product-image {
+            width: 100%;
+            max-height: 350px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        .modal-price {
+            color: #b12704;
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        /* =====================================================
+                           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1100px) {
+
+            .nav-container {
+                grid-template-columns: 180px 1fr 300px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .info-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+
+            .shopkart-navbar {
+                padding: 12px 15px;
+            }
+
+            .nav-container {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .logo {
+                text-align: center;
+            }
+
+            .nav-right {
+                justify-self: center;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .products-section {
+                padding: 25px 15px;
+            }
+
+            .page-header h1 {
+                font-size: 28px;
+            }
+
+            .info-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .nav-right {
+                gap: 3px;
+            }
+
+            .nav-link-box {
+                padding: 8px 6px;
+                font-size: 12px;
+            }
+
+            .cart-nav {
+                padding: 8px 6px;
+            }
+
+            .cart-text {
+                display: none;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 270px;
+            }
+
+            .info-features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            footer {
+                padding: 35px 20px 15px;
+            }
+        }
+
+        /* Proceed to Checkout - Orange Button */
+        .btn-success {
+            background-color: orange !important;
+            border-color: orange !important;
+            color: white !important;
+        }
+
+        .btn-success:hover {
+            background-color: darkorange !important;
+            border-color: darkorange !important;
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <!-- =====================================================
+                         NAVBAR
+===================================================== -->
+
+    <!-- =====================================================
+                         NAVBAR
+===================================================== -->
+
+    <nav class="top-navbar">
+
+        <!-- LOGO -->
+
+        <div class="brand-logo" onclick="window.location.href='index.html'">
+
+            Shop<span>Kart</span>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="search-area">
+
+            <input type="text" id="kidsSearch" placeholder="Search Kids..." onkeydown="handleKidsSearch(event)">
+
+            <button class="search-btn" onclick="searchKids()">
+
+                <i class="fa-solid fa-search"></i>
+
+            </button>
+
+        </div>
+
+
+        <!-- RIGHT NAV -->
+
+        <div class="nav-right">
+
+            <a href="index.html" class="nav-link-box">
+
+                <i class="fa-solid fa-house"></i>
+                Home
+
+            </a>
+
+
+            <a class="nav-link-box" onclick="showKidsWishlist()">
+                <i class="fa-regular fa-heart"></i>
+                Wishlist
+                (<span id="wishlistCount">0</span>)
+            </a>
+
+
+            <div class="cart-nav" onclick="openKidsCart()">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <span class="cart-text">
+                    Cart
+                </span>
+
+                <span class="cart-count" id="cartCount">
+
+                    0
+
+                </span>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================================
+                      PAGE HEADER
+===================================================== -->
+
+    <header class="page-header">
+
+        <h1>
+            Kids Collection
+        </h1>
+
+        <p>
+            Cute fashion, stylish outfits, toys, dolls and fun games for boys and girls.
+        </p>
+
+    </header>
+
+
+    <!-- =====================================================
+                         PRODUCTS
+===================================================== -->
+
+    <section class="products-section">
+
+        <div class="products-heading">
+
+            <h2>
+                Kids Products
+            </h2>
+
+            <div class="product-count">
+                <span id="productCount">20</span> Products
+            </div>
+
+        </div>
+
+        <div id="productGrid" class="product-grid"></div>
+
+    </section>
+
+
+    <!-- =====================================================
+                      INFO SECTION
+===================================================== -->
+
+    <section class="info-section">
+
+        <div class="info-container">
+
+            <h2>
+                Why Shop Kids Products at ShopKart?
+            </h2>
+
+            <p class="info-intro">
+                Discover a fun collection of stylish kids fashion, comfortable
+                outfits, adorable dolls, exciting toys and entertaining games.
+                Shop everything for boys and girls in one place.
+            </p>
+
+            <div class="info-features">
+
+                <!-- GIRLS -->
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-child-dress"></i>
+                    </div>
+
+                    <h4>
+                        Girls Fashion
+                    </h4>
+
+                    <p>
+                        Cute frocks, party dresses, tops, skirts and beautiful
+                        ethnic outfits for girls.
+                    </p>
+
+                </div>
+
+
+                <!-- BOYS -->
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-child"></i>
+                    </div>
+
+                    <h4>
+                        Boys Fashion
+                    </h4>
+
+                    <p>
+                        Trendy T-shirts, shirts, jeans, kurtas and stylish
+                        outfits for boys.
+                    </p>
+
+                </div>
+
+
+                <!-- TOYS -->
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-puzzle-piece"></i>
+                    </div>
+
+                    <h4>
+                        Toys & Dolls
+                    </h4>
+
+                    <p>
+                        Adorable dolls, teddy bears, toy cars, building blocks
+                        and exciting toys for kids.
+                    </p>
+
+                </div>
+
+
+                <!-- GAMES -->
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-gamepad"></i>
+                    </div>
+
+                    <h4>
+                        Games & Fun
+                    </h4>
+
+                    <p>
+                        Educational puzzles, board games, cricket sets and
+                        creative activity kits for children.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                      BACK TO TOP
+===================================================== -->
+
+    <a href="#top" class="back-top">
+        Back to Top ↑
+    </a>
+
+
+    <!-- =====================================================
+                         FOOTER
+===================================================== -->
+
+    <footer class="shopkart-footer">
+
+        <div class="footer-grid">
+
+            <!-- SHOPKART -->
+
+            <div>
+
+                <h4>
+                    ShopKart
+                </h4>
+
+                <p>
+                    Your favourite online shopping destination for
+                    kids fashion, toys, dolls and games.
+                </p>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <div>
+
+                <h4>
+                    Quick Links
+                </h4>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="index.html#categories">
+                    Categories
+                </a>
+
+                <a href="index.html#products">
+                    Popular Products
+                </a>
+
+            </div>
+
+
+            <!-- KIDS -->
+
+            <div>
+
+                <h4>
+                    Kids
+                </h4>
+
+                <a href="#">
+                    Girls Dresses
+                </a>
+
+                <a href="#">
+                    Boys Clothing
+                </a>
+
+                <a href="#">
+                    Dolls & Toys
+                </a>
+
+                <a href="#">
+                    Games
+                </a>
+
+                <a href="#">
+                    Kids Accessories
+                </a>
+
+            </div>
+
+
+            <!-- CUSTOMER SERVICE -->
+
+            <div>
+
+                <h4>
+                    Customer Service
+                </h4>
+
+                <a href="#" onclick="showContact(); return false;">
+                    Contact Us
+                </a>
+
+                <a href="#">
+                    Help Center
+                </a>
+
+                <a href="#">
+                    Returns
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="brand-logo">
+
+                Shop<span>Kart</span>
+
+            </div>
+
+            <p>
+                © 2026 ShopKart. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+                    PRODUCT DETAILS MODAL
+===================================================== -->
+
+    <div class="modal fade" id="detailsModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="detailsTitle">
+                        Product Details
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row g-4">
+
+                        <div class="col-md-6">
+
+                            <img id="detailsImage" class="modal-product-image" src="" alt="Product">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <h3 id="detailsName"></h3>
+
+                            <p id="detailsCategory"></p>
+
+                            <p class="modal-price" id="detailsPrice"></p>
+
+                            <p id="detailsDescription"></p>
+
+                            <button class="btn btn-warning w-100" id="detailsCartBtn">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                    WISHLIST MODAL
+===================================================== -->
+
+    <div class="modal fade" id="wishlistModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        <i class="fa-solid fa-heart"></i>
+                        My Wishlist
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="wishlistItems"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                         CART MODAL
+===================================================== -->
+
+    <div class="modal fade" id="cartModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Shopping Cart
+
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="cartItems"></div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <strong>
+                            Total:
+                        </strong>
+
+                        <strong id="cartTotal" style="font-size:22px;">
+                            ₹0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+
+                    <button class="btn btn-success" onclick="checkoutKidsCart()">
+
+                        <i class="fa-solid fa-credit-card"></i>
+                        Proceed to Checkout
+
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                       CONTACT MODAL
+===================================================== -->
+
+    <div class="modal fade" id="contactModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        Contact Us
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <form onsubmit="sendContact(event)">
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Name
+                            </label>
+
+                            <input type="text" class="form-control" required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Email
+                            </label>
+
+                            <input type="email" class="form-control" required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Message
+                            </label>
+
+                            <textarea class="form-control" rows="4" required>
+                        </textarea>
+
+                        </div>
+
+                        <button type="submit" class="btn btn-warning w-100">
+
+                            Send Message
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                         JAVASCRIPT
+===================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="products.js"></script>
+
+    <script>
+
+        // /* =====================================================
+        //                      KIDS PRODUCTS
+        // ===================================================== */
+
+        // const kidsProducts = [
+
+        //     {
+        //         id: 5001,
+        //         name: "Girls Floral Frock",
+        //         category: "Girls Fashion",
+        //         price: 799,
+        //         image: "https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?auto=format&fit=crop&w=600&q=80",
+        //         description: "Beautiful floral frock designed for girls with a comfortable and stylish fit."
+        //     },
+
+        //     {
+        //         id: 5002,
+        //         name: "Girls Party Dress",
+        //         category: "Girls Fashion",
+        //         price: 999,
+        //         image: "https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=600&q=80",
+        //         description: "Stylish party dress perfect for birthdays, celebrations and special occasions."
+        //     },
+
+        //     {
+        //         id: 5003,
+        //         name: "Girls Top & Skirt Set",
+        //         category: "Girls Fashion",
+        //         price: 749,
+        //         image: "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&w=600&q=80",
+        //         description: "Cute and comfortable top with matching skirt for everyday kids fashion."
+        //     },
+
+        //     {
+        //         id: 5004,
+        //         name: "Girls Denim Jeans",
+        //         category: "Girls Fashion",
+        //         price: 699,
+        //         image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80",
+        //         description: "Comfortable denim jeans with a trendy look for active girls."
+        //     },
+
+        //     {
+        //         id: 5005,
+        //         name: "Girls Ethnic Dress",
+        //         category: "Girls Fashion",
+        //         price: 899,
+        //         image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=600&q=80",
+        //         description: "Traditional ethnic outfit designed beautifully for festive occasions."
+        //     },
+
+        //     {
+        //         id: 5006,
+        //         name: "Boys Cotton T-Shirt",
+        //         category: "Boys Fashion",
+        //         price: 449,
+        //         image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80",
+        //         description: "Soft cotton T-shirt with a comfortable fit for everyday wear."
+        //     },
+
+        //     {
+        //         id: 5007,
+        //         name: "Boys Casual Shirt",
+        //         category: "Boys Fashion",
+        //         price: 599,
+        //         image: "https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=600&q=80",
+        //         description: "Smart casual shirt suitable for school events, outings and family occasions."
+        //     },
+
+        //     {
+        //         id: 5008,
+        //         name: "Boys Slim Fit Jeans",
+        //         category: "Boys Fashion",
+        //         price: 749,
+        //         image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80",
+        //         description: "Trendy slim-fit jeans offering comfort and everyday durability."
+        //     },
+
+        //     {
+        //         id: 5009,
+        //         name: "Boys Kurta Set",
+        //         category: "Boys Fashion",
+        //         price: 849,
+        //         image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80",
+        //         description: "Traditional kurta set perfect for festivals and special family celebrations."
+        //     },
+
+        //     {
+        //         id: 5010,
+        //         name: "Boys Hooded Jacket",
+        //         category: "Boys Fashion",
+        //         price: 899,
+        //         image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?auto=format&fit=crop&w=600&q=80",
+        //         description: "Warm and stylish hooded jacket for cool weather and outdoor activities."
+        //     },
+
+        //     {
+        //         id: 5011,
+        //         name: "Cute Baby Doll",
+        //         category: "Dolls & Toys",
+        //         price: 499,
+        //         image: "https://images.unsplash.com/photo-1594784055417-0b2f7f7c3f0a?auto=format&fit=crop&w=600&q=80",
+        //         description: "Cute doll with beautiful clothes, perfect for imaginative play."
+        //     },
+
+        //     {
+        //         id: 5012,
+        //         name: "Fashion Doll Set",
+        //         category: "Dolls & Toys",
+        //         price: 699,
+        //         image: "https://images.unsplash.com/photo-1563901935883-cb61f4a6f3a2?auto=format&fit=crop&w=600&q=80",
+        //         description: "Fun fashion doll set with colourful accessories and outfits."
+        //     },
+
+        //     {
+        //         id: 5013,
+        //         name: "Soft Teddy Bear",
+        //         category: "Dolls & Toys",
+        //         price: 549,
+        //         image: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=600&q=80",
+        //         description: "Soft and cuddly teddy bear made for hugs and playful moments."
+        //     },
+
+        //     {
+        //         id: 5014,
+        //         name: "Mini Toy Car",
+        //         category: "Toys & Vehicles",
+        //         price: 399,
+        //         image: "https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&w=600&q=80",
+        //         description: "Colourful mini toy car for fun indoor and outdoor play."
+        //     },
+
+        //     {
+        //         id: 5015,
+        //         name: "Remote Control Car",
+        //         category: "Toys & Vehicles",
+        //         price: 899,
+        //         image: "https://images.unsplash.com/photo-1594736797933-d0d7a5f5e9a0?auto=format&fit=crop&w=600&q=80",
+        //         description: "Exciting remote control car with easy controls for kids."
+        //     },
+
+        //     {
+        //         id: 5016,
+        //         name: "Building Blocks Set",
+        //         category: "Educational Toys",
+        //         price: 599,
+        //         image: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=600&q=80",
+        //         description: "Creative building blocks that encourage imagination and problem solving."
+        //     },
+
+        //     {
+        //         id: 5017,
+        //         name: "Educational Puzzle",
+        //         category: "Games",
+        //         price: 349,
+        //         image: "https://images.unsplash.com/photo-1606503153255-59d8b8b8218d?auto=format&fit=crop&w=600&q=80",
+        //         description: "Fun educational puzzle that helps children improve concentration and thinking."
+        //     },
+
+        //     {
+        //         id: 5018,
+        //         name: "Kids Board Game",
+        //         category: "Games",
+        //         price: 499,
+        //         image: "https://images.unsplash.com/photo-1606503156200-7e8e7d6d1f4d?auto=format&fit=crop&w=600&q=80",
+        //         description: "Entertaining family board game for fun and interactive play."
+        //     },
+
+        //     {
+        //         id: 5019,
+        //         name: "Kids Cricket Set",
+        //         category: "Outdoor Games",
+        //         price: 699,
+        //         image: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80",
+        //         description: "Colourful cricket set designed for fun outdoor games."
+        //     },
+
+        //     {
+        //         id: 5020,
+        //         name: "Drawing & Art Kit",
+        //         category: "Creative Toys",
+        //         price: 549,
+        //         image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80",
+        //         description: "Creative art kit with colourful supplies for drawing and artistic activities."
+        //     }
+
+        // ];
+
+
+        /* =====================================================
+                             SHARED WISHLIST
+        ===================================================== */
+
+        let shopkartWishlist =
+            JSON.parse(localStorage.getItem("shopkartWishlist")) || [];
+
+
+        /* =====================================================
+                               SHARED CART
+        ===================================================== */
+
+        let shopkartCart =
+            JSON.parse(localStorage.getItem("shopkartCart")) || [];
+
+
+        /* =====================================================
+                            DISPLAY PRODUCTS
+        ===================================================== */
+
+        function displayKidsProducts(list = kidsProducts) {
+
+            const grid = document.getElementById("productGrid");
+
+            if (!grid) return;
+
+            grid.innerHTML = "";
+
+            list.forEach(product => {
+
+                const liked =
+                    shopkartWishlist.some(
+                        item => item.id === product.id
+                    );
+
+                grid.innerHTML += `
+
+            <div class="product-card">
+
+                <div style="position:relative;">
+
+                    <img
+                        src="${product.image}"
+                        class="product-image"
+                        alt="${product.name}"
+                    >
+
+                    <button
+                        class="like-btn ${liked ? "liked" : ""}"
+                        id="like-${product.id}"
+                        onclick="toggleLike(${product.id})"
+                        type="button">
+
+                        <i class="fa-${liked ? "solid" : "regular"} fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>
+                        ${product.name}
+                    </h3>
+
+                    <span class="product-category">
+                        ${product.category}
+                    </span>
+
+                    
+
+                    <div class="price">
+    <span class="current-price">
+        ₹${product.price.toLocaleString("en-IN")}
+    </span>
+
+    <span class="old-price">
+        ₹${product.oldPrice.toLocaleString("en-IN")}
+    </span>
+
+    <span class="discount">
+        ${Math.round(
+            ((product.oldPrice - product.price) /
+            product.oldPrice) * 100
+        )}% off
+    </span>
+</div>
+                    <div class="product-buttons">
+
+                        <button
+                            class="add-cart-btn"
+                            onclick="addToKidsCart(${product.id})"
+                            type="button">
+
+                            <i class="fa-solid fa-cart-plus"></i>
+                            Add to Cart
+
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showKidsDetails(${product.id})"
+                            type="button">
+
+                            Details
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+            });
+
+            document.getElementById("productCount").textContent =
+                list.length;
+
+            restoreWishlistButtons();
+
+        }
+
+
+        /* =====================================================
+                             TOGGLE LIKE
+        ===================================================== */
+
+        function toggleLike(id) {
+
+            const product =
+                kidsProducts.find(
+                    item => item.id === id
+                );
+
+            if (!product) return;
+
+
+            const index =
+                shopkartWishlist.findIndex(
+                    item => item.id === id
+                );
+
+
+            if (index === -1) {
+
+                shopkartWishlist.push(product);
+
+            } else {
+
+                shopkartWishlist.splice(index, 1);
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartWishlist",
+                JSON.stringify(shopkartWishlist)
+            );
+
+
+            updateWishlistCount();
+
+            restoreWishlistButtons();
+
+        }
+
+
+        /* =====================================================
+                         RESTORE HEART BUTTONS
+        ===================================================== */
+
+        function restoreWishlistButtons() {
+
+            kidsProducts.forEach(product => {
+
+                const button =
+                    document.getElementById(
+                        "like-" + product.id
+                    );
+
+                if (!button) return;
+
+
+                const liked =
+                    shopkartWishlist.some(
+                        item => item.id === product.id
+                    );
+
+
+                if (liked) {
+
+                    button.classList.add("liked");
+
+                    button.innerHTML =
+                        '<i class="fa-solid fa-heart"></i>';
+
+                } else {
+
+                    button.classList.remove("liked");
+
+                    button.innerHTML =
+                        '<i class="fa-regular fa-heart"></i>';
+
+                }
+
+            });
+
+        }
+
+
+        /* =====================================================
+                            WISHLIST COUNT
+        ===================================================== */
+
+        function updateWishlistCount() {
+
+            const count =
+                document.getElementById("wishlistCount");
+
+            if (!count) return;
+
+            count.textContent =
+                shopkartWishlist.length;
+
+        }
+
+
+        /* =====================================================
+                            SHOW WISHLIST
+        ===================================================== */
+
+        function showKidsWishlist() {
+
+            const container =
+                document.getElementById("wishlistItems");
+
+            if (!container) return;
+
+
+            if (shopkartWishlist.length === 0) {
+
+                container.innerHTML = `
+
+            <div class="text-center p-4">
+
+                <i
+                    class="fa-regular fa-heart"
+                    style="font-size:45px;color:#aaa;">
+                </i>
+
+                <h5 class="mt-3">
+                    Your Wishlist is Empty
+                </h5>
+
+                <p class="text-muted">
+                    Add your favourite kids products.
+                </p>
+
+            </div>
+
+        `;
+
+            } else {
+
+                container.innerHTML =
+                    shopkartWishlist.map(product => `
+
+                <div
+                    class="d-flex align-items-center gap-3 border-bottom pb-3 mb-3">
+
+                    <img
+                        src="${product.image}"
+                        style="width:80px;height:80px;object-fit:cover;border-radius:6px;"
+                        alt="${product.name}"
+                    >
+
+                    <div class="flex-grow-1">
+
+                        <h6 class="mb-1">
+                            ${product.name}
+                        </h6>
+
+                        <strong>
+                            ₹${product.price.toLocaleString("en-IN")}
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="btn btn-warning btn-sm"
+                        onclick="addToKidsCart(${product.id})">
+
+                        Add to Cart
+
+                    </button>
+
+                    <button
+                        class="btn btn-sm btn-outline-danger"
+                        onclick="removeFromWishlist(${product.id})">
+
+                        Remove
+
+                    </button>
+
+                </div>
+
+            `).join("");
+
+            }
+
+
+            new bootstrap.Modal(
+                document.getElementById("wishlistModal")
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                        REMOVE FROM WISHLIST
+        ===================================================== */
+
+        function removeFromWishlist(id) {
+
+            shopkartWishlist =
+                shopkartWishlist.filter(
+                    product => product.id !== id
+                );
+
+
+            localStorage.setItem(
+                "shopkartWishlist",
+                JSON.stringify(shopkartWishlist)
+            );
+
+
+            updateWishlistCount();
+
+            restoreWishlistButtons();
+
+            showKidsWishlist();
+
+        }
+
+
+        /* =====================================================
+                             ADD TO CART
+        ===================================================== */
+
+        function addToKidsCart(id) {
+
+            const product =
+                kidsProducts.find(
+                    item => item.id === id
+                );
+
+            if (!product) return;
+
+
+            const existing =
+                shopkartCart.find(
+                    item => item.id === id
+                );
+
+
+            if (existing) {
+
+                existing.quantity++;
+
+            } else {
+
+                shopkartCart.push({
+
+                    ...product,
+
+                    quantity: 1
+
+                });
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(shopkartCart)
+            );
+
+
+            updateCartCount();
+
+            alert(
+                product.name + " added to cart!"
+            );
+
+        }
+
+
+        /* =====================================================
+                             CART COUNT
+        ===================================================== */
+
+        function updateCartCount() {
+
+            const count =
+                document.getElementById("cartCount");
+
+            if (!count) return;
+
+
+            const total =
+                shopkartCart.reduce(
+                    (sum, item) =>
+                        sum + item.quantity,
+                    0
+                );
+
+
+            count.textContent = total;
+
+        }
+
+
+        /* =====================================================
+                              OPEN CART
+        ===================================================== */
+
+        function openKidsCart() {
+
+            renderKidsCart();
+
+
+            new bootstrap.Modal(
+                document.getElementById("cartModal")
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                            RENDER CART
+        ===================================================== */
+
+        function renderKidsCart() {
+
+            const container =
+                document.getElementById("cartItems");
+
+            if (!container) return;
+
+
+            container.innerHTML = "";
+
+
+            if (shopkartCart.length === 0) {
+
+                container.innerHTML = `
+
+            <div class="text-center py-4">
+
+                <i
+                    class="fa-solid fa-cart-shopping"
+                    style="font-size:45px;color:#aaa;">
+                </i>
+
+                <p class="mt-3">
+                    Your cart is empty.
+                </p>
+
+            </div>
+
+        `;
+
+
+                document.getElementById(
+                    "cartTotal"
+                ).textContent = "₹0";
+
+                return;
+
+            }
+
+
+            let total = 0;
+
+
+            shopkartCart.forEach(item => {
+
+                total +=
+                    item.price * item.quantity;
+
+
+                container.innerHTML += `
+
+            <div
+                class="d-flex align-items-center gap-3 border-bottom pb-3 mb-3">
+
+                <img
+                    src="${item.image}"
+                    style="width:80px;height:80px;object-fit:cover;border-radius:6px;"
+                    alt="${item.name}"
+                >
+
+                <div class="flex-grow-1">
+
+                    <h6 class="mb-1">
+                        ${item.name}
+                    </h6>
+
+                    <strong>
+                        ₹${item.price.toLocaleString("en-IN")}
+                    </strong>
+
+                    <div class="mt-2">
+
+                        <button
+                            class="btn btn-sm btn-outline-secondary"
+                            onclick="changeKidsQuantity(${item.id}, -1)">
+
+                            −
+
+                        </button>
+
+                        <span class="mx-2">
+                            ${item.quantity}
+                        </span>
+
+                        <button
+                            class="btn btn-sm btn-outline-secondary"
+                            onclick="changeKidsQuantity(${item.id}, 1)">
+
+                            +
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button
+                    class="btn btn-sm btn-outline-danger"
+                    onclick="removeFromKidsCart(${item.id})">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                </button>
+
+            </div>
+
+        `;
+
+            });
+
+
+            document.getElementById(
+                "cartTotal"
+            ).textContent =
+                "₹" + total.toLocaleString("en-IN");
+
+
+
+        }
+
+
+        /* =====================================================
+                          CHANGE QUANTITY
+        ===================================================== */
+
+        function changeKidsQuantity(id, change) {
+
+            const item =
+                shopkartCart.find(
+                    product => product.id === id
+                );
+
+            if (!item) return;
+
+
+            item.quantity += change;
+
+
+            if (item.quantity <= 0) {
+
+                shopkartCart =
+                    shopkartCart.filter(
+                        product => product.id !== id
+                    );
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(shopkartCart)
+            );
+
+
+            updateCartCount();
+
+            renderKidsCart();
+
+        }
+
+
+        /* =====================================================
+                          REMOVE FROM CART
+        ===================================================== */
+
+        function removeFromKidsCart(id) {
+
+            shopkartCart =
+                shopkartCart.filter(
+                    product => product.id !== id
+                );
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(shopkartCart)
+            );
+
+
+            updateCartCount();
+
+            renderKidsCart();
+
+        }
+
+
+        /* =====================================================
+                               CHECKOUT
+        ===================================================== */
+
+        function checkoutKidsCart() {
+
+            if (shopkartCart.length === 0) {
+
+                alert("Your cart is empty!");
+
+                return;
+
+            }
+
+
+            alert(
+                "Checkout successful! Thank you for shopping with ShopKart."
+            );
+
+        }
+
+
+        /* =====================================================
+                            PRODUCT DETAILS
+        ===================================================== */
+
+        function showKidsDetails(id) {
+
+            const product =
+                kidsProducts.find(
+                    item => item.id === id
+                );
+
+            if (!product) return;
+
+
+            document.getElementById(
+                "detailsTitle"
+            ).textContent =
+                product.name;
+
+
+            document.getElementById(
+                "detailsImage"
+            ).src =
+                product.image;
+
+
+            document.getElementById(
+                "detailsName"
+            ).textContent =
+                product.name;
+
+
+            document.getElementById(
+                "detailsCategory"
+            ).textContent =
+                product.category;
+
+
+            document.getElementById(
+                "detailsPrice"
+            ).textContent =
+                "₹" +
+                product.price.toLocaleString("en-IN");
+
+
+            document.getElementById(
+                "detailsDescription"
+            ).textContent =
+                product.description;
+
+
+            document.getElementById(
+                "detailsCartBtn"
+            ).onclick =
+                function () {
+
+                    addToKidsCart(product.id);
+
+                };
+
+
+            new bootstrap.Modal(
+                document.getElementById("detailsModal")
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                               SEARCH
+        ===================================================== */
+
+        function getKidsSearchResults() {
+
+            const input =
+                document.getElementById("kidsSearch");
+
+            if (!input) return kidsProducts;
+
+
+            const query =
+                input.value
+                    .toLowerCase()
+                    .trim();
+
+
+            if (!query) {
+
+                return kidsProducts;
+
+            }
+
+
+            return kidsProducts.filter(product =>
+
+                product.name
+                    .toLowerCase()
+                    .includes(query)
+
+                ||
+
+                product.category
+                    .toLowerCase()
+                    .includes(query)
+
+                ||
+
+                product.description
+                    .toLowerCase()
+                    .includes(query)
+
+            );
+
+        }
+
+
+        function searchKids() {
+
+            displayKidsProducts(
+                getKidsSearchResults()
+            );
+
+        }
+
+
+        function handleKidsSearch(event) {
+
+            if (event.key === "Enter") {
+
+                searchKids();
+
+            }
+
+        }
+
+
+        /* =====================================================
+                               CONTACT
+        ===================================================== */
+
+        function showContact() {
+
+            new bootstrap.Modal(
+                document.getElementById("contactModal")
+            ).show();
+
+        }
+
+
+        function sendContact(event) {
+
+            event.preventDefault();
+
+
+            alert(
+                "Thank you! Your message has been sent."
+            );
+
+
+            const modal =
+                bootstrap.Modal.getInstance(
+                    document.getElementById("contactModal")
+                );
+
+            if (modal) {
+
+                modal.hide();
+
+            }
+
+        }
+
+
+        /* =====================================================
+                              PAGE LOAD
+        ===================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                displayKidsProducts();
+
+                updateWishlistCount();
+
+                updateCartCount();
+
+                restoreWishlistButtons();
+
+            }
+        );
+
+    </script>
+
+    <!-- <script>
+
+        /* =====================================================
+                             KIDS PRODUCTS
+        ===================================================== */
+
+        const kidsProducts = [
+
+            {
+                id: 5001,
+                name: "Girls Floral Frock",
+                category: "Girls Fashion",
+                price: 799,
+                image: "https://images.unsplash.com/photo-1596870230751-ebdfce98ec42?auto=format&fit=crop&w=600&q=80",
+                description: "Beautiful floral frock designed for girls with a comfortable and stylish fit."
+            },
+
+            {
+                id: 5002,
+                name: "Girls Party Dress",
+                category: "Girls Fashion",
+                price: 999,
+                image: "https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=600&q=80",
+                description: "Stylish party dress perfect for birthdays, celebrations and special occasions."
+            },
+
+            {
+                id: 5003,
+                name: "Girls Top & Skirt Set",
+                category: "Girls Fashion",
+                price: 749,
+                image: "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&w=600&q=80",
+                description: "Cute and comfortable top with matching skirt for everyday kids fashion."
+            },
+
+            {
+                id: 5004,
+                name: "Girls Denim Jeans",
+                category: "Girls Fashion",
+                price: 699,
+                image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80",
+                description: "Comfortable denim jeans with a trendy look for active girls."
+            },
+
+            {
+                id: 5005,
+                name: "Girls Ethnic Dress",
+                category: "Girls Fashion",
+                price: 899,
+                image: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=600&q=80",
+                description: "Traditional ethnic outfit designed beautifully for festive occasions."
+            },
+
+            {
+                id: 5006,
+                name: "Boys Cotton T-Shirt",
+                category: "Boys Fashion",
+                price: 449,
+                image: "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=600&q=80",
+                description: "Soft cotton T-shirt with a comfortable fit for everyday wear."
+            },
+
+            {
+                id: 5007,
+                name: "Boys Casual Shirt",
+                category: "Boys Fashion",
+                price: 599,
+                image: "https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=600&q=80",
+                description: "Smart casual shirt suitable for school events, outings and family occasions."
+            },
+
+            {
+                id: 5008,
+                name: "Boys Slim Fit Jeans",
+                category: "Boys Fashion",
+                price: 749,
+                image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=600&q=80",
+                description: "Trendy slim-fit jeans offering comfort and everyday durability."
+            },
+
+            {
+                id: 5009,
+                name: "Boys Kurta Set",
+                category: "Boys Fashion",
+                price: 849,
+                image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80",
+                description: "Traditional kurta set perfect for festivals and special family celebrations."
+            },
+
+            {
+                id: 5010,
+                name: "Boys Hooded Jacket",
+                category: "Boys Fashion",
+                price: 899,
+                image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?auto=format&fit=crop&w=600&q=80",
+                description: "Warm and stylish hooded jacket for cool weather and outdoor activities."
+            },
+
+            {
+                id: 5011,
+                name: "Cute Baby Doll",
+                category: "Dolls & Toys",
+                price: 499,
+                image: "https://images.unsplash.com/photo-1594784055417-0b2f7f7c3f0a?auto=format&fit=crop&w=600&q=80",
+                description: "Cute doll with beautiful clothes, perfect for imaginative play."
+            },
+
+            {
+                id: 5012,
+                name: "Fashion Doll Set",
+                category: "Dolls & Toys",
+                price: 699,
+                image: "https://images.unsplash.com/photo-1563901935883-cb61f4a6f3a2?auto=format&fit=crop&w=600&q=80",
+                description: "Fun fashion doll set with colourful accessories and outfits."
+            },
+
+            {
+                id: 5013,
+                name: "Soft Teddy Bear",
+                category: "Dolls & Toys",
+                price: 549,
+                image: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?auto=format&fit=crop&w=600&q=80",
+                description: "Soft and cuddly teddy bear made for hugs and playful moments."
+            },
+
+            {
+                id: 5014,
+                name: "Mini Toy Car",
+                category: "Toys & Vehicles",
+                price: 399,
+                image: "https://images.unsplash.com/photo-1594787318286-3d835c1d207f?auto=format&fit=crop&w=600&q=80",
+                description: "Colourful mini toy car for fun indoor and outdoor play."
+            },
+
+            {
+                id: 5015,
+                name: "Remote Control Car",
+                category: "Toys & Vehicles",
+                price: 899,
+                image: "https://images.unsplash.com/photo-1594736797933-d0d7a5f5e9a0?auto=format&fit=crop&w=600&q=80",
+                description: "Exciting remote control car with easy controls for kids."
+            },
+
+            {
+                id: 5016,
+                name: "Building Blocks Set",
+                category: "Educational Toys",
+                price: 599,
+                image: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=600&q=80",
+                description: "Creative building blocks that encourage imagination and problem solving."
+            },
+
+            {
+                id: 5017,
+                name: "Educational Puzzle",
+                category: "Games",
+                price: 349,
+                image: "https://images.unsplash.com/photo-1606503153255-59d8b8b8218d?auto=format&fit=crop&w=600&q=80",
+                description: "Fun educational puzzle that helps children improve concentration and thinking."
+            },
+
+            {
+                id: 5018,
+                name: "Kids Board Game",
+                category: "Games",
+                price: 499,
+                image: "https://images.unsplash.com/photo-1606503156200-7e8e7d6d1f4d?auto=format&fit=crop&w=600&q=80",
+                description: "Entertaining family board game for fun and interactive play."
+            },
+
+            {
+                id: 5019,
+                name: "Kids Cricket Set",
+                category: "Outdoor Games",
+                price: 699,
+                image: "https://images.unsplash.com/photo-1531415074968-036ba1b575da?auto=format&fit=crop&w=600&q=80",
+                description: "Colourful cricket set designed for fun outdoor games."
+            },
+
+            {
+                id: 5020,
+                name: "Drawing & Art Kit",
+                category: "Creative Toys",
+                price: 549,
+                image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80",
+                description: "Creative art kit with colourful supplies for drawing and artistic activities."
+            }
+
+        ];
+
+
+        /* =====================================================
+                             WISHLIST
+        ===================================================== */
+
+        // let kidsWishlist =
+        //     JSON.parse(localStorage.getItem("kidsWishlist")) || [];
+
+
+        // /* =====================================================
+        //                      CART
+        // ===================================================== */
+
+        // let shopkartCart =
+        //     JSON.parse(localStorage.getItem("shopkartCart")) || [];
+
+
+        // /* =====================================================
+        //                 DISPLAY PRODUCTS
+        // ===================================================== */
+
+        // function displayKidsProducts(list = kidsProducts) {
+
+        //     const grid =
+        //         document.getElementById("productGrid");
+
+        //     grid.innerHTML = "";
+
+        //     list.forEach(product => {
+
+        //         const liked =
+        //             kidsWishlist.includes(product.id);
+
+        //         const card = document.createElement("div");
+
+        //         card.className = "product-card";
+
+        //         card.innerHTML = `
+
+        //         <div style="position:relative;">
+
+        //             <img
+        //                 src="${product.image}"
+        //                 class="product-image"
+        //                 alt="${product.name}"
+        //             >
+
+        //             <button
+        //                 class="like-btn ${liked ? "liked" : ""}"
+        //                 onclick="toggleKidsLike(${product.id})">
+
+        //                 <i class="${liked ? "fa-solid" : "fa-regular"} fa-heart"></i>
+
+        //             </button>
+
+        //         </div>
+
+        //         <div class="product-info">
+
+        //             <h3>
+        //                 ${product.name}
+        //             </h3>
+
+        //             <span class="product-category">
+        //                 ${product.category}
+        //             </span>
+
+        //             <div class="product-price">
+        //                 ₹${product.price}
+        //             </div>
+
+        //             <div class="product-buttons">
+
+        //                 <button
+        //                     class="add-cart-btn"
+        //                     onclick="addToKidsCart(${product.id})">
+
+        //                     <i class="fa-solid fa-cart-plus"></i>
+        //                     Add to Cart
+
+        //                 </button>
+
+        //                 <button
+        //                     class="details-btn"
+        //                     onclick="showKidsDetails(${product.id})">
+
+        //                     Details
+
+        //                 </button>
+
+        //             </div>
+
+        //         </div>
+
+        //     `;
+
+        //         grid.appendChild(card);
+
+        //     });
+
+        //     document.getElementById("productCount").textContent =
+        //         list.length;
+
+        // }
+
+
+        // /* =====================================================
+        //                  TOGGLE WISHLIST
+        // ===================================================== */
+
+        // function toggleKidsLike(id) {
+
+        //     if (kidsWishlist.includes(id)) {
+
+        //         kidsWishlist =
+        //             kidsWishlist.filter(item => item !== id);
+
+        //     } else {
+
+        //         kidsWishlist.push(id);
+
+        //     }
+
+        //     localStorage.setItem(
+        //         "kidsWishlist",
+        //         JSON.stringify(kidsWishlist)
+        //     );
+
+        //     updateWishlistCount();
+
+        //     const searchInput = document.getElementById("kidsSearch");
+
+        //     displayKidsProducts(
+        //         searchInput && searchInput.value
+        //             ? getKidsSearchResults()
+        //             : kidsProducts
+        //     );
+        // }
+
+
+        // /* =====================================================
+        //                WISHLIST COUNT
+        // ===================================================== */
+
+        // function updateWishlistCount() {
+
+        //     document.getElementById("wishlistCount").textContent =
+        //         kidsWishlist.length;
+
+        // }
+
+
+        // /* =====================================================
+        //                 SHOW WISHLIST
+        // ===================================================== */
+
+        // function showKidsWishlist() {
+
+        //     const container =
+        //         document.getElementById("wishlistItems");
+
+        //     container.innerHTML = "";
+
+        //     const items =
+        //         kidsProducts.filter(product =>
+        //             kidsWishlist.includes(product.id)
+        //         );
+
+        //     if (items.length === 0) {
+
+        //         container.innerHTML = `
+        //         <div class="text-center py-4">
+        //             <i
+        //                 class="fa-regular fa-heart"
+        //                 style="font-size:45px;color:#aaa;">
+        //             </i>
+
+        //             <p class="mt-3">
+        //                 Your wishlist is empty.
+        //             </p>
+        //         </div>
+        //     `;
+
+        //     } else {
+
+        //         items.forEach(product => {
+
+        //             container.innerHTML += `
+
+        //             <div
+        //                 class="d-flex align-items-center gap-3 border-bottom pb-3 mb-3">
+
+        //                 <img
+        //                     src="${product.image}"
+        //                     style="width:80px;height:80px;object-fit:cover;border-radius:6px;"
+        //                 >
+
+        //                 <div class="flex-grow-1">
+
+        //                     <h6 class="mb-1">
+        //                         ${product.name}
+        //                     </h6>
+
+        //                     <strong>
+        //                         ₹${product.price}
+        //                     </strong>
+
+        //                 </div>
+
+        //                 <button
+        //                     class="btn btn-warning btn-sm"
+        //                     onclick="addToKidsCart(${product.id})">
+
+        //                     Add to Cart
+
+        //                 </button>
+
+        //             </div>
+
+        //         `;
+
+        //         });
+
+        //     }
+
+        //     new bootstrap.Modal(
+        //         document.getElementById("wishlistModal")
+        //     ).show();
+
+        // }
+        /* =====================================================
+                    WISHLIST
+====================================================== */
+
+let shopkartWishlist =
+    JSON.parse(localStorage.getItem("shopkartWishlist")) || [];
+
+
+/* =====================================================
+                    TOGGLE LIKE
+====================================================== */
+
+function toggleLike(id) {
+
+    const product =
+        electronicsProducts.find(
+            p => p.id === id
+        );
+
+    if (!product) return;
+
+
+    const index =
+        shopkartWishlist.findIndex(
+            p => p.id === id
+        );
+
+
+    if (index === -1) {
+
+        shopkartWishlist.push(product);
+
+        showToast("Added to Wishlist ❤️");
+
+    } else {
+
+        shopkartWishlist.splice(index, 1);
+
+        showToast("Removed from Wishlist");
+
+    }
+
+
+    localStorage.setItem(
+        "shopkartWishlist",
+        JSON.stringify(shopkartWishlist)
+    );
+
+
+    restoreWishlistButtons();
+
+    updateWishlistCount();
+
+}
+
+
+/* =====================================================
+                RESTORE HEART BUTTONS
+====================================================== */
+
+function restoreWishlistButtons() {
+
+    electronicsProducts.forEach(product => {
+
+        const button =
+            document.getElementById(
+                "like-" + product.id
+            );
+
+        if (!button) return;
+
+
+        const liked =
+    shopkartWishlist.some(
+        item => item.id === product.id
+    );
+
+
+        if (liked) {
+
+            button.classList.add("liked");
+
+            button.innerHTML =
+                '<i class="fa-solid fa-heart"></i>';
+
+        } else {
+
+            button.classList.remove("liked");
+
+            button.innerHTML =
+                '<i class="fa-regular fa-heart"></i>';
+
+        }
+
+    });
+
+}
+
+
+/* =====================================================
+                WISHLIST COUNT
+====================================================== */
+
+function updateWishlistCount() {
+
+    document.getElementById(
+        "wishlistCount"
+    ).textContent =
+        shopkartWishlist.length;
+
+}
+
+
+/* =====================================================
+                    SHOW WISHLIST
+====================================================== */
+
+function showWishlist() {
+
+    const container =
+        document.getElementById(
+            "wishlistItems"
+        );
+
+
+    if (shopkartWishlist.length === 0) {
+
+        container.innerHTML = `
+
+            <div class="text-center p-4">
+
+                <i
+                    class="fa-regular fa-heart"
+                    style="font-size:45px;color:#aaa;"
+                ></i>
+
+                <h5 class="mt-3">
+                    Your Wishlist is Empty
+                </h5>
+
+                <p class="text-muted">
+                    Add your favourite electronics products.
+                </p>
+
+            </div>
+
+        `;
+
+    } else {
+
+        container.innerHTML =
+            shopkartWishlist.map(product => `
+
+                <div class="cart-item">
+
+                    <img
+                        src="${product.image}"
+                        alt="${product.name}"
+                    >
+
+                    <div class="cart-item-info">
+
+                        <div class="cart-item-name">
+                            ${product.name}
+                        </div>
+
+                        <div class="cart-item-price">
+                            ₹${product.price}
+                        </div>
+
+                        <button
+                            class="remove-btn"
+                            onclick="removeFromWishlist(${product.id})"
+                        >
+                            Remove
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-warning btn-sm"
+                        onclick="addToElectronicsCart(${product.id})"
+                    >
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            `).join("");
+
+    }
+
+
+    new bootstrap.Modal(
+        document.getElementById(
+            "wishlistModal"
+        )
+    ).show();
+
+}
+
+
+/* =====================================================
+                REMOVE FROM WISHLIST
+====================================================== */
+
+function removeFromWishlist(id) {
+
+    shopkartWishlist =
+        shopkartWishlist.filter(
+            product => product.id !== id
+        );
+
+
+    localStorage.setItem(
+        "shopkartWishlist",
+        JSON.stringify(shopkartWishlist)
+    );
+
+
+    updateWishlistCount();
+
+    restoreWishlistButtons();
+
+    showWishlist();
+
+}
+
+
+        /* =====================================================
+                           ADD TO CART
+        ===================================================== */
+
+        function addToKidsCart(id) {
+
+            const product =
+                kidsProducts.find(item => item.id === id);
+
+            if (!product) return;
+
+            const existing =
+                shopkartCart.find(item => item.id === id);
+
+            if (existing) {
+
+                existing.quantity++;
+
+            } else {
+
+                shopkartCart.push({
+                    ...product,
+                    quantity: 1
+                });
+
+            }
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(shopkartCart)
+            );
+
+            updateCartCount();
+
+            alert(product.name + " added to cart!");
+
+        }
+
+
+        /* =====================================================
+                          CART COUNT
+        ===================================================== */
+
+        function updateCartCount() {
+
+            const total =
+                shopkartCart.reduce(
+                    (sum, item) => sum + item.quantity,
+                    0
+                );
+
+            document.getElementById("cartCount").textContent =
+                total;
+
+        }
+
+
+        /* =====================================================
+                           OPEN CART
+        ===================================================== */
+
+        function openKidsCart() {
+
+            renderKidsCart();
+
+            new bootstrap.Modal(
+                document.getElementById("cartModal")
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                           RENDER CART
+        ===================================================== */
+
+        function renderKidsCart() {
+
+            const container =
+                document.getElementById("cartItems");
+
+            container.innerHTML = "";
+
+            if (shopkartCart.length === 0) {
+
+                container.innerHTML = `
+                <div class="text-center py-4">
+
+                    <i
+                        class="fa-solid fa-cart-shopping"
+                        style="font-size:45px;color:#aaa;">
+                    </i>
+
+                    <p class="mt-3">
+                        Your cart is empty.
+                    </p>
+
+                </div>
+            `;
+
+                document.getElementById("cartTotal").textContent =
+                    "₹0";
+
+                return;
+            }
+
+
+            let total = 0;
+
+
+            shopkartCart.forEach(item => {
+
+                total += item.price * item.quantity;
+
+                container.innerHTML += `
+
+                <div
+                    class="d-flex align-items-center gap-3 border-bottom pb-3 mb-3">
+
+                    <img
+                        src="${item.image}"
+                        style="width:80px;height:80px;object-fit:cover;border-radius:6px;"
+                    >
+
+                    <div class="flex-grow-1">
+
+                        <h6 class="mb-1">
+                            ${item.name}
+                        </h6>
+
+                        <strong>
+                            ₹${item.price}
+                        </strong>
+
+                        <div class="mt-2">
+
+                            <button
+                                class="btn btn-sm btn-outline-secondary"
+                                onclick="changeKidsQuantity(${item.id}, -1)">
+                                −
+                            </button>
+
+                            <span class="mx-2">
+                                ${item.quantity}
+                            </span>
+
+                            <button
+                                class="btn btn-sm btn-outline-secondary"
+                                onclick="changeKidsQuantity(${item.id}, 1)">
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="btn btn-sm btn-outline-danger"
+                        onclick="removeFromKidsCart(${item.id})">
+
+                        <i class="fa-solid fa-trash"></i>
+
+                    </button>
+
+                </div>
+
+            `;
+
+            });
+
+
+            document.getElementById("cartTotal").textContent =
+                "₹" + total;
+
+        }
+
+
+        /* =====================================================
+                        CHANGE QUANTITY
+        ===================================================== */
+
+        function changeKidsQuantity(id, change) {
+
+            const item =
+                shopkartCart.find(product => product.id === id);
+
+            if (!item) return;
+
+            item.quantity += change;
+
+            if (item.quantity <= 0) {
+
+                shopkartCart =
+                    shopkartCart.filter(
+                        product => product.id !== id
+                    );
+
+            }
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(shopkartCart)
+            );
+
+            updateCartCount();
+
+            renderKidsCart();
+
+        }
+
+
+        /* =====================================================
+                        REMOVE FROM CART
+        ===================================================== */
+
+        function removeFromKidsCart(id) {
+
+            shopkartCart =
+                shopkartCart.filter(
+                    product => product.id !== id
+                );
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(shopkartCart)
+            );
+
+            updateCartCount();
+
+            renderKidsCart();
+
+        }
+
+
+        /* =====================================================
+                             CHECKOUT
+        ===================================================== */
+
+        function checkoutKidsCart() {
+
+            if (shopkartCart.length === 0) {
+
+                alert("Your cart is empty!");
+
+                return;
+            }
+
+            alert(
+                "Checkout successful! Thank you for shopping with ShopKart."
+            );
+
+        }
+
+
+        /* =====================================================
+                        PRODUCT DETAILS
+        ===================================================== */
+
+        function showKidsDetails(id) {
+
+            const product =
+                kidsProducts.find(item => item.id === id);
+
+            if (!product) return;
+
+            document.getElementById("detailsTitle").textContent =
+                product.name;
+
+            document.getElementById("detailsImage").src =
+                product.image;
+
+            document.getElementById("detailsName").textContent =
+                product.name;
+
+            document.getElementById("detailsCategory").textContent =
+                product.category;
+
+            document.getElementById("detailsPrice").textContent =
+                "₹" + product.price;
+
+            document.getElementById("detailsDescription").textContent =
+                product.description;
+
+            document.getElementById("detailsCartBtn").onclick =
+                function () {
+                    addToKidsCart(product.id);
+                };
+
+            new bootstrap.Modal(
+                document.getElementById("detailsModal")
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                             SEARCH
+        ===================================================== */
+
+        function getKidsSearchResults() {
+
+            const query =
+                document.getElementById("kidsSearch")
+                    .value
+                    .toLowerCase()
+                    .trim();
+
+            if (!query) {
+                return kidsProducts;
+            }
+
+            return kidsProducts.filter(product =>
+
+                product.name.toLowerCase().includes(query) ||
+
+                product.category.toLowerCase().includes(query) ||
+
+                product.description.toLowerCase().includes(query)
+
+            );
+
+        }
+
+
+        function searchKids() {
+
+            const results =
+                getKidsSearchResults();
+
+            displayKidsProducts(results);
+
+        }
+
+
+        function handleKidsSearch(event) {
+
+            if (event.key === "Enter") {
+
+                searchKids();
+
+            }
+
+        }
+
+
+        /* =====================================================
+                            CONTACT
+        ===================================================== */
+
+        function showContact() {
+
+            new bootstrap.Modal(
+                document.getElementById("contactModal")
+            ).show();
+
+        }
+
+
+        function sendContact(event) {
+
+            event.preventDefault();
+
+            alert(
+                "Thank you! Your message has been sent."
+            );
+
+            bootstrap.Modal
+                .getInstance(
+                    document.getElementById("contactModal")
+                )
+                .hide();
+
+        }
+
+
+        /* =====================================================
+                         PAGE LOAD
+        ===================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                displayKidsProducts();
+
+                updateWishlistCount();
+
+                updateCartCount();
+
+            }
+        );
+
+    </script> -->
+
+</body>
+
+</html>

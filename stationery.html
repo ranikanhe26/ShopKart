@@ -1,0 +1,2569 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopKart - Stationery Collection</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            color: #111;
+        }
+
+
+        /* =====================================================
+                            NAVBAR
+        ===================================================== */
+
+        .top-navbar {
+            background: #131921;
+            color: white;
+            min-height: 70px;
+
+            display: grid;
+            grid-template-columns: 1fr minmax(350px, 650px) 1fr;
+
+            align-items: center;
+            gap: 30px;
+
+            padding: 10px 25px;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+
+        .brand-logo {
+            justify-self: start;
+
+            font-size: 28px;
+            font-weight: bold;
+
+            color: white;
+
+            cursor: pointer;
+        }
+
+
+        .brand-logo span {
+            color: #ff9900;
+        }
+
+
+        .search-area {
+            width: 100%;
+            height: 42px;
+
+            display: flex;
+
+            justify-self: center;
+        }
+
+
+        .search-area input {
+            width: 100%;
+
+            border: none;
+            outline: none;
+
+            padding: 0 15px;
+
+            font-size: 15px;
+
+            border-radius: 5px 0 0 5px;
+        }
+
+
+        .search-btn {
+            width: 52px;
+
+            border: none;
+
+            background: #febd69;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            border-radius: 0 5px 5px 0;
+        }
+
+
+        .search-btn:hover {
+            background: #f3a847;
+        }
+
+
+        .nav-right {
+            justify-self: end;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            white-space: nowrap;
+        }
+
+
+        .nav-link-box {
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            padding: 10px 8px;
+
+            cursor: pointer;
+
+            border: 1px solid transparent;
+
+            border-radius: 3px;
+
+            background: none;
+        }
+
+
+        .nav-link-box:hover {
+            border: 1px solid white;
+
+            color: white;
+        }
+
+
+        .nav-link-box i {
+            margin-right: 5px;
+        }
+
+
+        .cart-nav {
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            cursor: pointer;
+
+            padding: 10px 8px;
+
+            border: 1px solid transparent;
+
+            border-radius: 3px;
+        }
+
+
+        .cart-nav:hover {
+            border: 1px solid white;
+        }
+
+
+        .cart-nav i {
+            font-size: 24px;
+        }
+
+
+        .cart-text {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+
+        .cart-count {
+            background: #ff9900;
+
+            color: #111;
+
+            min-width: 20px;
+
+            height: 20px;
+
+            border-radius: 50%;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 12px;
+
+            font-weight: bold;
+
+            padding: 0 5px;
+        }
+
+
+        /* =====================================================
+                            PAGE HEADER
+        ===================================================== */
+
+        .page-header {
+            background: white;
+
+            padding: 35px 20px;
+
+            text-align: center;
+
+            border-bottom: 1px solid #ddd;
+        }
+
+
+        .page-header h1 {
+            font-size: 32px;
+
+            font-weight: 700;
+
+            margin-bottom: 8px;
+        }
+
+
+        .page-header p {
+            color: #666;
+
+            margin: 0;
+        }
+
+
+        /* =====================================================
+                            PRODUCTS
+        ===================================================== */
+
+        .products-section {
+            padding: 35px 5%;
+        }
+
+
+        .products-header {
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin-bottom: 25px;
+        }
+
+
+        .products-header h2 {
+            font-size: 25px;
+
+            font-weight: 700;
+
+            margin: 0;
+        }
+
+
+        .product-grid {
+            display: grid;
+
+            grid-template-columns: repeat(5, 1fr);
+
+            gap: 18px;
+        }
+
+
+        .product-card {
+            background: white;
+
+            border: 1px solid #ddd;
+
+            border-radius: 5px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            transition: 0.2s;
+        }
+
+
+        .product-card:hover {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+
+            transform: translateY(-3px);
+        }
+
+
+        .product-image {
+            height: 220px;
+
+            background: #f8f8f8;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            position: relative;
+        }
+
+
+        .product-image img {
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+
+        .like-btn {
+            position: absolute;
+
+            top: 10px;
+
+            right: 10px;
+
+            width: 36px;
+
+            height: 36px;
+
+            border-radius: 50%;
+
+            border: none;
+
+            background: white;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            z-index: 5;
+        }
+
+
+        .like-btn:hover {
+            background: #f5f5f5;
+        }
+
+
+        .like-btn.liked {
+            color: red;
+        }
+
+
+        .product-info {
+            padding: 15px;
+        }
+
+
+        .product-info h3 {
+            font-size: 16px;
+
+            font-weight: 600;
+
+            margin-bottom: 8px;
+
+            min-height: 40px;
+        }
+
+
+        .rating {
+            color: #ffa41c;
+
+            font-size: 14px;
+
+            margin-bottom: 7px;
+        }
+
+
+        .current-price {
+            font-size: 20px;
+
+            font-weight: 700;
+
+            color: #111;
+        }
+
+
+        .old-price {
+            color: #777;
+
+            text-decoration: line-through;
+
+            font-size: 13px;
+
+            margin-left: 5px;
+        }
+
+
+        .discount {
+            color: #cc0c39;
+
+            font-size: 13px;
+
+            margin-left: 5px;
+        }
+
+/* 
+        .product-buttons {
+            display: flex;
+
+            gap: 8px;
+
+            margin-top: 12px;
+        }
+
+
+        .product-buttons button {
+            flex: 1;
+
+            border: none;
+
+            padding: 9px 5px;
+
+            border-radius: 4px;
+
+            cursor: pointer;
+
+            font-size: 13px;
+
+            font-weight: 600;
+        }
+
+
+        .cart-btn {
+            background: #ffd814;
+        }
+
+
+        .cart-btn:hover {
+            background: #f7ca00;
+        }
+
+
+        .details-btn {
+            background: #e7e9ec;
+        }
+
+
+        .details-btn:hover {
+            background: #d5d9d9;
+        } */
+
+
+        .product-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .product-buttons button {
+            flex: 1;
+            border: none;
+            padding: 9px 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .details-btn {
+            background: #e7e9ec;
+        }
+
+        .details-btn:hover {
+            background: #d5d9d9;
+        }
+
+        .cart-btn {
+            background: #ffd814;
+        }
+
+        .cart-btn:hover {
+            background: #f7ca00;
+        }
+
+
+
+        /* =====================================================
+                            INFO SECTION
+        ===================================================== */
+
+        .info-section {
+            background: white;
+
+            padding: 50px 5%;
+
+            margin-top: 20px;
+        }
+
+
+        .info-container {
+            max-width: 1200px;
+
+            margin: auto;
+
+            text-align: center;
+        }
+
+
+        .info-container h2 {
+            font-size: 28px;
+
+            font-weight: 700;
+
+            margin-bottom: 12px;
+        }
+
+
+        .info-intro {
+            max-width: 800px;
+
+            margin: 0 auto 35px;
+
+            color: #555;
+
+            line-height: 1.7;
+        }
+
+
+        .info-features {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 25px;
+        }
+
+
+        .info-box {
+            border: 1px solid #ddd;
+
+            padding: 25px 18px;
+
+            border-radius: 8px;
+
+            background: #fafafa;
+        }
+
+
+        .info-icon {
+            font-size: 30px;
+
+            margin-bottom: 12px;
+        }
+
+
+        .info-box h4 {
+            font-size: 18px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .info-box p {
+            color: #666;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            margin: 0;
+        }
+
+
+        /* =====================================================
+                            BACK TO TOP
+        ===================================================== */
+
+        .back-top {
+            background: #37475a;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 16px;
+
+            cursor: pointer;
+
+            font-size: 13px;
+        }
+
+
+        .back-top:hover {
+            background: #485769;
+        }
+
+
+        /* =====================================================
+                            FOOTER
+        ===================================================== */
+
+        footer {
+            background: #232f3e;
+
+            color: white;
+        }
+
+
+        .footer-grid {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 30px;
+
+            padding: 50px 8%;
+        }
+
+
+        .footer-column h5 {
+            font-size: 16px;
+
+            margin-bottom: 18px;
+
+            font-weight: bold;
+        }
+
+
+        .footer-column a {
+            display: block;
+
+            color: #ddd;
+
+            margin-bottom: 11px;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            text-decoration: none;
+        }
+
+
+        .footer-column a:hover {
+            text-decoration: underline;
+        }
+
+
+        .footer-bottom {
+            background: #131a22;
+
+            padding: 25px;
+
+            text-align: center;
+
+            color: #ddd;
+
+            font-size: 13px;
+        }
+
+
+        .footer-bottom .brand-logo {
+            display: block;
+
+            width: 100%;
+
+            text-align: center;
+
+            margin: 0 auto 10px;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            color: white;
+        }
+
+
+        .footer-bottom .brand-logo span {
+            color: #ff9900;
+        }
+
+
+        .footer-bottom p {
+            margin: 0;
+        }
+
+
+        /* =====================================================
+                            TOAST
+        ===================================================== */
+
+        .toast-message {
+            position: fixed;
+
+            bottom: 30px;
+
+            right: 30px;
+
+            background: #131921;
+
+            color: white;
+
+            padding: 14px 22px;
+
+            border-radius: 5px;
+
+            z-index: 9999;
+
+            display: none;
+        }
+
+
+        /* =====================================================
+                            RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1100px) {
+
+            .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .top-navbar {
+                grid-template-columns: 180px 1fr auto;
+            }
+
+        }
+
+
+        @media (max-width: 768px) {
+
+            .top-navbar {
+                grid-template-columns: 1fr;
+
+                gap: 10px;
+
+                padding: 12px 15px;
+            }
+
+
+            .brand-logo,
+            .nav-right {
+                justify-self: center;
+            }
+
+
+            .nav-right {
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+
+            .info-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 480px) {
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .info-features {
+                grid-template-columns: 1fr;
+            }
+
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .page-header h1 {
+                font-size: 25px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body id="top">
+
+
+    <!-- =====================================================
+                        NAVBAR
+===================================================== -->
+
+    <nav class="top-navbar">
+
+        <div class="brand-logo" onclick="window.location.href='index.html'">
+
+            Shop<span>Kart</span>
+
+        </div>
+
+
+        <div class="search-area">
+
+            <input type="text" id="stationerySearch" placeholder="Search Stationery..."
+                onkeydown="handleStationerySearch(event)">
+
+            <button class="search-btn" onclick="searchStationery()">
+
+                <i class="fa-solid fa-search"></i>
+
+            </button>
+
+        </div>
+
+
+        <div class="nav-right">
+
+            <a href="index.html" class="nav-link-box">
+
+                <i class="fa-solid fa-house"></i>
+                Home
+
+            </a>
+
+
+            <a class="nav-link-box" onclick="showStationeryWishlist()">
+
+                <i class="fa-regular fa-heart"></i>
+
+                Wishlist
+                (<span id="wishlistCount">0</span>)
+
+            </a>
+
+
+            <div class="cart-nav" onclick="openStationeryCart()">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <span class="cart-text">
+                    Cart
+                </span>
+
+                <span class="cart-count" id="cartCount">
+                    0
+                </span>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================================
+                    PAGE HEADER
+===================================================== -->
+
+    <section class="page-header">
+
+        <h1>
+            Stationery Collection
+        </h1>
+
+        <p>
+            Find useful stationery products for school, college, office and study.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+                        PRODUCTS
+===================================================== -->
+
+    <section class="products-section">
+
+        <div class="products-header">
+
+            <h2 id="productTitle">
+                Stationery Products
+            </h2>
+
+        </div>
+
+
+        <div id="stationeryProductGrid" class="product-grid">
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                        INFO
+===================================================== -->
+
+    <section class="info-section">
+
+        <div class="info-container">
+
+            <h2>
+                Why Shop Stationery at ShopKart?
+            </h2>
+
+
+            <p class="info-intro">
+
+                Discover useful stationery products for students,
+                professionals and creative minds. From notebooks
+                and school bags to art supplies and study essentials,
+                find everything in one place.
+
+            </p>
+
+
+            <div class="info-features">
+
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-book"></i>
+                    </div>
+
+                    <h4>
+                        School Essentials
+                    </h4>
+
+                    <p>
+                        Notebooks, school bags, pencil pouches,
+                        erasers and other everyday school essentials.
+                    </p>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-pen-ruler"></i>
+                    </div>
+
+                    <h4>
+                        Study Products
+                    </h4>
+
+                    <p>
+                        Geometry boxes, planners, folders and
+                        useful products for study and organization.
+                    </p>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+
+                    <h4>
+                        Art & Creativity
+                    </h4>
+
+                    <p>
+                        Color pencils, sketch pens, crayons and
+                        drawing products for creative activities.
+                    </p>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-briefcase"></i>
+                    </div>
+
+                    <h4>
+                        Office Essentials
+                    </h4>
+
+                    <p>
+                        Files, folders, staplers, sticky notes and
+                        useful stationery for office work.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                    BACK TO TOP
+===================================================== -->
+
+    <div class="back-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+
+        Back to Top ↑
+
+    </div>
+
+
+    <!-- =====================================================
+                        FOOTER
+===================================================== -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+
+            <div class="footer-column">
+
+                <h5>
+                    Get to Know Us
+                </h5>
+
+                <a onclick="showContact()">
+                    Contact Us
+                </a>
+
+                <a>
+                    About ShopKart
+                </a>
+
+                <a>
+                    Careers
+                </a>
+
+                <a>
+                    ShopKart Blog
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h5>
+                    Make Money With Us
+                </h5>
+
+                <a>
+                    Sell on ShopKart
+                </a>
+
+                <a>
+                    Become an Affiliate
+                </a>
+
+                <a>
+                    Advertise Your Products
+                </a>
+
+                <a>
+                    Become a Seller
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h5>
+                    Customer Service
+                </h5>
+
+                <a>
+                    Your Account
+                </a>
+
+                <a>
+                    Returns
+                </a>
+
+                <a>
+                    Help Center
+                </a>
+
+                <a>
+                    Shipping Information
+                </a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h5>
+                    Stationery Categories
+                </h5>
+
+                <a>
+                    Notebooks
+                </a>
+
+                <a>
+                    School Supplies
+                </a>
+
+                <a>
+                    Art Supplies
+                </a>
+
+                <a>
+                    Office Stationery
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="brand-logo">
+
+                Shop<span>Kart</span>
+
+            </div>
+
+
+            <p>
+                © 2026 ShopKart. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+                    DETAILS MODAL
+===================================================== -->
+
+    <div class="modal fade" id="stationeryDetailsModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="stationeryDetailsTitle">
+
+                        Product Details
+
+                    </h5>
+
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+
+                <div class="modal-body" id="stationeryDetailsBody">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                    WISHLIST MODAL
+===================================================== -->
+
+    <div class="modal fade" id="stationeryWishlistModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        ❤️ My Wishlist
+                    </h5>
+
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+
+                <div class="modal-body" id="stationeryWishlistBody">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                    CART MODAL
+===================================================== -->
+
+    <div class="modal fade" id="stationeryCartModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        🛒 Shopping Cart
+                    </h5>
+
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+
+                <div class="modal-body" id="stationeryCartBody">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                    CONTACT MODAL
+===================================================== -->
+
+    <div class="modal fade" id="contactModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        Contact ShopKart
+                    </h5>
+
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+
+                <div class="modal-body">
+
+                    <input type="text" id="contactName" class="form-control mb-3" placeholder="Your Name">
+
+
+                    <input type="email" id="contactEmail" class="form-control mb-3" placeholder="Your Email">
+
+
+                    <textarea id="contactMessage" class="form-control mb-3" rows="4" placeholder="Your Message">
+                </textarea>
+
+
+                    <button class="btn btn-warning w-100" onclick="sendContact()">
+
+                        Send Message
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div id="toastMessage" class="toast-message">
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="products.js"></script>
+    <script>
+
+        // /* =====================================================
+        //                     STATIONERY PRODUCTS
+        // ===================================================== */
+
+        // const stationeryProducts = [
+
+        //     {
+        //         id: 9001,
+        //         name: "Premium Notebook",
+        //         price: 249,
+        //         oldPrice: 399,
+        //         rating: 4.5,
+        //         image: "https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=700&q=80",
+        //         description: "Premium quality notebook with smooth pages and a durable cover. Perfect for school notes, college work, office planning and everyday writing."
+        //     },
+
+        //     {
+        //         id: 9002,
+        //         name: "Spiral Notebook",
+        //         price: 199,
+        //         oldPrice: 299,
+        //         rating: 4.4,
+        //         image: "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=700&q=80",
+        //         description: "Convenient spiral notebook with easy-to-turn pages and a strong binding. Ideal for students, meetings, assignments and daily notes."
+        //     },
+
+        //     {
+        //         id: 9003,
+        //         name: "A4 Long Notebook",
+        //         price: 179,
+        //         oldPrice: 249,
+        //         rating: 4.3,
+        //         image: "https://images.unsplash.com/photo-1499951360447-b19be8fe80f5?auto=format&fit=crop&w=700&q=80",
+        //         description: "Large A4 notebook providing plenty of writing space for assignments, project work, office notes and detailed study material."
+        //     },
+
+        //     {
+        //         id: 9004,
+        //         name: "School Bag",
+        //         price: 899,
+        //         oldPrice: 1299,
+        //         rating: 4.5,
+        //         image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=80",
+        //         description: "Spacious school bag with multiple compartments for books, notebooks, lunch box and stationery. Comfortable design suitable for everyday school use."
+        //     },
+
+        //     {
+        //         id: 9005,
+        //         name: "Eraser Pack",
+        //         price: 99,
+        //         oldPrice: 149,
+        //         rating: 4.2,
+        //         image: "https://images.unsplash.com/photo-1583485088034-697b5bc54ccd?auto=format&fit=crop&w=700&q=80",
+        //         description: "Soft and smooth eraser pack designed for clean corrections without damaging paper. Useful for school, drawing and everyday writing."
+        //     },
+
+        //     {
+        //         id: 9006,
+        //         name: "Color Pencils Set",
+        //         price: 299,
+        //         oldPrice: 449,
+        //         rating: 4.6,
+        //         image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80",
+        //         description: "Bright color pencil set with smooth coloring performance. Great for school projects, drawings, creative activities and art practice."
+        //     },
+
+        //     {
+        //         id: 9007,
+        //         name: "Sketch Pens Set",
+        //         price: 199,
+        //         oldPrice: 299,
+        //         rating: 4.5,
+        //         image: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=700&q=80",
+        //         description: "Vibrant sketch pens with smooth ink flow and bright colors. Perfect for drawing, school projects, posters and creative artwork."
+        //     },
+
+        //     {
+        //         id: 9008,
+        //         name: "Wax Crayons Set",
+        //         price: 149,
+        //         oldPrice: 229,
+        //         rating: 4.4,
+        //         image: "https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=700&q=80",
+        //         description: "Colorful wax crayons designed for smooth and easy drawing. Suitable for children, school art projects and creative coloring activities."
+        //     },
+
+        //     {
+        //         id: 9009,
+        //         name: "Geometry Box",
+        //         price: 249,
+        //         oldPrice: 349,
+        //         rating: 4.5,
+        //         image: "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=700&q=80",
+        //         description: "Complete geometry box with essential mathematical instruments for students. Useful for geometry, measurements, diagrams and school assignments."
+        //     },
+
+        //     {
+        //         id: 9010,
+        //         name: "Maths Instrument Set",
+        //         price: 299,
+        //         oldPrice: 399,
+        //         rating: 4.3,
+        //         image: "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=700&q=80",
+        //         description: "Useful maths instrument set containing essential tools for accurate drawing, measuring and geometry practice at school or college."
+        //     },
+
+        //     {
+        //         id: 9011,
+        //         name: "Craft Scissors",
+        //         price: 149,
+        //         oldPrice: 199,
+        //         rating: 4.2,
+        //         image: "https://images.unsplash.com/photo-1580477667995-2b94f01c9516?auto=format&fit=crop&w=700&q=80",
+        //         description: "Sharp and comfortable craft scissors suitable for paper cutting, school projects, DIY crafts and everyday stationery work."
+        //     },
+
+        //     {
+        //         id: 9012,
+        //         name: "Stapler",
+        //         price: 129,
+        //         oldPrice: 199,
+        //         rating: 4.3,
+        //         image: "https://images.unsplash.com/photo-1586282391129-76a6df230234?auto=format&fit=crop&w=700&q=80",
+        //         description: "Compact and easy-to-use stapler for organizing documents, school assignments and office papers. Designed for smooth everyday stapling."
+        //     },
+
+        //     {
+        //         id: 9013,
+        //         name: "Sticky Notes Pack",
+        //         price: 129,
+        //         oldPrice: 199,
+        //         rating: 4.4,
+        //         image: "https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=700&q=80",
+        //         description: "Colorful sticky notes for reminders, quick notes, bookmarks and study organization. Useful for students, offices and home planning."
+        //     },
+
+        //     {
+        //         id: 9014,
+        //         name: "Document Folder",
+        //         price: 179,
+        //         oldPrice: 249,
+        //         rating: 4.3,
+        //         image: "https://images.unsplash.com/photo-1586282391129-76a6df230234?auto=format&fit=crop&w=700&q=80",
+        //         description: "Durable document folder designed to keep certificates, papers, assignments and important documents safely organized."
+        //     },
+
+        //     {
+        //         id: 9015,
+        //         name: "File Folder Set",
+        //         price: 249,
+        //         oldPrice: 349,
+        //         rating: 4.4,
+        //         image: "https://images.unsplash.com/photo-1455885666463-4c7d8c8b1d85?auto=format&fit=crop&w=700&q=80",
+        //         description: "Useful file folder set for organizing office documents, school papers, project files and important records in one place."
+        //     },
+
+        //     {
+        //         id: 9016,
+        //         name: "School Pencil Pouch",
+        //         price: 199,
+        //         oldPrice: 299,
+        //         rating: 4.5,
+        //         image: "https://images.unsplash.com/photo-1516962215378-7fa2e137ae93?auto=format&fit=crop&w=700&q=80",
+        //         description: "Compact pencil pouch with enough space for stationery essentials. Easy to carry and ideal for school, college and everyday study."
+        //     },
+
+        //     {
+        //         id: 9017,
+        //         name: "Highlighter Set",
+        //         price: 179,
+        //         oldPrice: 279,
+        //         rating: 4.6,
+        //         image: "https://images.unsplash.com/photo-1580130379624-3a069adbffc5?auto=format&fit=crop&w=700&q=80",
+        //         description: "Bright highlighter set designed to mark important points in textbooks, notes and documents. Great for studying, revision and office work."
+        //     },
+
+        //     {
+        //         id: 9018,
+        //         name: "Sharpener Pack",
+        //         price: 99,
+        //         oldPrice: 149,
+        //         rating: 4.2,
+        //         image: "https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=700&q=80",
+        //         description: "Compact sharpener pack designed for clean and precise pencil sharpening. Suitable for students, artists and everyday stationery use."
+        //     },
+
+        //     {
+        //         id: 9019,
+        //         name: "Study Planner & Organizer",
+        //         price: 299,
+        //         oldPrice: 449,
+        //         rating: 4.5,
+        //         image: "https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=700&q=80",
+        //         description: "Practical study planner for organizing daily tasks, homework, goals and important activities. Helps students manage their study schedule effectively."
+        //     },
+
+        //     {
+        //         id: 9020,
+        //         name: "Drawing & Writing Pad",
+        //         price: 229,
+        //         oldPrice: 349,
+        //         rating: 4.4,
+        //         image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=700&q=80",
+        //         description: "Smooth drawing and writing pad suitable for sketches, practice work, school activities and creative ideas. Provides a comfortable surface for everyday use."
+        //     }
+
+        // ];
+
+
+        /* =====================================================
+                            SHARED WISHLIST
+        ===================================================== */
+
+        let shopkartWishlist =
+            JSON.parse(localStorage.getItem("shopkartWishlist")) || [];
+
+
+        /* =====================================================
+                            SHARED CART
+        ===================================================== */
+
+        let stationeryCart =
+            JSON.parse(localStorage.getItem("shopkartCart")) || [];
+
+
+        /* =====================================================
+                            GET STARS
+        ===================================================== */
+
+        function getStars(rating) {
+
+            const fullStars = Math.floor(rating);
+            const halfStar = rating % 1 >= 0.5;
+
+            let stars = "";
+
+            for (let i = 0; i < fullStars; i++) {
+                stars += "★";
+            }
+
+            if (halfStar) {
+                stars += "★";
+            }
+
+            return stars;
+
+        }
+
+
+        /* =====================================================
+                        DISPLAY PRODUCTS
+        ===================================================== */
+
+        function displayStationeryProducts(list = stationeryProducts) {
+
+            const grid =
+                document.getElementById("stationeryProductGrid");
+
+            if (!grid) return;
+
+
+            if (list.length === 0) {
+
+                grid.innerHTML = `
+            <div class="text-center p-5" style="grid-column:1/-1;">
+                <h4>No products found</h4>
+                <p class="text-muted">
+                    Try searching for another stationery product.
+                </p>
+            </div>
+        `;
+
+                return;
+            }
+
+
+            grid.innerHTML = list.map(product => {
+
+                const liked =
+                    shopkartWishlist.some(
+                        item => item.id === product.id
+                    );
+
+
+                const discount =
+                    product.oldPrice > product.price
+                        ? Math.round(
+                            ((product.oldPrice - product.price) /
+                                product.oldPrice) * 100
+                        )
+                        : 0;
+
+
+                return `
+
+            <div class="product-card">
+
+                <div class="product-image">
+
+                    <img
+                        src="${product.image}"
+                        alt="${product.name}"
+                    >
+
+
+                    <button
+                        type="button"
+                        class="like-btn ${liked ? "liked" : ""}"
+                        id="like-${product.id}"
+                        onclick="toggleLike(${product.id})"
+                    >
+
+                        <i class="fa-${liked ? "solid" : "regular"} fa-heart"></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="product-info">
+
+                    <h3>
+                        ${product.name}
+                    </h3>
+
+
+                    <div class="rating">
+
+                        ${getStars(product.rating)}
+
+                        <span>
+                            ${product.rating}
+                        </span>
+
+                    </div>
+
+
+                    <div>
+
+                        <span class="current-price">
+                            ₹${product.price.toLocaleString("en-IN")}
+                        </span>
+
+
+                        <span class="old-price">
+                            ₹${product.oldPrice.toLocaleString("en-IN")}
+                        </span>
+
+
+                        <span class="discount">
+                            ${discount}% off
+                        </span>
+
+                    </div>
+
+
+                    
+
+                    
+<div class="product-buttons">
+
+    <button
+        type="button"
+        class="cart-btn"
+        onclick="addToStationeryCart(${product.id})"
+    >
+        Add to Cart
+    </button>
+
+    <button
+        type="button"
+        class="details-btn"
+        onclick="showStationeryDetails(${product.id})"
+    >
+        Details
+    </button>
+
+</div>
+
+
+
+                </div>
+
+            </div>
+
+        `;
+
+            }).join("");
+
+        }
+
+
+        /* =====================================================
+                            TOGGLE LIKE
+        ===================================================== */
+
+        function toggleLike(id) {
+
+            const product =
+                stationeryProducts.find(
+                    p => p.id === id
+                );
+
+            if (!product) return;
+
+
+            const index =
+                shopkartWishlist.findIndex(
+                    item => item.id === id
+                );
+
+
+            if (index === -1) {
+
+                shopkartWishlist.push(product);
+
+                showToast("Added to Wishlist ❤️");
+
+            } else {
+
+                shopkartWishlist.splice(index, 1);
+
+                showToast("Removed from Wishlist");
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartWishlist",
+                JSON.stringify(shopkartWishlist)
+            );
+
+
+            restoreWishlistButtons();
+
+            updateWishlistCount();
+
+        }
+
+
+        /* =====================================================
+                        RESTORE HEART BUTTONS
+        ===================================================== */
+
+        function restoreWishlistButtons() {
+
+            stationeryProducts.forEach(product => {
+
+                const button =
+                    document.getElementById(
+                        "like-" + product.id
+                    );
+
+                if (!button) return;
+
+
+                const liked =
+                    shopkartWishlist.some(
+                        item => item.id === product.id
+                    );
+
+
+                if (liked) {
+
+                    button.classList.add("liked");
+
+                    button.innerHTML =
+                        '<i class="fa-solid fa-heart"></i>';
+
+                } else {
+
+                    button.classList.remove("liked");
+
+                    button.innerHTML =
+                        '<i class="fa-regular fa-heart"></i>';
+
+                }
+
+            });
+
+        }
+
+
+        /* =====================================================
+                        WISHLIST COUNT
+        ===================================================== */
+
+        function updateWishlistCount() {
+
+            const count =
+                document.getElementById("wishlistCount");
+
+            if (count) {
+                count.textContent =
+                    shopkartWishlist.length;
+            }
+
+        }
+
+
+        /* =====================================================
+                        SHOW STATIONERY WISHLIST
+        ===================================================== */
+
+        function showStationeryWishlist() {
+
+            const container =
+                document.getElementById(
+                    "stationeryWishlistBody"
+                );
+
+            if (!container) return;
+
+
+            if (shopkartWishlist.length === 0) {
+
+                container.innerHTML = `
+
+            <div class="text-center p-4">
+
+                <i
+                    class="fa-regular fa-heart"
+                    style="font-size:45px;color:#aaa;"
+                ></i>
+
+                <h5 class="mt-3">
+                    Your Wishlist is Empty
+                </h5>
+
+                <p class="text-muted">
+                    Add your favourite stationery products.
+                </p>
+
+            </div>
+
+        `;
+
+            } else {
+
+                container.innerHTML =
+                    shopkartWishlist.map(product => `
+
+                <div
+                    class="d-flex align-items-center border-bottom py-3 gap-3"
+                >
+
+                    <img
+                        src="${product.image}"
+                        alt="${product.name}"
+                        width="80"
+                        height="70"
+                        style="
+                            object-fit:cover;
+                            border-radius:5px;
+                        "
+                    >
+
+
+                    <div class="flex-grow-1">
+
+                        <h6 class="mb-1">
+                            ${product.name}
+                        </h6>
+
+
+                        <strong>
+                            ₹${product.price.toLocaleString("en-IN")}
+                        </strong>
+
+
+                        <div class="mt-2">
+
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-danger"
+                                onclick="removeFromWishlist(${product.id})"
+                            >
+                                Remove
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="button"
+                        class="btn btn-warning btn-sm"
+                        onclick="addToStationeryCart(${product.id})"
+                    >
+
+                        Add to Cart
+
+                    </button>
+
+                </div>
+
+            `).join("");
+
+            }
+
+
+            const modalElement =
+                document.getElementById(
+                    "stationeryWishlistModal"
+                );
+
+            if (modalElement) {
+
+                new bootstrap.Modal(
+                    modalElement
+                ).show();
+
+            }
+
+        }
+
+
+        /* =====================================================
+                        REMOVE FROM WISHLIST
+        ===================================================== */
+
+        function removeFromWishlist(id) {
+
+            shopkartWishlist =
+                shopkartWishlist.filter(
+                    product => product.id !== id
+                );
+
+
+            localStorage.setItem(
+                "shopkartWishlist",
+                JSON.stringify(shopkartWishlist)
+            );
+
+
+            updateWishlistCount();
+
+            restoreWishlistButtons();
+
+            showStationeryWishlist();
+
+        }
+
+
+        /* =====================================================
+                                    CART
+        ===================================================== */
+
+        function addToStationeryCart(id) {
+
+            const product =
+                stationeryProducts.find(
+                    p => p.id === id
+                );
+
+            if (!product) return;
+
+
+            const existing =
+                stationeryCart.find(
+                    item => item.id === id
+                );
+
+
+            if (existing) {
+
+                existing.quantity++;
+
+            } else {
+
+                stationeryCart.push({
+
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+
+                });
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(stationeryCart)
+            );
+
+
+            updateCartCount();
+
+            showToast("Added to Cart 🛒");
+
+        }
+
+
+        /* =====================================================
+                            CART COUNT
+        ===================================================== */
+
+        function updateCartCount() {
+
+            const count =
+                stationeryCart.reduce(
+                    (total, item) =>
+                        total + item.quantity,
+                    0
+                );
+
+
+            const cartCount =
+                document.getElementById("cartCount");
+
+            if (cartCount) {
+                cartCount.textContent = count;
+            }
+
+        }
+
+
+        /* =====================================================
+                            OPEN CART
+        ===================================================== */
+
+        function openStationeryCart() {
+
+            renderStationeryCart();
+
+
+            new bootstrap.Modal(
+                document.getElementById(
+                    "stationeryCartModal"
+                )
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                            RENDER CART
+        ===================================================== */
+
+        function renderStationeryCart() {
+
+            const body =
+                document.getElementById(
+                    "stationeryCartBody"
+                );
+
+            if (!body) return;
+
+
+            if (stationeryCart.length === 0) {
+
+                body.innerHTML = `
+
+            <div class="text-center p-4">
+
+                <h5>
+                    Your Cart is Empty 🛒
+                </h5>
+
+                <p>
+                    Add stationery products to your cart.
+                </p>
+
+            </div>
+
+        `;
+
+                return;
+            }
+
+
+            let total = 0;
+
+
+            body.innerHTML =
+                stationeryCart.map(item => {
+
+                    total +=
+                        item.price * item.quantity;
+
+
+                    return `
+
+                <div class="d-flex align-items-center border-bottom py-3">
+
+                    <img
+                        src="${item.image}"
+                        width="90"
+                        height="75"
+                        style="
+                            object-fit:cover;
+                            border-radius:5px;
+                        "
+                    >
+
+
+                    <div class="ms-3 flex-grow-1">
+
+                        <h6>
+                            ${item.name}
+                        </h6>
+
+
+                        <strong>
+                            ₹${item.price.toLocaleString("en-IN")}
+                        </strong>
+
+
+                        <div class="mt-2">
+
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-secondary"
+                                onclick="changeStationeryQuantity(${item.id}, -1)"
+                            >
+                                −
+                            </button>
+
+
+                            <span class="mx-2">
+                                ${item.quantity}
+                            </span>
+
+
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-secondary"
+                                onclick="changeStationeryQuantity(${item.id}, 1)"
+                            >
+                                +
+                            </button>
+
+
+                            <button
+                                type="button"
+                                class="btn btn-sm btn-danger ms-3"
+                                onclick="removeFromStationeryCart(${item.id})"
+                            >
+                                Remove
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+                }).join("") + `
+
+            <div class="text-end mt-4">
+
+                <h4>
+                    Total:
+                    ₹${total.toLocaleString("en-IN")}
+                </h4>
+
+
+                <button
+                    type="button"
+                    class="btn btn-warning mt-2"
+                    onclick="checkoutStationeryCart()"
+                >
+
+                    Proceed to Checkout
+
+                </button>
+
+            </div>
+
+        `;
+
+        }
+
+
+        /* =====================================================
+                        CHANGE CART QUANTITY
+        ===================================================== */
+
+        function changeStationeryQuantity(id, change) {
+
+            const item =
+                stationeryCart.find(
+                    item => item.id === id
+                );
+
+            if (!item) return;
+
+
+            item.quantity += change;
+
+
+            if (item.quantity <= 0) {
+
+                stationeryCart =
+                    stationeryCart.filter(
+                        item => item.id !== id
+                    );
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(stationeryCart)
+            );
+
+
+            updateCartCount();
+
+            renderStationeryCart();
+
+        }
+
+
+        /* =====================================================
+                        REMOVE FROM CART
+        ===================================================== */
+
+        function removeFromStationeryCart(id) {
+
+            stationeryCart =
+                stationeryCart.filter(
+                    item => item.id !== id
+                );
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(stationeryCart)
+            );
+
+
+            updateCartCount();
+
+            renderStationeryCart();
+
+            showToast("Removed from Cart");
+
+        }
+
+
+        /* =====================================================
+                            CHECKOUT
+        ===================================================== */
+
+        function checkoutStationeryCart() {
+
+            if (stationeryCart.length === 0) {
+
+                showToast("Your cart is empty");
+
+                return;
+
+            }
+
+
+            alert("Checkout feature coming soon!");
+
+        }
+
+
+        /* =====================================================
+                                DETAILS
+        ===================================================== */
+
+        function showStationeryDetails(id) {
+
+            const product =
+                stationeryProducts.find(
+                    p => p.id === id
+                );
+
+            if (!product) return;
+
+
+            document.getElementById(
+                "stationeryDetailsTitle"
+            ).textContent =
+                product.name;
+
+
+            document.getElementById(
+                "stationeryDetailsBody"
+            ).innerHTML = `
+
+        <div class="text-center">
+
+            <img
+                src="${product.image}"
+                style="
+                    width:220px;
+                    height:180px;
+                    object-fit:cover;
+                    border-radius:8px;
+                    margin-bottom:20px;
+                "
+            >
+
+        </div>
+
+
+        <h4>
+            ${product.name}
+        </h4>
+
+
+        <div class="rating mb-2">
+
+            ${getStars(product.rating)}
+
+            ${product.rating}
+
+        </div>
+
+
+        <h4>
+            ₹${product.price.toLocaleString("en-IN")}
+        </h4>
+
+
+        <p class="text-muted mt-3">
+
+            ${product.description}
+
+        </p>
+
+
+        <button
+            type="button"
+            class="btn btn-warning w-100"
+            onclick="addToStationeryCart(${product.id})"
+        >
+
+            Add to Cart
+
+        </button>
+
+    `;
+
+
+            new bootstrap.Modal(
+                document.getElementById(
+                    "stationeryDetailsModal"
+                )
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                                    SEARCH
+        ===================================================== */
+
+        function getStationerySearchResults() {
+
+            const input =
+                document.getElementById(
+                    "stationerySearch"
+                );
+
+            if (!input) return stationeryProducts;
+
+
+            const query =
+                input.value
+                    .toLowerCase()
+                    .trim();
+
+
+            if (!query) {
+
+                return stationeryProducts;
+
+            }
+
+
+            return stationeryProducts.filter(product =>
+
+                product.name
+                    .toLowerCase()
+                    .includes(query)
+
+                ||
+
+                product.description
+                    .toLowerCase()
+                    .includes(query)
+
+            );
+
+        }
+
+
+        function searchStationery() {
+
+            const results =
+                getStationerySearchResults();
+
+
+            displayStationeryProducts(results);
+
+        }
+
+
+        function handleStationerySearch(event) {
+
+            if (event.key === "Enter") {
+
+                searchStationery();
+
+            }
+
+        }
+
+
+        /* =====================================================
+                                CONTACT
+        ===================================================== */
+
+        function showContact() {
+
+            new bootstrap.Modal(
+                document.getElementById(
+                    "contactModal"
+                )
+            ).show();
+
+        }
+
+
+        function sendContact() {
+
+            const name =
+                document.getElementById(
+                    "contactName"
+                ).value.trim();
+
+
+            const email =
+                document.getElementById(
+                    "contactEmail"
+                ).value.trim();
+
+
+            const message =
+                document.getElementById(
+                    "contactMessage"
+                ).value.trim();
+
+
+            if (!name || !email || !message) {
+
+                alert("Please fill all fields.");
+
+                return;
+
+            }
+
+
+            alert(
+                "Thank you! Your message has been sent."
+            );
+
+
+            document.getElementById(
+                "contactName"
+            ).value = "";
+
+
+            document.getElementById(
+                "contactEmail"
+            ).value = "";
+
+
+            document.getElementById(
+                "contactMessage"
+            ).value = "";
+
+        }
+
+
+        /* =====================================================
+                                    TOAST
+        ===================================================== */
+
+        function showToast(message) {
+
+            const toast =
+                document.getElementById(
+                    "toastMessage"
+                );
+
+            if (!toast) return;
+
+
+            toast.textContent =
+                message;
+
+
+            toast.style.display =
+                "block";
+
+
+            setTimeout(() => {
+
+                toast.style.display =
+                    "none";
+
+            }, 2000);
+
+        }
+
+
+        /* =====================================================
+                                PAGE LOAD
+        ===================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                displayStationeryProducts();
+
+                updateWishlistCount();
+
+                updateCartCount();
+
+                restoreWishlistButtons();
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

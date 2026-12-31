@@ -1,0 +1,2995 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopKart - Western Collection</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f3f3;
+            font-family: Arial, sans-serif;
+            color: #111;
+        }
+
+        /* =====================================================
+                           TOP NAVBAR
+        ===================================================== */
+
+        .top-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #131921;
+            color: white;
+            padding: 12px 25px;
+        }
+
+        .nav-container {
+            display: grid;
+            grid-template-columns: 220px 1fr 300px;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #ff9900;
+        }
+
+        .search-box {
+            display: flex;
+            width: 100%;
+            transform: 0.3s;
+        }
+
+        .search-box button:hover {
+            background-color: #ff9900;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 11px 15px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .search-box button {
+            width: 55px;
+            border: none;
+            background: #febd69;
+            cursor: pointer;
+            font-size: 18px;
+
+        }
+
+
+
+        .right-nav {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .right-nav a,
+        .right-nav button {
+            color: white;
+            text-decoration: none;
+            background: none;
+            border: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .right-nav i {
+            margin-right: 5px;
+        }
+
+        .count {
+            background: #ffd814;
+            color: #111;
+            padding: 2px 7px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+
+
+
+
+
+        /* =====================================================
+                           PAGE HEADER
+        ===================================================== */
+
+        .page-header {
+            background: white;
+            text-align: center;
+            padding: 45px 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .page-header h1 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            max-width: 800px;
+            margin: auto;
+            color: #555;
+            font-size: 16px;
+        }
+
+        /* =====================================================
+                           PRODUCT SECTION
+        ===================================================== */
+
+        .product-section {
+            max-width: 1400px;
+            margin: auto;
+            padding: 40px 25px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .product-count {
+            color: #666;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+        /* =====================================================
+                           PRODUCT CARD
+        ===================================================== */
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.18);
+        }
+
+        .product-image {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            background: #eee;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .like-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: #555;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            z-index: 5;
+        }
+
+        .like-btn.liked {
+            color: red;
+        }
+
+        .product-info {
+            padding: 17px;
+        }
+
+        .product-info h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            min-height: 42px;
+        }
+
+        .category-name {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .rating {
+            color: #f5a623;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .rating span {
+            color: #555;
+            margin-left: 5px;
+        }
+
+        .price {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .old-price {
+            color: #777;
+            text-decoration: line-through;
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .discount {
+            color: #067d62;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .cart-btn {
+            flex: 1;
+            border: none;
+            background: #ffd814;
+            padding: 9px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .details-btn {
+            flex: 1;
+            border: 1px solid #aaa;
+            background: white;
+            padding: 9px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-btn:hover {
+            background: #f7ca00;
+        }
+
+        .details-btn:hover {
+            background: #f3f3f3;
+        }
+
+        /* =====================================================
+                           SEARCH MESSAGE
+        ===================================================== */
+
+        .no-result {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 8px;
+            color: #666;
+            font-size: 18px;
+        }
+
+        /* =====================================================
+                           INFO SECTION
+        ===================================================== */
+
+        .info-section {
+            background: white;
+            padding: 50px 25px;
+            margin-top: 20px;
+        }
+
+        .info-section h2 {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .info-section>p {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .info-boxes {
+            max-width: 1000px;
+            margin: 35px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .info-box {
+            text-align: center;
+            padding: 25px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .info-box i {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .info-box h4 {
+            font-weight: 700;
+        }
+
+        .info-box p {
+            color: #666;
+            margin: 0;
+        }
+
+        /* =====================================================
+                           FOOTER
+        ===================================================== */
+
+        footer {
+            background: #131921;
+            color: white;
+            padding: 45px 25px 20px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 35px;
+        }
+
+        footer h4 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        footer p,
+        footer a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        footer a {
+            display: block;
+        }
+
+        footer a:hover {
+            color: #ffd814;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3a4553;
+            margin-top: 35px;
+            padding-top: 20px;
+            text-align: center;
+            color: #aaa;
+        }
+
+        .back-top {
+            background: #37475a;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 16px;
+
+            cursor: pointer;
+
+            font-size: 13px;
+        }
+
+        .back-top:hover {
+            background: #485769;
+        }
+
+        /* =====================================================
+                           MODAL
+        ===================================================== */
+
+        .modal-product-image {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .modal-price {
+            font-size: 25px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        /* =====================================================
+                           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width:1100px) {
+
+            .nav-container {
+                grid-template-columns: 180px 1fr;
+            }
+
+            .right-nav {
+                grid-column: 1 / -1;
+                justify-content: center;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .top-navbar {
+                padding: 12px 15px;
+            }
+
+            .nav-container {
+                display: block;
+            }
+
+            .logo {
+                display: block;
+                text-align: center;
+                margin-bottom: 12px;
+            }
+
+            .right-nav {
+                margin-top: 12px;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-image {
+                height: 250px;
+            }
+
+            .info-boxes {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:480px) {
+
+            .product-section {
+                padding: 30px 12px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 320px;
+            }
+
+            .section-heading {
+                display: block;
+            }
+
+            .section-heading h2 {
+                font-size: 24px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================================
+                       TOP NAVBAR
+===================================================== -->
+
+    <nav class="top-navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                Shop<span>Kart</span>
+            </a>
+
+            <div class="search-box">
+
+                <input type="text" id="westernSearch" placeholder="Search Western..." onkeyup="searchWestern()">
+
+                <button onclick="searchWestern()">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+            </div>
+
+            <div class="right-nav">
+
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+
+                <button onclick="showWesternWishlist()">
+
+                    <i class="fa-solid fa-heart"></i>
+                    Wishlist
+
+                    <span class="count" id="wishlistCount">
+                        0
+                    </span>
+
+                </button>
+
+                <button onclick="openWesternCart()">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Cart
+
+                    <span class="count" id="cartCount">
+                        0
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================================
+                       PAGE HEADER
+===================================================== -->
+
+    <section class="page-header">
+
+        <h1>Western Collection</h1>
+
+        <p>
+            Discover stylish western dresses, party wear dresses,
+            short dresses, western sarees, tops, skirts, jumpsuits,
+            gowns, co-ord sets and casual western wear at ShopKart.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+                       PRODUCTS
+===================================================== -->
+
+    <section class="product-section">
+
+        <div class="section-heading">
+
+            <h2>
+                Western Products
+            </h2>
+
+            <div class="product-count">
+                <span id="productCount">10</span> Products
+            </div>
+
+        </div>
+
+
+        <div class="product-grid" id="westernGrid">
+
+
+            <!-- PRODUCT 1 -->
+
+            <!-- <div class="product-card" data-name="Elegant Black Mini Dress">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=80"
+                        alt="Elegant Black Mini Dress">
+
+                    <button class="like-btn" id="like-2001" onclick="toggleWesternLike(2001)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Western Dresses
+                    </div>
+
+                    <h3>
+                        Elegant Black Mini Dress
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(124)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹1,499
+                    </div>
+
+                    <span class="old-price">
+                        ₹2,499
+                    </span>
+
+                    <span class="discount">
+                        40% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button class="cart-btn" onclick="addToWesternCart(2001)">
+                            Add to Cart
+                        </button>
+
+                        <button class="details-btn" onclick="showWesternDetails(2001)">
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 2 -->
+
+            <!-- <div class="product-card" data-name="Floral Summer Midi Dress">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=700&q=80"
+                        alt="Floral Summer Midi Dress">
+
+                    <button class="like-btn" id="like-2002" onclick="toggleWesternLike(2002)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Western Dresses
+                    </div>
+
+                    <h3>
+                        Floral Summer Midi Dress
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★☆
+                        <span>(98)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹1,299
+                    </div>
+
+                    <span class="old-price">
+                        ₹2,099
+                    </span>
+
+                    <span class="discount">
+                        38% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button class="cart-btn" onclick="addToWesternCart(2002)">
+                            Add to Cart
+                        </button>
+
+                        <button class="details-btn" onclick="showWesternDetails(2002)">
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 3 -->
+
+            <!-- <div class="product-card" data-name="Off-Shoulder Party Dress">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80"
+                        alt="Off-Shoulder Party Dress">
+
+                    <button class="like-btn" id="like-2003" onclick="toggleWesternLike(2003)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Party Wear Dresses
+                    </div>
+
+                    <h3>
+                        Off-Shoulder Party Dress
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(156)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹1,799
+                    </div>
+
+                    <span class="old-price">
+                        ₹2,999
+                    </span>
+
+                    <span class="discount">
+                        40% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button class="cart-btn" onclick="addToWesternCart(2003)">
+                            Add to Cart
+                        </button>
+
+                        <button class="details-btn" onclick="showWesternDetails(2003)">
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 4 -->
+
+            <!-- <div class="product-card" data-name="Western Co-ord Set">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=700&q=80"
+                        alt="Western Co-ord Set">
+
+                    <button class="like-btn" id="like-2004" onclick="toggleWesternLike(2004)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Co-ord Sets
+                    </div>
+
+                    <h3>
+                        Western Co-ord Set
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★☆
+                        <span>(87)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹1,599
+                    </div>
+
+                    <span class="old-price">
+                        ₹2,499
+                    </span>
+
+                    <span class="discount">
+                        36% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button class="cart-btn" onclick="addToWesternCart(2004)">
+                            Add to Cart
+                        </button>
+
+                        <button class="details-btn" onclick="showWesternDetails(2004)">
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 5 -->
+
+            <!-- <div class="product-card" data-name="Denim Skirt & Top Set">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80"
+                        alt="Denim Skirt and Top Set">
+
+                    <button class="like-btn" id="like-2005" onclick="toggleWesternLike(2005)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Skirts
+                    </div>
+
+                    <h3>
+                        Denim Skirt & Top Set
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(112)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹1,399
+                    </div>
+
+                    <span class="old-price">
+                        ₹2,199
+                    </span>
+
+                    <span class="discount">
+                        36% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button class="cart-btn" onclick="addToWesternCart(2005)">
+                            Add to Cart
+                        </button>
+
+                        <button class="details-btn" onclick="showWesternDetails(2005)">
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 6 -->
+
+            <!-- <div class="product-card" data-name="Stylish Jumpsuit">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80"
+                        alt="Stylish Jumpsuit">
+
+                    <button class="like-btn" id="like-2006" onclick="toggleWesternLike(2006)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Jumpsuits
+                    </div>
+
+                    <h3>
+                        Stylish Jumpsuit
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★☆
+                        <span>(76)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹1,699
+                    </div>
+
+                    <span class="old-price">
+                        ₹2,699
+                    </span>
+
+                    <span class="discount">
+                        37% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button class="cart-btn" onclick="addToWesternCart(2006)">
+                            Add to Cart
+                        </button>
+
+                        <button class="details-btn" onclick="showWesternDetails(2006)">
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 7 -->
+
+            <!-- <div class="product-card" data-name="Evening Gown Dress">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80"
+                        alt="Evening Gown Dress">
+
+                    <button class="like-btn" id="like-2007" onclick="toggleWesternLike(2007)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Gowns
+                    </div>
+
+                    <h3>
+                        Evening Gown Dress
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(134)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹2,499
+                    </div>
+
+                    <span class="old-price">
+                        ₹3,999
+                    </span>
+
+                    <span class="discount">
+                        38% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button class="cart-btn" onclick="addToWesternCart(2007)">
+                            Add to Cart
+                        </button>
+
+                        <button class="details-btn" onclick="showWesternDetails(2007)">
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 8 -->
+
+            <!-- <div class="product-card" data-name="Short Bodycon Dress">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80"
+                        alt="Short Bodycon Dress">
+
+                    <button class="like-btn" id="like-2008" onclick="toggleWesternLike(2008)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Short Dresses
+                    </div>
+
+                    <h3>
+                        Short Bodycon Dress
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★☆
+                        <span>(103)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹1,199
+                    </div>
+
+                    <span class="old-price">
+                        ₹1,999
+                    </span>
+
+                    <span class="discount">
+                        40% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button class="cart-btn" onclick="addToWesternCart(2008)">
+                            Add to Cart
+                        </button>
+
+                        <button class="details-btn" onclick="showWesternDetails(2008)">
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 9 -->
+
+            <!-- <div class="product-card" data-name="Casual Crop Top">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=80"
+                        alt="Casual Crop Top">
+
+                    <button class="like-btn" id="like-2009" onclick="toggleWesternLike(2009)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Tops
+                    </div>
+
+                    <h3>
+                        Casual Crop Top
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(91)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹699
+                    </div>
+
+                    <span class="old-price">
+                        ₹1,199
+                    </span>
+
+                    <span class="discount">
+                        42% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button class="cart-btn" onclick="addToWesternCart(2009)">
+                            Add to Cart
+                        </button>
+
+                        <button class="details-btn" onclick="showWesternDetails(2009)">
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 10 -->
+
+            <!-- <div class="product-card" data-name="Western Party Wear Dress">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80"
+                        alt="Western Party Wear Dress">
+
+                    <button class="like-btn" id="like-2010" onclick="toggleWesternLike(2010)">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Party Wear Dresses
+                    </div>
+
+                    <h3>
+                        Western Party Wear Dress
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(145)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹1,899
+                    </div>
+
+                    <span class="old-price">
+                        ₹3,099
+                    </span>
+
+                    <span class="discount">
+                        39% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button class="cart-btn" onclick="addToWesternCart(2010)">
+                            Add to Cart
+                        </button>
+
+                        <button class="details-btn" onclick="showWesternDetails(2010)">
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- =================================================
+                    CATEGORY CARDS
+          ================================================== -->
+
+            <!-- <div class="product-card">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=700&q=80"
+                        alt="Western Dresses">
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Category
+                    </div>
+
+                    <h3>
+                        Western Dresses
+                    </h3>
+
+                    <p>
+                        Stylish western dresses for every occasion.
+                    </p>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- <div class="product-card">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80"
+                        alt="Party Wear Dresses">
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Category
+                    </div>
+
+                    <h3>
+                        Party Wear Dresses
+                    </h3>
+
+                    <p>
+                        Glamorous dresses for parties and events.
+                    </p>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- <div class="product-card">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80"
+                        alt="Short Dresses">
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Category
+                    </div>
+
+                    <h3>
+                        Short Dresses
+                    </h3>
+
+                    <p>
+                        Trendy short dresses for modern looks.
+                    </p>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- <div class="product-card">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80"
+                        alt="Western Sarees">
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Category
+                    </div>
+
+                    <h3>
+                        Western Sarees
+                    </h3>
+
+                    <p>
+                        Modern sarees with a western touch.
+                    </p>
+
+                </div>
+
+            </div> -->
+
+            <!-- 
+            <div class="product-card">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=80"
+                        alt="Tops">
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Category
+                    </div>
+
+                    <h3>
+                        Tops
+                    </h3>
+
+                    <p>
+                        Stylish tops for casual and party looks.
+                    </p>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- <div class="product-card">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80"
+                        alt="Skirts">
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Category
+                    </div>
+
+                    <h3>
+                        Skirts
+                    </h3>
+
+                    <p>
+                        Trendy skirts for everyday fashion.
+                    </p>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- <div class="product-card">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80"
+                        alt="Jumpsuits">
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Category
+                    </div>
+
+                    <h3>
+                        Jumpsuits
+                    </h3>
+
+                    <p>
+                        Comfortable and stylish jumpsuits.
+                    </p>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- <div class="product-card">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80"
+                        alt="Gowns">
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Category
+                    </div>
+
+                    <h3>
+                        Gowns
+                    </h3>
+
+                    <p>
+                        Elegant gowns for special occasions.
+                    </p>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- <div class="product-card">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=700&q=80"
+                        alt="Co-ord Sets">
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Category
+                    </div>
+
+                    <h3>
+                        Co-ord Sets
+                    </h3>
+
+                    <p>
+                        Matching sets for stylish everyday outfits.
+                    </p>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- <div class="product-card">
+
+                <div class="product-image">
+
+                    <img src="https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80"
+                        alt="Casual Western Wear">
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Category
+                    </div>
+
+                    <h3>
+                        Casual Western Wear
+                    </h3>
+
+                    <p>
+                        Comfortable western fashion for daily wear.
+                    </p>
+
+                </div>
+
+            </div> -->
+
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                       INFO SECTION
+===================================================== -->
+
+    <section class="info-section">
+
+        <h2>
+            About Our Western Collection
+        </h2>
+
+        <p>
+            ShopKart brings you a stylish collection of western fashion
+            including dresses, party wear, short dresses, western sarees,
+            tops, skirts, jumpsuits, gowns, co-ord sets and casual western wear.
+        </p>
+
+        <div class="info-boxes">
+
+            <div class="info-box">
+
+                <i class="fa-solid fa-shirt"></i>
+
+                <h4>
+                    Trending Styles
+                </h4>
+
+                <p>
+                    Latest western fashion styles for every occasion.
+                </p>
+
+            </div>
+
+            <div class="info-box">
+
+                <i class="fa-solid fa-tags"></i>
+
+                <h4>
+                    Best Prices
+                </h4>
+
+                <p>
+                    Stylish products at attractive prices.
+                </p>
+
+            </div>
+
+            <div class="info-box">
+
+                <i class="fa-solid fa-truck-fast"></i>
+
+                <h4>
+                    Fast Delivery
+                </h4>
+
+                <p>
+                    Get your favourite products delivered quickly.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+                         BACK TO TOP
+===================================================== -->
+
+    <div class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+        Back to top
+
+    </div>
+
+
+    <!-- =====================================================
+                       FOOTER
+===================================================== -->
+
+    <footer>
+
+        <!-- <div class="back-top">
+
+        <button onclick="window.scrollTo({top:0, behavior:'smooth'})">
+            Back to Top ↑
+        </button>
+
+    </div> -->
+
+
+        <div class="footer-grid">
+
+            <div>
+
+                <h4>
+                    ShopKart
+                </h4>
+
+                <p>
+                    Your favourite online shopping destination for
+                    fashion and lifestyle products.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Quick Links
+                </h4>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="index.html#categories">
+                    Categories
+                </a>
+
+                <a href="index.html#products">
+                    Popular Products
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Western
+                </h4>
+
+                <a href="#">
+                    Dresses
+                </a>
+
+                <a href="#">
+                    Party Wear
+                </a>
+
+                <a href="#">
+                    Tops
+                </a>
+
+                <a href="#">
+                    Skirts
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Customer Service
+                </h4>
+
+                <a href="#" onclick="showContact()">
+                    Contact Us
+                </a>
+
+                <a href="#">
+                    Help Center
+                </a>
+
+                <a href="#">
+                    Returns
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            © 2026 ShopKart. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+                    DETAILS MODAL
+===================================================== -->
+
+    <div class="modal fade" id="detailsModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="detailsTitle">
+                        Product Details
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <img id="detailsImage" class="modal-product-image" src="" alt="">
+
+                    <h3 id="detailsProductName" class="mt-3"></h3>
+
+                    <p id="detailsCategory"></p>
+
+                    <div id="detailsRating" class="rating"></div>
+
+                    <div id="detailsPrice" class="modal-price"></div>
+
+                    <p id="detailsDescription" class="mt-3"></p>
+
+                    <button id="detailsCartBtn" class="btn btn-warning w-100 mt-3">
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                       WISHLIST MODAL
+===================================================== -->
+
+    <div class="modal fade" id="wishlistModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        My Western Wishlist
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body" id="wishlistBody"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                         CART MODAL
+===================================================== -->
+
+    <div class="modal fade" id="cartModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        Shopping Cart
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body" id="cartBody"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                       CONTACT MODAL
+===================================================== -->
+
+    <div class="modal fade" id="contactModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        Contact Us
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <input type="text" id="contactName" class="form-control mb-3" placeholder="Your Name">
+
+                    <input type="email" id="contactEmail" class="form-control mb-3" placeholder="Your Email">
+
+                    <textarea id="contactMessage" class="form-control mb-3" rows="4"
+                        placeholder="Your Message"></textarea>
+
+                    <button class="btn btn-warning w-100" onclick="sendContact()">
+                        Send Message
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="products.js"></script>
+
+
+
+    <script>
+
+        // /* =====================================================
+        //                        PRODUCT DATA
+        // ===================================================== */
+
+        // const westernProducts = [
+
+        //     {
+        //         id: 2001,
+        //         name: "Elegant Black Mini Dress",
+        //         category: "Western Dresses",
+        //         price: 1499,
+        //         oldPrice: 2499,
+        //         rating: "★★★★★",
+        //         reviews: 124,
+        //         image: "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=700&q=80",
+        //         description: "Elegant black mini dress perfect for parties, outings and special occasions."
+        //     },
+
+        //     {
+        //         id: 2002,
+        //         name: "Floral Summer Midi Dress",
+        //         category: "Western Dresses",
+        //         price: 1299,
+        //         oldPrice: 2099,
+        //         rating: "★★★★☆",
+        //         reviews: 98,
+        //         image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=700&q=80",
+        //         description: "Beautiful floral midi dress designed for a stylish summer look."
+        //     },
+
+        //     {
+        //         id: 2003,
+        //         name: "Off-Shoulder Party Dress",
+        //         category: "Party Wear Dresses",
+        //         price: 1799,
+        //         oldPrice: 2999,
+        //         rating: "★★★★★",
+        //         reviews: 156,
+        //         image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80",
+        //         description: "Stylish off-shoulder party dress for celebrations and evening events."
+        //     },
+
+        //     {
+        //         id: 2004,
+        //         name: "Western Co-ord Set",
+        //         category: "Co-ord Sets",
+        //         price: 1599,
+        //         oldPrice: 2499,
+        //         rating: "★★★★☆",
+        //         reviews: 87,
+        //         image: "https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=700&q=80",
+        //         description: "Trendy matching co-ord set for modern casual and party styling."
+        //     },
+
+        //     {
+        //         id: 2005,
+        //         name: "Denim Skirt & Top Set",
+        //         category: "Skirts",
+        //         price: 1399,
+        //         oldPrice: 2199,
+        //         rating: "★★★★★",
+        //         reviews: 112,
+        //         image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",
+        //         description: "Modern denim skirt and top combination for a fashionable everyday look."
+        //     },
+
+        //     {
+        //         id: 2006,
+        //         name: "Stylish Jumpsuit",
+        //         category: "Jumpsuits",
+        //         price: 1699,
+        //         oldPrice: 2699,
+        //         rating: "★★★★☆",
+        //         reviews: 76,
+        //         image: "https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=700&q=80",
+        //         description: "Comfortable and stylish jumpsuit suitable for casual and party occasions."
+        //     },
+
+        //     {
+        //         id: 2007,
+        //         name: "Evening Gown Dress",
+        //         category: "Gowns",
+        //         price: 2499,
+        //         oldPrice: 3999,
+        //         rating: "★★★★★",
+        //         reviews: 134,
+        //         image: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=700&q=80",
+        //         description: "Elegant evening gown dress for weddings, parties and special events."
+        //     },
+
+        //     {
+        //         id: 2008,
+        //         name: "Short Bodycon Dress",
+        //         category: "Short Dresses",
+        //         price: 1199,
+        //         oldPrice: 1999,
+        //         rating: "★★★★☆",
+        //         reviews: 103,
+        //         image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80",
+        //         description: "Trendy bodycon dress with a stylish fitted silhouette."
+        //     },
+
+        //     {
+        //         id: 2009,
+        //         name: "Casual Crop Top",
+        //         category: "Tops",
+        //         price: 699,
+        //         oldPrice: 1199,
+        //         rating: "★★★★★",
+        //         reviews: 91,
+        //         image: "https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=700&q=80",
+        //         description: "Comfortable casual crop top perfect for jeans, skirts and everyday wear."
+        //     },
+
+        //     {
+        //         id: 2010,
+        //         name: "Western Party Wear Dress",
+        //         category: "Party Wear Dresses",
+        //         price: 1899,
+        //         oldPrice: 3099,
+        //         rating: "★★★★★",
+        //         reviews: 145,
+        //         image: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80",
+        //         description: "Premium western party wear dress for a glamorous and stylish look."
+        //     }
+
+        // ];
+
+
+        /* =====================================================
+                               WISHLIST
+        ===================================================== */
+
+        // let westernWishlist =
+        //     JSON.parse(localStorage.getItem("westernWishlist")) || [];
+
+
+        // function toggleWesternLike(id) {
+
+        //     const index = westernWishlist.indexOf(id);
+
+        //     if (index === -1) {
+
+        //         westernWishlist.push(id);
+
+        //     } else {
+
+        //         westernWishlist.splice(index, 1);
+
+        //     }
+
+        //     localStorage.setItem(
+        //         "westernWishlist",
+        //         JSON.stringify(westernWishlist)
+        //     );
+
+        //     updateWishlistCount();
+
+        //     updateLikeButtons();
+
+        // }
+
+
+        // /* =====================================================
+        //                    UPDATE WISHLIST COUNT
+        // ===================================================== */
+
+        // function updateWishlistCount() {
+
+        //     document.getElementById("wishlistCount").textContent =
+        //         westernWishlist.length;
+
+        // }
+
+
+        // /* =====================================================
+        //                    UPDATE LIKE BUTTONS
+        // ===================================================== */
+
+        // function updateLikeButtons() {
+
+        //     westernProducts.forEach(product => {
+
+        //         const btn =
+        //             document.getElementById("like-" + product.id);
+
+        //         if (!btn) return;
+
+        //         if (westernWishlist.includes(product.id)) {
+
+        //             btn.classList.add("liked");
+
+        //             btn.innerHTML =
+        //                 '<i class="fa-solid fa-heart"></i>';
+
+        //         } else {
+
+        //             btn.classList.remove("liked");
+
+        //             btn.innerHTML =
+        //                 '<i class="fa-regular fa-heart"></i>';
+
+        //         }
+
+        //     });
+
+        // }
+
+
+        // /* =====================================================
+        //                        SHOW WISHLIST
+        // ===================================================== */
+
+        // function showWesternWishlist() {
+
+        //     const body =
+        //         document.getElementById("wishlistBody");
+
+        //     if (westernWishlist.length === 0) {
+
+        //         body.innerHTML = `
+        //     <div class="text-center py-5">
+        //         <i class="fa-regular fa-heart fa-3x mb-3"></i>
+        //         <h5>Your wishlist is empty</h5>
+        //         <p class="text-muted">
+        //             Add products to your wishlist.
+        //         </p>
+        //     </div>
+        // `;
+
+        //     } else {
+
+        //         body.innerHTML = "";
+
+        //         westernWishlist.forEach(id => {
+
+        //             const product =
+        //                 westernProducts.find(p => p.id === id);
+
+        //             if (!product) return;
+
+        //             body.innerHTML += `
+
+        //         <div class="d-flex align-items-center
+        //                     border-bottom py-3 mb-3">
+
+        //             <img
+        //                 src="${product.image}"
+        //                 style="
+        //                     width:80px;
+        //                     height:80px;
+        //                     object-fit:cover;
+        //                     border-radius:6px;
+        //                 "
+        //             >
+
+        //             <div class="ms-3 flex-grow-1">
+
+        //                 <h6 class="mb-1">
+        //                     ${product.name}
+        //                 </h6>
+
+        //                 <strong>
+        //                     ₹${product.price.toLocaleString("en-IN")}
+        //                 </strong>
+
+        //             </div>
+
+        //             <button
+        //                 class="btn btn-warning btn-sm"
+        //                 onclick="addToWesternCart(${product.id})"
+        //             >
+        //                 Add to Cart
+        //             </button>
+
+        //         </div>
+
+        //     `;
+
+        //         });
+
+        //     }
+
+        //     new bootstrap.Modal(
+        //         document.getElementById("wishlistModal")
+        //     ).show();
+
+        // }
+
+
+        /* =====================================================
+                    COMMON WISHLIST
+===================================================== */
+
+        let shopkartWishlist =
+            JSON.parse(localStorage.getItem("shopkartWishlist")) || [];
+
+
+        /* =====================================================
+                            TOGGLE WISHLIST
+        ===================================================== */
+
+        function toggleWesternLike(id) {
+
+            const product =
+                westernProducts.find(p => p.id === id);
+
+            if (!product) return;
+
+
+            const index =
+                shopkartWishlist.findIndex(
+                    item => item.id === id
+                );
+
+
+            if (index === -1) {
+
+                shopkartWishlist.push(product);
+
+            } else {
+
+                shopkartWishlist.splice(index, 1);
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartWishlist",
+                JSON.stringify(shopkartWishlist)
+            );
+
+
+            updateWishlistCount();
+
+            updateLikeButtons();
+
+        }
+
+
+        /* =====================================================
+                         UPDATE WISHLIST COUNT
+        ===================================================== */
+
+        function updateWishlistCount() {
+
+            document.getElementById("wishlistCount").textContent =
+                shopkartWishlist.length;
+
+        }
+
+
+        /* =====================================================
+                         UPDATE LIKE BUTTONS
+        ===================================================== */
+
+        function updateLikeButtons() {
+
+            westernProducts.forEach(product => {
+
+                const btn =
+                    document.getElementById(
+                        "like-" + product.id
+                    );
+
+
+                if (!btn) return;
+
+
+                const liked =
+                    shopkartWishlist.some(
+                        item => item.id === product.id
+                    );
+
+
+                if (liked) {
+
+                    btn.classList.add("liked");
+
+                    btn.innerHTML =
+                        '<i class="fa-solid fa-heart"></i>';
+
+                } else {
+
+                    btn.classList.remove("liked");
+
+                    btn.innerHTML =
+                        '<i class="fa-regular fa-heart"></i>';
+
+                }
+
+            });
+
+        }
+
+
+        /* =====================================================
+                          SHOW COMMON WISHLIST
+        ===================================================== */
+
+        function showWesternWishlist() {
+
+            const body =
+                document.getElementById("wishlistBody");
+
+
+            if (shopkartWishlist.length === 0) {
+
+                body.innerHTML = `
+
+            <div class="text-center py-5">
+
+                <i
+                    class="fa-regular fa-heart fa-3x mb-3"
+                ></i>
+
+                <h5>
+                    Your Wishlist is Empty
+                </h5>
+
+                <p class="text-muted">
+                    Add products you love to your wishlist.
+                </p>
+
+            </div>
+
+        `;
+
+            } else {
+
+                body.innerHTML = "";
+
+
+                shopkartWishlist.forEach(product => {
+
+                    body.innerHTML += `
+
+                <div
+                    class="d-flex align-items-center
+                           border-bottom py-3 mb-3"
+                >
+
+                    <img
+                        src="${product.image}"
+                        style="
+                            width:80px;
+                            height:80px;
+                            object-fit:cover;
+                            border-radius:6px;
+                        "
+                    >
+
+
+                    <div class="ms-3 flex-grow-1">
+
+                        <h6 class="mb-1">
+                            ${product.name}
+                        </h6>
+
+                        <small class="text-muted">
+                            ${product.category}
+                        </small>
+
+                        <br>
+
+                        <strong>
+                            ₹${product.price.toLocaleString("en-IN")}
+                        </strong>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-warning btn-sm"
+                        onclick="addToWesternCart(${product.id})"
+                    >
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            `;
+
+                });
+
+            }
+
+
+            new bootstrap.Modal(
+                document.getElementById("wishlistModal")
+            ).show();
+
+        }
+
+
+
+        /* =====================================================
+                                 CART
+        ===================================================== */
+
+        let shopkartCart =
+            JSON.parse(localStorage.getItem("shopkartCart")) || [];
+
+
+        function addToWesternCart(id) {
+
+            const product =
+                westernProducts.find(p => p.id === id);
+
+            if (!product) return;
+
+
+            const existing =
+                shopkartCart.find(item => item.id === id);
+
+
+            if (existing) {
+
+                existing.quantity++;
+
+            } else {
+
+                shopkartCart.push({
+
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+
+                });
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(shopkartCart)
+            );
+
+
+            updateCartCount();
+
+            alert(product.name + " added to cart!");
+
+        }
+
+
+        /* =====================================================
+                            UPDATE CART COUNT
+        ===================================================== */
+
+        function updateCartCount() {
+
+            const total =
+                shopkartCart.reduce(
+                    (sum, item) => sum + item.quantity,
+                    0
+                );
+
+            document.getElementById("cartCount").textContent =
+                total;
+
+        }
+
+
+        /* =====================================================
+                               OPEN CART
+        ===================================================== */
+
+        function openWesternCart() {
+
+            renderWesternCart();
+
+            new bootstrap.Modal(
+                document.getElementById("cartModal")
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                             RENDER CART
+        ===================================================== */
+
+        function renderWesternCart() {
+
+            const body =
+                document.getElementById("cartBody");
+
+
+            if (shopkartCart.length === 0) {
+
+                body.innerHTML = `
+
+            <div class="text-center py-5">
+
+                <i class="fa-solid fa-cart-shopping fa-3x mb-3"></i>
+
+                <h5>
+                    Your cart is empty
+                </h5>
+
+            </div>
+
+        `;
+
+                return;
+
+            }
+
+
+            let total = 0;
+
+
+            body.innerHTML = "";
+
+
+            shopkartCart.forEach(item => {
+
+                const itemTotal =
+                    item.price * item.quantity;
+
+                total += itemTotal;
+
+
+                body.innerHTML += `
+
+            <div class="d-flex align-items-center
+                        border-bottom pb-3 mb-3">
+
+                <img
+                    src="${item.image}"
+                    style="
+                        width:80px;
+                        height:80px;
+                        object-fit:cover;
+                        border-radius:6px;
+                    "
+                >
+
+
+                <div class="ms-3 flex-grow-1">
+
+                    <h6>
+                        ${item.name}
+                    </h6>
+
+                    <strong>
+                        ₹${item.price.toLocaleString("en-IN")}
+                    </strong>
+
+
+                    <div class="mt-2">
+
+                        <button
+                            class="btn btn-sm btn-outline-secondary"
+                            onclick="changeWesternQuantity(${item.id}, -1)"
+                        >
+                            −
+                        </button>
+
+                        <span class="mx-3">
+                            ${item.quantity}
+                        </span>
+
+                        <button
+                            class="btn btn-sm btn-outline-secondary"
+                            onclick="changeWesternQuantity(${item.id}, 1)"
+                        >
+                            +
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="text-end">
+
+                    <strong>
+                        ₹${itemTotal.toLocaleString("en-IN")}
+                    </strong>
+
+                    <br>
+
+                    <button
+                        class="btn btn-sm btn-danger mt-2"
+                        onclick="removeFromWesternCart(${item.id})"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+            });
+
+
+            body.innerHTML += `
+
+        <div class="text-end">
+
+            <h4>
+                Total:
+                ₹${total.toLocaleString("en-IN")}
+            </h4>
+
+            <button
+                class="btn btn-warning px-5"
+                onclick="checkoutWesternCart()"
+            >
+                Proceed to Checkout
+            </button>
+
+        </div>
+
+    `;
+
+        }
+
+
+        /* =====================================================
+                           CHANGE QUANTITY
+        ===================================================== */
+
+        function changeWesternQuantity(id, change) {
+
+            const item =
+                shopkartCart.find(item => item.id === id);
+
+            if (!item) return;
+
+
+            item.quantity += change;
+
+
+            if (item.quantity <= 0) {
+
+                shopkartCart =
+                    shopkartCart.filter(item => item.id !== id);
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(shopkartCart)
+            );
+
+
+            updateCartCount();
+
+            renderWesternCart();
+
+        }
+
+
+        /* =====================================================
+                           REMOVE FROM CART
+        ===================================================== */
+
+        function removeFromWesternCart(id) {
+
+            shopkartCart =
+                shopkartCart.filter(item => item.id !== id);
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(shopkartCart)
+            );
+
+
+            updateCartCount();
+
+            renderWesternCart();
+
+        }
+
+
+        /* =====================================================
+                               CHECKOUT
+        ===================================================== */
+
+        function checkoutWesternCart() {
+
+            if (shopkartCart.length === 0) {
+
+                alert("Your cart is empty!");
+
+                return;
+
+            }
+
+
+            alert(
+                "Thank you for shopping with ShopKart!"
+            );
+
+        }
+
+
+        /* =====================================================
+                            PRODUCT DETAILS
+        ===================================================== */
+
+        function showWesternDetails(id) {
+
+            const product =
+                westernProducts.find(p => p.id === id);
+
+            if (!product) return;
+
+
+            document.getElementById(
+                "detailsTitle"
+            ).textContent = product.name;
+
+
+            document.getElementById(
+                "detailsProductName"
+            ).textContent = product.name;
+
+
+            document.getElementById(
+                "detailsImage"
+            ).src = product.image;
+
+
+            document.getElementById(
+                "detailsCategory"
+            ).textContent =
+                "Category: " + product.category;
+
+
+            document.getElementById(
+                "detailsRating"
+            ).innerHTML =
+                product.rating +
+                " <span>(" +
+                product.reviews +
+                " reviews)</span>";
+
+
+            document.getElementById(
+                "detailsPrice"
+            ).textContent =
+                "₹" +
+                product.price.toLocaleString("en-IN");
+
+
+            document.getElementById(
+                "detailsDescription"
+            ).textContent =
+                product.description;
+
+
+            document.getElementById(
+                "detailsCartBtn"
+            ).onclick = function () {
+
+                addToWesternCart(product.id);
+
+            };
+
+
+            new bootstrap.Modal(
+                document.getElementById("detailsModal")
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                                 SEARCH
+        ===================================================== */
+
+        function searchWestern() {
+
+            const input =
+                document.getElementById(
+                    "westernSearch"
+                ).value
+                    .toLowerCase()
+                    .trim();
+
+
+            const cards =
+                document.querySelectorAll(
+                    "#westernGrid .product-card"
+                );
+
+
+            let found = 0;
+
+
+            cards.forEach(card => {
+
+                const name =
+                    card.dataset.name || "";
+
+
+                if (
+                    input === "" ||
+                    name.toLowerCase().includes(input)
+                ) {
+
+                    card.style.display = "";
+
+                    found++;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+
+            document.getElementById(
+                "productCount"
+            ).textContent = found;
+
+        }
+
+
+        /* =====================================================
+                               CONTACT
+        ===================================================== */
+
+        function showContact() {
+
+            new bootstrap.Modal(
+                document.getElementById("contactModal")
+            ).show();
+
+        }
+
+
+        function sendContact() {
+
+            const name =
+                document.getElementById("contactName").value.trim();
+
+            const email =
+                document.getElementById("contactEmail").value.trim();
+
+            const message =
+                document.getElementById("contactMessage").value.trim();
+
+
+            if (!name || !email || !message) {
+
+                alert("Please fill all fields.");
+
+                return;
+
+            }
+
+
+            alert(
+                "Thank you " +
+                name +
+                "! Your message has been sent."
+            );
+
+
+            document.getElementById(
+                "contactName"
+            ).value = "";
+
+            document.getElementById(
+                "contactEmail"
+            ).value = "";
+
+            document.getElementById(
+                "contactMessage"
+            ).value = "";
+
+        }
+
+        function displayWesternProducts(list = westernProducts) {
+
+            const grid =
+                document.getElementById("westernGrid");
+
+            if (!grid) return;
+
+            if (list.length === 0) {
+
+                grid.innerHTML = `
+            <div class="no-result">
+                No products found
+            </div>
+        `;
+
+                document.getElementById("productCount").textContent = 0;
+
+                return;
+            }
+
+            grid.innerHTML = list.map(product => `
+
+        <div
+            class="product-card"
+            data-name="${product.name.toLowerCase()}"
+        >
+
+            <div class="product-image">
+
+                <img
+                    src="${product.image}"
+                    alt="${product.name}"
+                >
+
+                <button
+                    class="like-btn"
+                    id="like-${product.id}"
+                    onclick="toggleWesternLike(${product.id})"
+                >
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+
+            </div>
+
+            <div class="product-info">
+
+                <div class="category-name">
+                    ${product.category || ""}
+                </div>
+
+                <h3>
+                    ${product.name}
+                </h3>
+
+                <div class="rating">
+                    ${product.rating || "★★★★★"}
+                    <span>
+                        (${product.reviews || 0})
+                    </span>
+                </div>
+
+                <div class="price">
+                    ₹${product.price.toLocaleString("en-IN")}
+                </div>
+
+                <span class="old-price">
+                    ₹${product.oldPrice.toLocaleString("en-IN")}
+                </span>
+
+                <span class="discount">
+                    ${Math.round(
+                ((product.oldPrice - product.price) /
+                    product.oldPrice) * 100
+            )}% off
+                </span>
+
+                <div class="product-buttons">
+
+                    <button
+                        class="cart-btn"
+                        onclick="addToWesternCart(${product.id})"
+                    >
+                        Add to Cart
+                    </button>
+
+                    <button
+                        class="details-btn"
+                        onclick="showWesternDetails(${product.id})"
+                    >
+                        Details
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+            document.getElementById("productCount").textContent =
+                list.length;
+
+            updateLikeButtons();
+        }
+
+
+
+
+        /* =====================================================
+                               PAGE LOAD
+        ===================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                displayWesternProducts();
+
+                updateWishlistCount();
+
+                updateCartCount();
+
+                updateLikeButtons();
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

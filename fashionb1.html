@@ -1,0 +1,2940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopKart - Fashion</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+
+        /* =====================================================
+                           GENERAL
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f3f3f3;
+            color: #111;
+        }
+
+
+     /* =====================================================
+                       NAVBAR
+===================================================== */
+
+.top-navbar {
+    background: #131921;
+    color: white;
+
+    min-height: 70px;
+
+    display: grid;
+
+    grid-template-columns: 1fr minmax(350px, 650px) 1fr;
+
+    align-items: center;
+
+    gap: 30px;
+
+    padding: 10px 25px;
+
+    position: sticky;
+    top: 0;
+
+    z-index: 1000;
+}
+
+
+/* =====================================================
+                         LOGO
+===================================================== */
+
+.brand-logo {
+    justify-self: start;
+
+    font-size: 28px;
+
+    font-weight: bold;
+
+    color: white;
+
+    cursor: pointer;
+}
+
+.brand-logo span {
+    color: #ff9900;
+}
+
+
+/* =====================================================
+                       SEARCH BAR
+===================================================== */
+
+.search-area {
+    width: 100%;
+
+    height: 42px;
+
+    display: flex;
+
+    justify-self: center;
+}
+
+.search-area input {
+    width: 100%;
+
+    border: none;
+
+    outline: none;
+
+    padding: 0 15px;
+
+    font-size: 15px;
+
+    border-radius: 5px 0 0 5px;
+}
+
+.search-btn {
+    width: 52px;
+
+    border: none;
+
+    background: #febd69;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    border-radius: 0 5px 5px 0;
+}
+
+.search-btn:hover {
+    background: #f3a847;
+}
+
+
+/* =====================================================
+                  RIGHT SIDE NAVIGATION
+===================================================== */
+
+.nav-right {
+    justify-self: end;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    white-space: nowrap;
+}
+
+
+/* HOME + WISHLIST */
+
+.nav-link-box {
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    padding: 10px 8px;
+
+    cursor: pointer;
+}
+
+.nav-link-box:hover {
+    border: 1px solid white;
+
+    border-radius: 3px;
+
+    color: white;
+}
+
+.nav-link-box i {
+    margin-right: 5px;
+}
+
+
+/* =====================================================
+                         CART
+===================================================== */
+
+.cart-nav {
+    color: white;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    cursor: pointer;
+
+    padding: 10px 8px;
+}
+
+.cart-nav:hover {
+    border: 1px solid white;
+
+    border-radius: 3px;
+}
+
+.cart-nav i {
+    font-size: 24px;
+}
+
+.cart-text {
+    font-size: 14px;
+
+    font-weight: bold;
+}
+
+.cart-count {
+    background: #ff9900;
+
+    color: #111;
+
+    min-width: 20px;
+
+    height: 20px;
+
+    border-radius: 50%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 12px;
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+                       RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    .top-navbar {
+        grid-template-columns: 1fr;
+
+        gap: 12px;
+
+        justify-items: center;
+    }
+
+    .brand-logo {
+        justify-self: center;
+    }
+
+    .search-area {
+        max-width: 600px;
+    }
+
+    .nav-right {
+        justify-self: center;
+    }
+
+}
+
+        /* =====================================================
+                         PAGE TITLE
+        ===================================================== */
+
+        .page-header {
+            background: white;
+
+            padding: 35px 8%;
+
+            text-align: center;
+
+            border-bottom: 1px solid #ddd;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #555;
+            margin: 0;
+        }
+
+
+        /* =====================================================
+                         PRODUCT SECTION
+        ===================================================== */
+
+        .product-section {
+            padding: 35px 5%;
+        }
+
+        .product-section h2 {
+            font-size: 25px;
+            font-weight: 700;
+
+            margin-bottom: 25px;
+        }
+
+
+        /* =====================================================
+                         PRODUCT GRID
+        ===================================================== */
+
+        .product-grid {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 14px;
+        }
+
+
+        /* =====================================================
+                         PRODUCT CARD
+        ===================================================== */
+
+        .product-card {
+            background: white;
+
+            border: 1px solid #ddd;
+            border-radius: 6px;
+
+            padding: 12px;
+
+            display: flex;
+            flex-direction: column;
+
+            min-height: 450px;
+
+            position: relative;
+
+            transition: 0.25s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+
+            transform: translateY(-3px);
+        }
+
+
+        /* =====================================================
+                           LIKE BUTTON
+        ===================================================== */
+
+        .fashion-like-btn {
+            position: absolute;
+
+            top: 12px;
+            right: 12px;
+
+            width: 40px;
+            height: 40px;
+
+            border: 1px solid #ddd;
+
+            border-radius: 50%;
+
+            background: white;
+
+            color: #555;
+
+            font-size: 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            cursor: pointer;
+
+            z-index: 20;
+
+            transition: 0.2s;
+        }
+
+        .fashion-like-btn:hover {
+            color: red;
+
+            border-color: red;
+
+            transform: scale(1.08);
+        }
+
+        .fashion-like-btn.liked {
+            color: red;
+
+            border-color: red;
+
+            background: #fff0f0;
+        }
+
+
+        /* =====================================================
+                         PRODUCT IMAGE
+        ===================================================== */
+
+        .product-image {
+            width: 100%;
+
+            height: 240px;
+
+            object-fit: contain;
+
+            margin-bottom: 12px;
+        }
+
+
+        /* =====================================================
+                         PRODUCT INFO
+        ===================================================== */
+
+        .product-category {
+            color: #666;
+
+            font-size: 13px;
+
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-size: 17px;
+
+            font-weight: 600;
+
+            margin-bottom: 8px;
+
+            min-height: 42px;
+        }
+
+        .rating {
+            color: #f5a623;
+
+            font-size: 14px;
+
+            margin-bottom: 8px;
+        }
+
+        .rating span {
+            color: #555;
+
+            margin-left: 4px;
+        }
+
+        .price {
+            font-size: 21px;
+
+            font-weight: bold;
+
+            margin-bottom: 3px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+                         PRODUCT BUTTONS
+        ===================================================== */
+
+        .product-buttons {
+            margin-top: auto;
+
+            display: flex;
+
+            gap: 7px;
+        }
+
+        .add-btn {
+            flex: 1;
+
+            border: none;
+
+            background: #ffd814;
+
+            padding: 9px 5px;
+
+            border-radius: 4px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .add-btn:hover {
+            background: #f7ca00;
+        }
+
+        .details-btn {
+            flex: 1;
+
+            border: 1px solid #888;
+
+            background: white;
+
+            padding: 9px 5px;
+
+            border-radius: 4px;
+
+            cursor: pointer;
+        }
+
+        .details-btn:hover {
+            background: #eee;
+        }
+
+
+        /* =====================================================
+                       FASHION INFORMATION
+        ===================================================== */
+
+        .fashion-info-section {
+            background: white;
+
+            padding: 50px 8%;
+
+            border-top: 1px solid #ddd;
+        }
+
+        .fashion-info-container {
+            max-width: 1200px;
+
+            margin: auto;
+        }
+
+        .fashion-info-container h2 {
+            text-align: center;
+
+            font-size: 28px;
+
+            margin-bottom: 18px;
+        }
+
+        .fashion-info-container > p {
+            text-align: center;
+
+            color: #555;
+
+            max-width: 900px;
+
+            margin: 0 auto 35px;
+
+            line-height: 1.7;
+        }
+
+        .fashion-info-grid {
+            display: grid;
+
+            grid-template-columns: repeat(3, 1fr);
+
+            gap: 25px;
+        }
+
+        .fashion-info-box {
+            border: 1px solid #ddd;
+
+            border-radius: 6px;
+
+            padding: 25px;
+
+            text-align: center;
+        }
+
+        .fashion-info-box i {
+            font-size: 32px;
+
+            margin-bottom: 15px;
+
+            color: #ff9900;
+        }
+
+        .fashion-info-box h4 {
+            font-size: 18px;
+
+            margin-bottom: 10px;
+        }
+
+        .fashion-info-box p {
+            color: #666;
+
+            font-size: 14px;
+
+            line-height: 1.6;
+
+            margin: 0;
+        }
+
+
+        /* =====================================================
+                             FOOTER
+        ===================================================== */
+
+        .back-top {
+            background: #37475a;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 16px;
+
+            cursor: pointer;
+
+            font-size: 13px;
+        }
+
+        .back-top:hover {
+            background: #485769;
+        }
+
+        footer {
+            background: #232f3e;
+
+            color: white;
+        }
+
+        .footer-grid {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 30px;
+
+            padding: 50px 8%;
+        }
+
+        .footer-column h5 {
+            font-size: 16px;
+
+            margin-bottom: 18px;
+
+            font-weight: bold;
+        }
+
+        .footer-column a {
+            display: block;
+
+            color: #ddd;
+
+            margin-bottom: 11px;
+
+            font-size: 14px;
+
+            cursor: pointer;
+
+            text-decoration: none;
+        }
+
+        .footer-column a:hover {
+            text-decoration: underline;
+
+            color: white;
+        }
+
+        .footer-bottom {
+            background: #131a22;
+
+            padding: 25px;
+
+            text-align: center;
+
+            color: #ddd;
+
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+                          MODAL
+        ===================================================== */
+
+        .modal-product-image {
+            width: 100%;
+
+            height: 300px;
+
+            object-fit: contain;
+        }
+
+        
+
+        /* =====================================================
+                         RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1100px) {
+
+            .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .top-navbar {
+                grid-template-columns: 1fr minmax(300px, 500px) 1fr;
+            }
+
+        }
+
+
+        @media (max-width: 850px) {
+
+            .top-navbar {
+                display: flex;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .nav-left {
+                width: 100%;
+
+                justify-content: center;
+            }
+
+            .search-area {
+                order: 2;
+
+                max-width: 600px;
+            }
+
+            .cart-nav {
+                order: 3;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .fashion-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 550px) {
+
+            .top-navbar {
+                padding: 10px 12px;
+            }
+
+            .brand-logo {
+                font-size: 23px;
+            }
+
+            .nav-left {
+                gap: 8px;
+            }
+
+            .nav-link-box {
+                font-size: 12px;
+            }
+
+            .product-section {
+                padding: 25px 12px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 25px;
+            }
+
+        }
+
+
+        .footer-logo {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.footer-logo span {
+    color: #ff9900;
+}
+
+.copyright {
+    text-align: center;
+    color: #ddd;
+    font-size: 13px;
+}
+
+
+/* =====================================================
+            WISHLIST PRODUCT STYLE
+===================================================== */
+
+#wishlistBody .wishlist-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+#wishlistBody .wishlist-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+#wishlistBody .wishlist-item-info {
+    flex: 1;
+}
+
+#wishlistBody .wishlist-item-name {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+#wishlistBody .wishlist-item-price {
+    font-size: 16px;
+    font-weight: bold;
+    color: #b12704;
+}
+
+#wishlistBody .wishlist-item button {
+    white-space: nowrap;
+}
+
+.fashion-like-btn.liked {
+    color: red !important;
+    border-color: red !important;
+    background: #fff0f0 !important;
+}
+
+.fashion-like-btn.liked i {
+    color: red !important;
+}
+
+#fashionCartItems .wishlist-item img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    border-radius: 8px;
+    flex-shrink: 0;
+}
+
+#fashionCartItems .wishlist-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+#fashionCartItems .wishlist-item-info {
+    flex: 1;
+}
+
+    </style>
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+                         NAVBAR
+===================================================== -->
+
+<nav class="top-navbar">
+
+    <!-- LEFT : LOGO -->
+    <div class="brand-logo"
+         onclick="window.location.href='index.html'">
+        Shop<span>Kart</span>
+    </div>
+
+
+    <!-- CENTER : SEARCH -->
+    <div class="search-area">
+
+        <input
+            type="text"
+            id="fashionSearch"
+            placeholder="Search Fashion..."
+            onkeyup="searchFashion()"
+        >
+
+        <button class="search-btn"
+                onclick="searchFashion()">
+
+            <i class="fa-solid fa-search"></i>
+
+        </button>
+
+    </div>
+
+
+    <!-- RIGHT : HOME WISHLIST CART -->
+    <div class="nav-right">
+
+        <a href="index.html"
+           class="nav-link-box">
+
+            <i class="fa-solid fa-house"></i>
+            Home
+
+        </a>
+
+
+        <a class="nav-link-box"
+           onclick="showWishlist()">
+
+            <i class="fa-regular fa-heart"></i>
+
+            Wishlist
+            (<span id="wishlistCount">0</span>)
+
+        </a>
+
+
+        <div class="cart-nav"
+             onclick="openFashionCart()">
+
+            <i class="fa-solid fa-cart-shopping"></i>
+
+            <span class="cart-text">
+                Cart
+            </span>
+
+            <span class="cart-count"
+                  id="cartCount">
+                0
+            </span>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+                       PAGE HEADER
+===================================================== -->
+
+<section class="page-header">
+
+    <h1>
+        Fashion Collection
+    </h1>
+
+    <p>
+        Discover stylish dresses, sarees, lehengas, jeans,
+        western wear and more.
+    </p>
+
+</section>
+
+
+
+<!-- =====================================================
+                       PRODUCTS
+===================================================== -->
+
+<section class="product-section">
+
+    <h2>
+        Fashion Products
+    </h2>
+
+
+    <div class="product-grid"
+         id="fashionGrid">
+
+
+        <!-- PRODUCT 1 -->
+
+        <!-- <div class="product-card"
+             data-name="Designer Wedding Lehenga">
+
+            <button class="fashion-like-btn"
+                    onclick="toggleLike(1001)"
+                    id="like-1001">
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80"
+                alt="Designer Wedding Lehenga"
+            >
+
+            <div class="product-category">
+                Lehenga
+            </div>
+
+            <div class="product-name">
+                Designer Wedding Lehenga
+            </div>
+
+            <div class="rating">
+                ★★★★★
+                <span>4.7 (850)</span>
+            </div>
+
+            <div class="price">
+                ₹1,999
+            </div>
+
+            <div class="old-price">
+                ₹3,999
+            </div>
+
+            <div class="product-buttons">
+
+                <button class="add-btn"
+                        onclick="addToFashionCart(1001)">
+
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+
+                </button>
+
+                <button class="details-btn"
+                        onclick="showFashionDetails(1001)">
+
+                    Details
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        PRODUCT 2
+
+        <div class="product-card"
+             data-name="Premium Designer Silk Saree">
+
+            <button class="fashion-like-btn"
+                    onclick="toggleLike(1002)"
+                    id="like-1002">
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80"
+                alt="Premium Designer Silk Saree"
+            >
+
+            <div class="product-category">
+                Saree
+            </div>
+
+            <div class="product-name">
+                Premium Designer Silk Saree
+            </div>
+
+            <div class="rating">
+                ★★★★★
+                <span>4.6 (720)</span>
+            </div>
+
+            <div class="price">
+                ₹1,299
+            </div>
+
+            <div class="old-price">
+                ₹2,599
+            </div>
+
+            <div class="product-buttons">
+
+                <button class="add-btn"
+                        onclick="addToFashionCart(1002)">
+
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+
+                </button>
+
+                <button class="details-btn"
+                        onclick="showFashionDetails(1002)">
+
+                    Details
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        PRODUCT 3
+
+        <div class="product-card"
+             data-name="Women's Elegant Party Dress">
+
+            <button class="fashion-like-btn"
+                    onclick="toggleLike(1003)"
+                    id="like-1003">
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=600&q=80"
+                alt="Party Dress"
+            >
+
+            <div class="product-category">
+                Dresses
+            </div>
+
+            <div class="product-name">
+                Women's Elegant Party Dress
+            </div>
+
+            <div class="rating">
+                ★★★★☆
+                <span>4.4 (610)</span>
+            </div>
+
+            <div class="price">
+                ₹899
+            </div>
+
+            <div class="old-price">
+                ₹1,799
+            </div>
+
+            <div class="product-buttons">
+
+                <button class="add-btn"
+                        onclick="addToFashionCart(1003)">
+
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+
+                </button>
+
+                <button class="details-btn"
+                        onclick="showFashionDetails(1003)">
+
+                    Details
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        PRODUCT 4
+
+        <div class="product-card"
+             data-name="Trendy Western Summer Dress">
+
+            <button class="fashion-like-btn"
+                    onclick="toggleLike(1004)"
+                    id="like-1004">
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=600&q=80"
+                alt="Western Dress"
+            >
+
+            <div class="product-category">
+                Western Dress
+            </div>
+
+            <div class="product-name">
+                Trendy Western Summer Dress
+            </div>
+
+            <div class="rating">
+                ★★★★☆
+                <span>4.5 (540)</span>
+            </div>
+
+            <div class="price">
+                ₹749
+            </div>
+
+            <div class="old-price">
+                ₹1,499
+            </div>
+
+            <div class="product-buttons">
+
+                <button class="add-btn"
+                        onclick="addToFashionCart(1004)">
+
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+
+                </button>
+
+                <button class="details-btn"
+                        onclick="showFashionDetails(1004)">
+
+                    Details
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        PRODUCT 5
+
+        <div class="product-card"
+             data-name="Stylish Women's Cotton Kurti">
+
+            <button class="fashion-like-btn"
+                    onclick="toggleLike(1005)"
+                    id="like-1005">
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?auto=format&fit=crop&w=600&q=80"
+                alt="Cotton Kurti"
+            >
+
+            <div class="product-category">
+                Kurti
+            </div>
+
+            <div class="product-name">
+                Stylish Women's Cotton Kurti
+            </div>
+
+            <div class="rating">
+                ★★★★☆
+                <span>4.3 (480)</span>
+            </div>
+
+            <div class="price">
+                ₹599
+            </div>
+
+            <div class="old-price">
+                ₹1,199
+            </div>
+
+            <div class="product-buttons">
+
+                <button class="add-btn"
+                        onclick="addToFashionCart(1005)">
+
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+
+                </button>
+
+                <button class="details-btn"
+                        onclick="showFashionDetails(1005)">
+
+                    Details
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        PRODUCT 6
+
+        <!-- <div class="product-card"
+             data-name="Women's Slim Fit Blue Jeans">
+
+            <button class="fashion-like-btn"
+                    onclick="toggleLike(1006)"
+                    id="like-1006">
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1591369822096-ffd140ec948f?auto=format&fit=crop&w=600&q=80"
+                alt="Women's Jeans"
+            >
+
+            <div class="product-category">
+                Jeans
+            </div>
+
+            <div class="product-name">
+                Women's Slim Fit Blue Jeans
+            </div>
+
+            <div class="rating">
+                ★★★★☆
+                <span>4.2 (390)</span>
+            </div>
+
+            <div class="price">
+                ₹799
+            </div>
+
+            <div class="old-price">
+                ₹1,599
+            </div>
+
+            <div class="product-buttons">
+
+                <button class="add-btn"
+                        onclick="addToFashionCart(1006)">
+
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+
+                </button>
+
+                <button class="details-btn"
+                        onclick="showFashionDetails(1006)">
+
+                    Details
+
+                </button>
+
+            </div>
+
+        </div> -->
+
+
+
+        <!-- PRODUCT 7
+
+        <div class="product-card"
+             data-name="Women's Trendy Fashion Set">
+
+            <button class="fashion-like-btn"
+                    onclick="toggleLike(1007)"
+                    id="like-1007">
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=600&q=80"
+                alt="Fashion Set"
+            >
+
+            <div class="product-category">
+                Fashion Set
+            </div>
+
+            <div class="product-name">
+                Women's Trendy Fashion Set
+            </div>
+
+            <div class="rating">
+                ★★★★★
+                <span>4.6 (430)</span>
+            </div>
+
+            <div class="price">
+                ₹999
+            </div>
+
+            <div class="old-price">
+                ₹1,999
+            </div>
+
+            <div class="product-buttons">
+
+                <button class="add-btn"
+                        onclick="addToFashionCart(1007)">
+
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+
+                </button>
+
+                <button class="details-btn"
+                        onclick="showFashionDetails(1007)">
+
+                    Details
+
+                </button>
+
+            </div>
+
+        </div> -->
+
+
+
+        <!-- PRODUCT 8 -->
+      <!-- 
+        <div class="product-card"
+             data-name="Traditional Anarkali Dress">
+
+            <button class="fashion-like-btn"
+                    onclick="toggleLike(1008)"
+                    id="like-1008">
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=600&q=80"
+                alt="Anarkali Dress"
+            >
+
+            <div class="product-category">
+                Anarkali
+            </div>
+
+            <div class="product-name">
+                Traditional Anarkali Dress
+            </div>
+
+            <div class="rating">
+                ★★★★★
+                <span>4.7 (510)</span>
+            </div>
+
+            <div class="price">
+                ₹1,199
+            </div>
+
+            <div class="old-price">
+                ₹2,399
+            </div>
+
+            <div class="product-buttons">
+
+                <button class="add-btn"
+                        onclick="addToFashionCart(1008)">
+
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+
+                </button>
+
+                <button class="details-btn"
+                        onclick="showFashionDetails(1008)">
+
+                    Details
+
+                </button>
+
+            </div>
+
+        </div> -->
+
+
+
+        <!-- PRODUCT 9 -->
+
+        <!-- <div class="product-card"
+             data-name="Casual Women's Stylish Top">
+
+            <button class="fashion-like-btn"
+                    onclick="toggleLike(1009)"
+                    id="like-1009">
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=600&q=80"
+                alt="Women's Top"
+            >
+
+            <div class="product-category">
+                Tops
+            </div>
+
+            <div class="product-name">
+                Casual Women's Stylish Top
+            </div>
+
+            <div class="rating">
+                ★★★★☆
+                <span>4.2 (350)</span>
+            </div>
+
+            <div class="price">
+                ₹449
+            </div>
+
+            <div class="old-price">
+                ₹899
+            </div>
+
+            <div class="product-buttons">
+
+                <button class="add-btn"
+                        onclick="addToFashionCart(1009)">
+
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+
+                </button>
+
+                <button class="details-btn"
+                        onclick="showFashionDetails(1009)">
+
+                    Details
+
+                </button>
+
+            </div>
+
+        </div> -->
+
+
+
+        <!-- PRODUCT 10 -->
+
+        <!-- <div class="product-card"
+             data-name="Premium Women's Fashion Handbag">
+
+            <button class="fashion-like-btn"
+                    onclick="toggleLike(1010)"
+                    id="like-1010">
+
+                <i class="fa-regular fa-heart"></i>
+
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1485968579580-b6d095142e6e?auto=format&fit=crop&w=600&q=80"
+                alt="Fashion Handbag"
+            >
+
+            <div class="product-category">
+                Accessories
+            </div>
+
+            <div class="product-name">
+                Premium Women's Fashion Handbag
+            </div>
+
+            <div class="rating">
+                ★★★★★
+                <span>4.5 (620)</span>
+            </div>
+
+            <div class="price">
+                ₹699
+            </div>
+
+            <div class="old-price">
+                ₹1,399
+            </div>
+
+            <div class="product-buttons">
+
+                <button class="add-btn"
+                        onclick="addToFashionCart(1010)">
+
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+
+                </button>
+
+                <button class="details-btn"
+                        onclick="showFashionDetails(1010)">
+
+                    Details
+
+                </button>
+
+            </div>
+
+        </div> --> -->
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                    FASHION INFORMATION
+===================================================== -->
+
+<section class="fashion-info-section">
+
+    <div class="fashion-info-container">
+
+        <h2>
+            About Our Fashion Collection
+        </h2>
+
+        <p>
+            ShopKart brings you a beautiful collection of
+            fashionable clothing and accessories. Discover
+            lehengas, sarees, dresses, western wear, kurtis,
+            jeans, tops and stylish handbags at affordable
+            prices.
+        </p>
+
+
+        <div class="fashion-info-grid">
+
+            <div class="fashion-info-box">
+
+                <i class="fa-solid fa-shirt"></i>
+
+                <h4>
+                    Latest Fashion
+                </h4>
+
+                <p>
+                    Explore trendy and stylish fashion
+                    collections for every occasion.
+                </p>
+
+            </div>
+
+
+            <div class="fashion-info-box">
+
+                <i class="fa-solid fa-tags"></i>
+
+                <h4>
+                    Best Prices
+                </h4>
+
+                <p>
+                    Enjoy attractive prices and exciting
+                    offers on your favourite fashion products.
+                </p>
+
+            </div>
+
+
+            <div class="fashion-info-box">
+
+                <i class="fa-solid fa-truck-fast"></i>
+
+                <h4>
+                    Fast Delivery
+                </h4>
+
+                <p>
+                    Get your favourite fashion products
+                    delivered safely to your doorstep.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+                         BACK TO TOP
+===================================================== -->
+
+<div class="back-top"
+     onclick="window.scrollTo({top:0,behavior:'smooth'})">
+
+    <i class="fa-solid fa-arrow-up"></i>
+
+    Back to top
+
+</div>
+
+
+
+<!-- =====================================================
+                           FOOTER
+===================================================== -->
+
+<footer>
+
+    <div class="footer-grid">
+
+
+        <div class="footer-column">
+
+            <h5>
+                Get to Know Us
+            </h5>
+
+            <a>About ShopKart</a>
+            <a>Careers</a>
+            <a>Press Releases</a>
+            <a>ShopKart Science</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h5>
+                Make Money with Us
+            </h5>
+
+            <a>Sell on ShopKart</a>
+            <a>Become an Affiliate</a>
+            <a>Advertise Your Products</a>
+            <a>Become a Partner</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h5>
+                Let Us Help You
+            </h5>
+
+            <a onclick="showWishlist()">
+                Your Wishlist
+            </a>
+
+            <a onclick="openFashionCart()">
+                Your Cart
+            </a>
+
+            <a>
+                Your Orders
+            </a>
+
+            <a>
+                Help Center
+            </a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h5>
+                Contact Us
+            </h5>
+
+            <a onclick="showContact()">
+                Contact Us
+            </a>
+
+            <a>
+                Customer Service
+            </a>
+
+            <a>
+                Email Support
+            </a>
+
+            <a>
+                Call Support
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+    <div class="footer-logo">
+        Shop<span>Kart</span>
+    </div>
+
+    <div class="copyright">
+        © 2026 ShopKart. All Rights Reserved.
+    </div>
+
+</div>
+
+</footer>
+
+
+
+<!-- =====================================================
+                     WISHLIST MODAL
+===================================================== -->
+
+<div class="modal fade"
+     id="wishlistModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    <i class="fa-regular fa-heart"></i>
+                    My Wishlist
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body"
+     id="wishlistBody">
+
+</div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+                       CART MODAL
+===================================================== -->
+
+<div class="modal fade"
+     id="cartModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    Shopping Cart
+
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body"
+                 id="fashionCartItems">
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <strong>
+                    Total:
+                    ₹<span id="cartTotal">0</span>
+                </strong>
+
+                <button class="btn btn-warning"
+                        onclick="checkoutFashionCart()">
+
+                    Proceed to Checkout
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+                      DETAILS MODAL
+===================================================== -->
+
+<div class="modal fade"
+     id="detailsModal"
+     tabindex="-1">
+
+    <div class="modal-dialog modal-lg">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Product Details
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body"
+                 id="detailsContent">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+                      CONTACT MODAL
+===================================================== -->
+
+<div class="modal fade"
+     id="contactModal"
+     tabindex="-1">
+
+    <div class="modal-dialog">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 class="modal-title">
+                    Contact ShopKart
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+
+            <div class="modal-body">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Name
+                    </label>
+
+                    <input type="text"
+                           id="contactName"
+                           class="form-control"
+                           placeholder="Enter your name">
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Email
+                    </label>
+
+                    <input type="email"
+                           id="contactEmail"
+                           class="form-control"
+                           placeholder="Enter your email">
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Message
+                    </label>
+
+                    <textarea
+                        id="contactMessage"
+                        class="form-control"
+                        rows="4"
+                        placeholder="Enter your message">
+                    </textarea>
+
+                </div>
+
+            </div>
+
+
+            <div class="modal-footer">
+
+                <button class="btn btn-dark"
+                        onclick="sendContact()">
+
+                    Send Message
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+                       JAVASCRIPT
+===================================================== -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script src="products.js"></script>
+
+<script>
+
+    /* =====================================================
+                    WISHLIST
+====================================================== */
+
+let shopkartWishlist =
+    JSON.parse(localStorage.getItem("shopkartWishlist")) || [];
+
+
+/* =====================================================
+                    TOGGLE LIKE
+====================================================== */
+
+function toggleLike(id) {
+
+    const product = 
+    fashionProducts.find(
+        p => p.id === id
+    );
+    if (!product) return;
+
+
+    const index =
+        shopkartWishlist.findIndex(
+            p => p.id === id
+        );
+
+
+
+
+    if (index === -1) {
+
+    shopkartWishlist.push(product);
+
+} else {
+
+    shopkartWishlist.splice(index, 1);
+
+}
+
+
+ localStorage.setItem(
+    "shopkartWishlist",
+    JSON.stringify(shopkartWishlist)
+);
+
+restoreWishlistButtons();
+updateWishlistCount();
+
+}
+
+
+/* =====================================================
+                RESTORE HEART BUTTONS
+====================================================== */
+
+function restoreWishlistButtons() {
+
+    fashionProducts.forEach(product => {
+
+        const button =
+            document.getElementById("like-" + product.id);
+
+        if (!button) return;
+
+        const liked =
+            shopkartWishlist.some(
+                item => item.id === product.id
+            );
+
+        if (liked) {
+
+            button.classList.add("liked");
+
+            button.innerHTML =
+                '<i class="fa-solid fa-heart"></i>';
+
+        } else {
+
+            button.classList.remove("liked");
+
+            button.innerHTML =
+                '<i class="fa-regular fa-heart"></i>';
+        }
+
+    });
+}
+
+/* =====================================================
+                WISHLIST COUNT
+====================================================== */
+
+function updateWishlistCount() {
+
+    document.getElementById(
+        "wishlistCount"
+    ).textContent =
+        shopkartWishlist.length;
+
+}
+
+
+/* =====================================================
+                    SHOW WISHLIST
+====================================================== */
+
+
+
+//     const container =
+//         document.getElementById(
+//             "wishlistItems"
+//         );
+
+
+//     if (shopkartWishlist.length === 0) {
+
+//         container.innerHTML = `
+
+//             <div class="text-center p-4">
+
+//                 <i
+//                     class="fa-regular fa-heart"
+//                     style="font-size:45px;color:#aaa;"
+//                 ></i>
+
+//                 <h5 class="mt-3">
+//                     Your Wishlist is Empty
+//                 </h5>
+
+//                 <p class="text-muted">
+//                     Add your favourite electronics products.
+//                 </p>
+
+//             </div>
+
+//         `;
+
+//     } else {
+
+//         container.innerHTML =
+//             shopkartWishlist.map(product => `
+
+//                 <div class="cart-item">
+
+//                     <img
+//                         src="${product.image}"
+//                         alt="${product.name}"
+//                     >
+
+//                     <div class="cart-item-info">
+
+//                         <div class="cart-item-name">
+//                             ${product.name}
+//                         </div>
+
+//                         <div class="cart-item-price">
+//                             ₹${product.price}
+//                         </div>
+
+//                         <button
+//                             class="remove-btn"
+//                             onclick="removeFromWishlist(${product.id})"
+//                         >
+//                             Remove
+//                         </button>
+
+//                     </div>
+
+
+//                     <button
+//                         class="btn btn-warning btn-sm"
+//                         onclick="addToElectronicsCart(${product.id})"
+//                     >
+//                         Add to Cart
+//                     </button>
+
+//                 </div>
+
+//             `).join("");
+
+//     }
+
+
+//     new bootstrap.Modal(
+//         document.getElementById(
+//             "wishlistModal"
+//         )
+//     ).show();
+
+// }
+
+function showWishlist() {
+
+    const container =
+        document.getElementById("wishlistBody");
+
+    if (!container) return;
+
+    if (shopkartWishlist.length === 0) {
+
+        container.innerHTML = `
+
+            <div class="text-center p-4">
+
+                <i
+                    class="fa-regular fa-heart"
+                    style="font-size:45px;color:#aaa;">
+                </i>
+
+                <h5 class="mt-3">
+                    Your Wishlist is Empty
+                </h5>
+
+                <p class="text-muted">
+                    Add your favourite products.
+                </p>
+
+            </div>
+
+        `;
+
+    } else {
+
+        container.innerHTML =
+            shopkartWishlist.map(product => `
+
+                <div class="wishlist-item">
+
+                    <img
+                        src="${product.image}"
+                        alt="${product.name}"
+                    >
+
+                    <div class="wishlist-item-info">
+
+                        <div class="wishlist-item-name">
+                            ${product.name}
+                        </div>
+
+                        <div class="wishlist-item-price">
+                            ₹${product.price}
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="btn btn-warning btn-sm"
+                        onclick="addToFashionCart(${product.id})">
+
+                        Add to Cart
+
+                    </button>
+
+                    <button
+                        class="btn btn-outline-danger btn-sm"
+                        onclick="removeFromWishlist(${product.id})">
+
+                        Remove
+
+                    </button>
+
+                </div>
+
+            `).join("");
+    }
+
+    new bootstrap.Modal(
+        document.getElementById("wishlistModal")
+    ).show();
+
+}
+/* =====================================================
+                REMOVE FROM WISHLIST
+====================================================== */
+
+function removeFromWishlist(id) {
+
+    shopkartWishlist =
+        shopkartWishlist.filter(
+            product => product.id !== id
+        );
+
+
+    localStorage.setItem(
+        "shopkartWishlist",
+        JSON.stringify(shopkartWishlist)
+    );
+
+
+    updateWishlistCount();
+
+    restoreWishlistButtons();
+
+    showWishlist();
+
+}
+
+
+    /* =====================================================
+                            CART
+    ===================================================== */
+
+    let shopkartCart =
+        JSON.parse(localStorage.getItem("shopkartCart")) || [];
+
+
+    function updateCartCount() {
+
+        const total =
+            shopkartCart.reduce(
+                (sum, item) =>
+                    sum + (item.quantity || 1),
+                0
+            );
+
+
+        document.getElementById("cartCount")
+            .textContent = total;
+    }
+
+
+
+    function addToFashionCart(id) {
+
+        const product =
+            fashionProducts.find(
+                p => p.id === id
+            );
+
+        if (!product) return;
+
+
+        const existing =
+            shopkartCart.find(
+                item => item.id === id
+            );
+
+
+        if (existing) {
+
+            existing.quantity =
+                (existing.quantity || 1) + 1;
+
+        } else {
+
+            shopkartCart.push({
+
+                ...product,
+
+                quantity: 1
+
+            });
+
+        }
+
+
+        localStorage.setItem(
+            "shopkartCart",
+            JSON.stringify(shopkartCart)
+        );
+
+
+        updateCartCount();
+
+
+        alert(
+            product.name +
+            " added to cart!"
+        );
+    }
+
+
+
+    function openFashionCart() {
+
+        renderFashionCart();
+
+
+        new bootstrap.Modal(
+            document.getElementById("cartModal")
+        ).show();
+    }
+
+
+
+    function renderFashionCart() {
+
+        const container =
+            document.getElementById("fashionCartItems");
+
+
+        container.innerHTML = "";
+
+
+        if (shopkartCart.length === 0) {
+
+            container.innerHTML = `
+                <div class="text-center p-4">
+
+                    <i class="fa-solid fa-cart-shopping"
+                       style="font-size:40px;color:#aaa;">
+                    </i>
+
+                    <h5 class="mt-3">
+                        Your cart is empty
+                    </h5>
+
+                </div>
+            `;
+
+            document.getElementById("cartTotal")
+                .textContent = 0;
+
+            return;
+        }
+
+
+        let total = 0;
+
+
+        shopkartCart.forEach(item => {
+
+            const quantity =
+                item.quantity || 1;
+
+            const itemTotal =
+                item.price * quantity;
+
+            total += itemTotal;
+
+
+            container.innerHTML += `
+
+                <div class="wishlist-item">
+
+                    <img src="${item.image}">
+
+                    <div class="wishlist-item-info">
+
+                        <strong>
+                            ${item.name}
+                        </strong>
+
+                        <div>
+                            ₹${item.price}
+                        </div>
+
+                        <div class="mt-2">
+
+                            <button
+                                class="btn btn-sm btn-outline-dark"
+                                onclick="changeFashionQuantity(${item.id}, -1)">
+
+                                −
+
+                            </button>
+
+                            <span class="mx-2">
+                                ${quantity}
+                            </span>
+
+                            <button
+                                class="btn btn-sm btn-outline-dark"
+                                onclick="changeFashionQuantity(${item.id}, 1)">
+
+                                +
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <strong>
+                            ₹${itemTotal}
+                        </strong>
+
+                        <br>
+
+                        <button
+                            class="btn btn-danger btn-sm mt-2"
+                            onclick="removeFromFashionCart(${item.id})">
+
+                            Remove
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+        });
+
+
+        document.getElementById("cartTotal")
+            .textContent = total;
+    }
+
+
+
+    function changeFashionQuantity(id, change) {
+
+        const item =
+            shopkartCart.find(
+                product => product.id === id
+            );
+
+        if (!item) return;
+
+
+        item.quantity =
+            (item.quantity || 1) + change;
+
+
+        if (item.quantity <= 0) {
+
+            shopkartCart =
+                shopkartCart.filter(
+                    product => product.id !== id
+                );
+
+        }
+
+
+        localStorage.setItem(
+            "shopkartCart",
+            JSON.stringify(shopkartCart)
+        );
+
+
+        updateCartCount();
+
+        renderFashionCart();
+    }
+
+
+
+    function removeFromFashionCart(id) {
+
+        shopkartCart =
+            shopkartCart.filter(
+                item => item.id !== id
+            );
+
+
+        localStorage.setItem(
+            "shopkartCart",
+            JSON.stringify(shopkartCart)
+        );
+
+
+        updateCartCount();
+
+        renderFashionCart();
+    }
+
+
+
+    function checkoutFashionCart() {
+
+        if (shopkartCart.length === 0) {
+
+            alert("Your cart is empty.");
+
+            return;
+        }
+
+
+        alert(
+            "Checkout page will be added next."
+        );
+    }
+
+
+
+    /* =====================================================
+                         PRODUCT DETAILS
+    ===================================================== */
+
+    function showFashionDetails(id) {
+
+        const product =
+            fashionProducts.find(
+                p => p.id === id
+            );
+
+        if (!product) return;
+
+
+        document.getElementById("detailsContent")
+            .innerHTML = `
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <img
+                            src="${product.image}"
+                            class="modal-product-image"
+                        >
+
+                    </div>
+
+
+                    <div class="col-md-6">
+
+                        <h3>
+                            ${product.name}
+                        </h3>
+
+                        <p>
+                            Category:
+                            <strong>
+                                ${product.category}
+                            </strong>
+                        </p>
+
+                        <p class="text-warning">
+
+                            ★★★★★
+
+                            <span class="text-dark">
+                                ${product.rating}
+                                (${product.reviews})
+                            </span>
+
+                        </p>
+
+                        <h3>
+                            ₹${product.price}
+                        </h3>
+
+                        <p>
+                            <del>
+                                ₹${product.oldPrice}
+                            </del>
+                        </p>
+
+                        <button
+                            class="btn btn-warning"
+                            onclick="addToFashionCart(${product.id})">
+
+                            <i class="fa-solid fa-cart-plus"></i>
+
+                            Add to Cart
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+
+        new bootstrap.Modal(
+            document.getElementById("detailsModal")
+        ).show();
+    }
+
+
+
+    function displayFashionProducts(list = fashionProducts) {
+
+    const grid = document.getElementById("fashionGrid");
+
+    if (!grid) return;
+
+    if (list.length === 0) {
+
+        grid.innerHTML = `
+            <div class="text-center p-5">
+                <h5>No products found</h5>
+            </div>
+        `;
+
+        return;
+    }
+
+    grid.innerHTML = list.map(product => `
+
+        <div class="product-card"
+             data-name="${product.name.toLowerCase()}">
+
+            <button
+                class="fashion-like-btn"
+                id="like-${product.id}"
+                onclick="toggleLike(${product.id})"
+            >
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <img
+                class="product-image"
+                src="${product.image}"
+                alt="${product.name}"
+            >
+
+            <div class="product-category">
+                ${product.category || ""}
+            </div>
+
+            <div class="product-name">
+                ${product.name}
+            </div>
+
+            <div class="rating">
+                ★★★★★
+                <span>
+                    ${product.rating}
+                    (${product.reviews})
+                </span>
+            </div>
+
+            <div class="price">
+                ₹${product.price}
+                <span class="old-price">
+                    ₹${product.oldPrice}
+                </span>
+            </div>
+
+            <div class="product-buttons">
+
+                <button 
+                    class="btn btn-warning" 
+                     onclick="addToFashionCart(${product.id})"
+                    > 
+                     <i class="fa-solid fa-cart-plus"></i> 
+                     Add to Cart 
+                </button> 
+
+                <button
+                    class="details-btn"
+                    onclick="showFashionDetails(${product.id})"
+                >
+                    Details
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+    restoreWishlistButtons();
+}
+
+
+    /* =====================================================
+                            SEARCH
+    ===================================================== */
+
+    function searchFashion() {
+
+        const search =
+            document.getElementById("fashionSearch")
+                .value
+                .toLowerCase()
+                .trim();
+
+
+        const cards =
+            document.querySelectorAll(
+                "#fashionGrid .product-card"
+            );
+
+
+        cards.forEach(card => {
+
+            const name =
+                card.dataset.name
+                    .toLowerCase();
+
+
+            if (name.includes(search)) {
+
+                card.style.display = "flex";
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+    }
+
+
+
+    /* =====================================================
+                         CONTACT
+    ===================================================== */
+
+    function showContact() {
+
+        new bootstrap.Modal(
+            document.getElementById("contactModal")
+        ).show();
+    }
+
+
+
+    function sendContact() {
+
+        const name =
+            document.getElementById("contactName").value;
+
+        const email =
+            document.getElementById("contactEmail").value;
+
+        const message =
+            document.getElementById("contactMessage").value;
+
+
+        if (
+            !name ||
+            !email ||
+            !message
+        ) {
+
+            alert(
+                "Please fill all fields."
+            );
+
+            return;
+        }
+
+
+        alert(
+            "Thank you " +
+            name +
+            "! Your message has been sent."
+        );
+
+
+        document.getElementById("contactName").value = "";
+
+        document.getElementById("contactEmail").value = "";
+
+        document.getElementById("contactMessage").value = "";
+    }
+
+
+
+    /* =====================================================
+                       PAGE LOAD
+    ===================================================== */
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        displayFashionProducts();
+
+        updateWishlistCount();
+
+        updateCartCount();
+
+        restoreWishlistButtons();
+
+    }
+);
+</script>
+
+
+</body>
+</html>

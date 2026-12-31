@@ -1,0 +1,3025 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopKart - Online Shopping</title>
+
+    <!-- =====================================================
+                         BOOTSTRAP CSS
+    ====================================================== -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+                         NAVBAR
+====================================================== -->
+
+    <header>
+
+        <div class="top-navbar">
+
+
+            <!-- LOGO -->
+
+            <a href="#" class="brand-logo">
+                Shop<span>Kart</span>
+            </a>
+
+
+            <!-- LOCATION -->
+
+            <!-- <div class="location-box">
+
+                <div class="location-small">
+                    Deliver to
+                </div>
+
+                <div class="location-main">
+                    <i class="fa-solid fa-location-dot"></i>
+                    India
+                </div>
+
+            </div> -->
+
+            <div class="location-box" onclick="openLocationModal()" style="cursor:pointer;">
+                <div class="location-small">
+                    Deliver to
+                </div>
+
+                <div class="location-main">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <span id="currentLocation">India</span>
+                </div>
+            </div>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-area">
+
+                <select class="search-category" id="categorySelect">
+
+                    <option value="All">
+                        All
+                    </option>
+
+                    <option value="Clothes">
+                        Clothes
+                    </option>
+
+                    <option value="Sarees">
+                        Sarees
+                    </option>
+
+                    <option value="Western Dresses">
+                        Dresses
+                    </option>
+
+                    <option value="Jeans">
+                        Jeans
+                    </option>
+
+                    <option value="Watches">
+                        Watches
+                    </option>
+
+                    <option value="Sandals">
+                        Sandals
+                    </option>
+
+                    <option value="Electronics">
+                        Electronics
+                    </option>
+
+                    <option value="Beauty">
+                        Beauty
+                    </option>
+
+                    <option value="Furniture">
+                        Furniture
+                    </option>
+
+                </select>
+
+
+                <input type="text" id="searchInput" class="search-input" placeholder="Search ShopKart">
+
+
+                <button class="search-btn" id="searchBtn">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </button>
+
+            </div>
+
+
+            <!-- LANGUAGE -->
+
+            <div class="dropdown nav-link-box">
+
+                <button class="btn text-white dropdown-toggle" data-bs-toggle="dropdown">
+
+                    🇮🇳
+                    <span id="languageText">
+                        EN
+                    </span>
+
+                </button>
+
+
+                <ul class="dropdown-menu">
+
+                    <li>
+                        <button class="dropdown-item language-option" data-lang="EN">
+                            English
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="dropdown-item language-option" data-lang="HI">
+                            हिन्दी
+                        </button>
+                    </li>
+
+                    <li>
+                        <button class="dropdown-item language-option" data-lang="MR">
+                            मराठी
+                        </button>
+                    </li>
+
+                </ul>
+
+            </div>
+
+
+            <!-- ACCOUNT -->
+
+            <div class="dropdown">
+
+                <button class="nav-link-box bg-transparent text-white" data-bs-toggle="dropdown"
+                    style="border:1px solid transparent;">
+
+                    <span class="nav-small">
+                        Hello, sign in
+                    </span>
+
+                    <span class="nav-big">
+                        Account & Lists
+                    </span>
+
+                </button>
+
+
+                <div class="dropdown-menu dropdown-menu-end p-3" style="width:300px;">
+
+                    <button class="btn btn-warning w-100" data-bs-toggle="modal" data-bs-target="#loginModal">
+
+                        Sign in
+
+                    </button>
+
+
+                    <p class="text-center mt-3 mb-2">
+
+                        New customer?
+
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#signupModal">
+                            Start here
+                        </a>
+
+                    </p>
+
+
+                    <hr>
+
+
+                    <h6>
+                        Your Account
+                    </h6>
+
+                    <!-- <a class="dropdown-item">
+                        Your Account
+                    </a> -->
+
+                    <a class="dropdown-item" href="#" onclick="showOrders(); return false;">
+                        <i class="fa-solid fa-box me-2"></i>
+                        Your Orders
+                    </a>
+                    <a class="dropdown-item">
+                        Your Orders
+                    </a>
+
+                    <a class="dropdown-item">
+                        Your Wishlist
+                    </a>
+
+                    <a class="dropdown-item">
+                        Your Recommendations
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- ORDERS -->
+
+            <!-- <div class="nav-link-box">
+
+                <span class="nav-small">
+                    Returns
+                </span>
+
+                <span class="nav-big">
+                    & Orders
+                </span>
+
+            </div> -->
+
+            <div class="nav-link-box" onclick="showOrders()" style="cursor:pointer;">
+                <span class="nav-small">
+                    Returns
+                </span>
+
+                <span class="nav-big">
+                    & Orders
+                </span>
+            </div>
+
+
+            <!-- CART -->
+
+            <button class="cart-box bg-transparent" data-bs-toggle="offcanvas" data-bs-target="#cartCanvas">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <span class="cart-number" id="cartCount">
+                    0
+                </span>
+
+                <span class="cart-text">
+                    Cart
+                </span>
+
+            </button>
+
+
+        </div>
+
+
+        <!-- =====================================================
+                             PANEL
+    ====================================================== -->
+
+        <div class="main-panel">
+
+
+            <div class="all-btn" data-bs-toggle="offcanvas" data-bs-target="#allMenu">
+
+                <i class="fa-solid fa-bars"></i>
+                All
+
+            </div>
+
+
+            <div class="panel-items">
+
+                <div class="panel-item" onclick="showCategory('All')">
+                    Today's Deals
+                </div>
+
+                <div class="panel-item" onclick="showCategory('Electronics')">
+                    Electronics
+                </div>
+
+                <div class="panel-item" onclick="showCategory('Fashion')">
+                    Fashion
+                </div>
+
+                <div class="panel-item" onclick="showCategory('Beauty')">
+                    Beauty
+                </div>
+
+                <div class="panel-item" onclick="showCategory('Furniture')">
+                    Home & Furniture
+                </div>
+
+                <div class="panel-item" data-bs-toggle="modal" data-bs-target="#contactModal">
+                    Customer Service
+                </div>
+
+                <div class="panel-item" data-bs-toggle="modal" data-bs-target="#contactModal">
+                    Contact Us
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+                         HERO SLIDER
+====================================================== -->
+    <section id="heroSlider" class="carousel slide hero" data-bs-ride="carousel" data-bs-interval="4000">
+
+        <div class="carousel-indicators">
+
+            <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="0" class="active">
+            </button>
+
+            <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="1">
+            </button>
+
+            <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="2">
+            </button>
+
+            <button type="button" data-bs-target="#heroSlider" data-bs-slide-to="3">
+            </button>
+
+        </div>
+
+
+        <div class="carousel-inner">
+
+            <!-- SLIDE 1 -->
+
+            <div class="carousel-item active">
+
+                <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=70"
+                    alt="Fashion">
+
+                <div class="hero-caption">
+
+                    <h1>
+                        Fashion Sale Up To 50% Off
+                    </h1>
+
+                    <p>
+                        Discover trending dresses, sarees,
+                        jeans, watches and sandals.
+                    </p>
+
+                    <a href="fashionb1.html" class="shop-now-btn" onclick="event.stopPropagation();">
+                        Shop Now
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SLIDE 2 -->
+
+            <div class="carousel-item">
+
+                <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?auto=format&fit=crop&w=1200&q=70"
+                    alt="Electronics">
+
+                <div class="hero-caption">
+
+                    <h1>
+                        Best Electronics Deals
+                    </h1>
+
+                    <p>
+                        Upgrade your lifestyle with
+                        amazing electronics.
+                    </p>
+
+                    <a href="electronicsb2.html" class="shop-now-btn" onclick="event.stopPropagation();">
+                        Explore Electronics
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SLIDE 3 -->
+
+            <div class="carousel-item">
+
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=70"
+                    alt="Shopping">
+
+                <div class="hero-caption">
+
+                    <h1>
+                        Big Shopping Festival
+                    </h1>
+
+                    <p>
+                        Great products. Great prices.
+                        Great shopping experience.
+                    </p>
+
+                    <a href="shopping3.html" class="shop-now-btn" onclick="event.stopPropagation();">
+                        View Collection
+                    </a>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- SLIDE 4 -->
+
+            <div class="carousel-item">
+
+                <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=1200&q=70"
+                    alt="Clothes">
+
+                <div class="hero-caption">
+
+                    <h1>
+                        New Arrivals
+                    </h1>
+
+                    <p>
+                        Fresh styles added every week.
+                    </p>
+
+                    <a href="collectionb4.html" class="shop-now-btn" onclick="event.stopPropagation();">
+                        View Collection
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroSlider" data-bs-slide="prev">
+
+            <span class="carousel-control-prev-icon"></span>
+
+        </button>
+
+
+        <button class="carousel-control-next" type="button" data-bs-target="#heroSlider" data-bs-slide="next">
+
+            <span class="carousel-control-next-icon"></span>
+
+        </button>
+
+    </section>
+
+
+
+
+
+
+
+    <!-- =====================================================
+                    SEARCH RESULTS
+          ===================================================== -->
+    <section id="searchResultsSection" style="display: none;">
+
+        <div class="products-header">
+
+            <h2 id="searchResultsTitle">
+                Search Results
+            </h2>
+
+        </div>
+
+        <div id="searchResultsGrid" class="product-grid"></div>
+
+    </section>
+
+
+
+
+
+
+
+    <!-- =====================================================
+                       CATEGORY SECTION
+====================================================== -->
+
+    <section class="category-section">
+
+        <h2 class="section-title">
+            Shop By Category
+        </h2>
+
+        <div class="row g-3">
+
+            <!-- CATEGORY 1 : WESTERN -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="category-card" onclick="window.location.href='western.html'">
+
+                    <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=600&q=80"
+                        alt="Western">
+
+                    <h5>
+                        Western
+                    </h5>
+
+                    <span class="see-more">
+                        See More →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY 2 : JEWELLERY -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="category-card" onclick="window.location.href='jewellery.html'">
+
+                    <img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=600&q=80"
+                        alt="Jewellery">
+
+                    <h5>
+                        Jewellery
+                    </h5>
+
+                    <span class="see-more">
+                        See More →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY 3 : MENSWEAR -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="category-card" onclick="window.location.href='menswear.html'">
+
+                    <img src="https://images.unsplash.com/photo-1617127365659-c47fa864d8bc?auto=format&fit=crop&w=600&q=80"
+                        alt="Menswear">
+
+                    <h5>
+                        Menswear
+                    </h5>
+
+                    <span class="see-more">
+                        See More →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY 4 : KIDS -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="category-card" onclick="window.location.href='kids.html'">
+
+                    <img src="https://images.unsplash.com/photo-1503919545889-aef636e10ad4?auto=format&fit=crop&w=600&q=80"
+                        alt="Kids">
+
+                    <h5>
+                        Kids
+                    </h5>
+
+                    <span class="see-more">
+                        See More →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY 5 : BEAUTY CARE -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="category-card" onclick="window.location.href='beauty.html'">
+
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=600&q=80"
+                        alt="Beauty Care">
+
+                    <h5>
+                        Beauty Care
+                    </h5>
+
+                    <span class="see-more">
+                        See More →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY 6 : ELECTRONICS -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="category-card" onclick="window.location.href='electronics.html'">
+
+                    <img src="https://images.unsplash.com/photo-1468495244123-6c6c332eeece?auto=format&fit=crop&w=600&q=80"
+                        alt="Electronics">
+
+                    <h5>
+                        Electronics
+                    </h5>
+
+                    <span class="see-more">
+                        See More →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY 7 : FURNITURE -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="category-card" onclick="window.location.href='furniture.html'">
+
+                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=600&q=80"
+                        alt="Furniture">
+
+                    <h5>
+                        Furniture
+                    </h5>
+
+                    <span class="see-more">
+                        See More →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY 8 : STATIONERY -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="category-card" onclick="window.location.href='stationery.html'">
+
+                    <img src="https://images.unsplash.com/photo-1456735190827-d1262f71b8a3?auto=format&fit=crop&w=600&q=80"
+                        alt="Stationery">
+
+                    <h5>
+                        Stationery
+                    </h5>
+
+                    <span class="see-more">
+                        See More →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY 9 : DRY FRUITS -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="category-card" onclick="window.location.href='dryfruits.html'">
+
+                    <img src="https://images.unsplash.com/photo-1599599810769-bcde5a160d32?auto=format&fit=crop&w=600&q=80"
+                        alt="Dry Fruits">
+
+                    <h5>
+                        Dry Fruits
+                    </h5>
+
+                    <span class="see-more">
+                        See More →
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CATEGORY 10 : PETS CARE -->
+
+            <div class="col-6 col-md-4 col-lg-3">
+
+                <div class="category-card" onclick="window.location.href='petscare.html'">
+
+                    <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=600&q=80"
+                        alt="Pets Care">
+
+                    <h5>
+                        Pets Care
+                    </h5>
+
+                    <span class="see-more">
+                        See More →
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+
+
+
+
+
+    <!-- =====================================================
+                         DEAL BANNER
+====================================================== -->
+
+    <div class="deal-banner">
+
+        <div>
+
+            <h2>
+                Today's Special Deals
+            </h2>
+
+            <p class="mb-0">
+                Limited time offers on selected products
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <span>
+                UP TO 60% OFF
+            </span>
+
+            <button type="button" class="btn btn-warning" data-bs-toggle="collapse" data-bs-target="#specialDeals"
+                aria-expanded="false" aria-controls="specialDeals">
+                Shop Deals
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+    <section class="products-section special-deals collapse" id="specialDeals">
+        <div class="products-header">
+
+            <h2>
+                🔥 Today's Special Deals
+            </h2>
+
+            <div>
+                <span class="deal-offer">
+                    UP TO 60% OFF
+                </span>
+
+                <button class="btn btn-warning" type="button" data-bs-toggle="collapse" data-bs-target="#specialDeals"
+                    aria-expanded="false" aria-controls="specialDeals">
+                    Shop Deals
+                </button>
+            </div>
+
+        </div>
+
+
+        <div class="product-grid">
+
+            <!-- DEAL PRODUCT 1 -->
+            <div class="product-card">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80"
+                    alt="Women's Party Dress">
+
+                <div class="product-category">
+                    Western Dresses
+                </div>
+
+                <div class="product-name">
+                    Women's Stylish Party Dress
+                </div>
+
+                <div class="rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+
+                    <span class="rating-number">
+                        4.3 (850)
+                    </span>
+                </div>
+
+                <div class="price">
+                    ₹699
+
+                    <span class="old-price">
+                        ₹1799
+                    </span>
+                </div>
+
+                <div class="discount">
+                    61% off
+                </div>
+
+                <div class="product-buttons">
+
+                    <button class="add-btn" onclick="addDealToCart(101)">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        Add to Cart
+                    </button>
+
+                    <button class="details-btn" onclick="showDealDetails(101)">
+                        Details
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- DEAL PRODUCT 2 -->
+            <div class="product-card">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80"
+                    alt="Designer Saree">
+
+                <div class="product-category">
+                    Sarees
+                </div>
+
+                <div class="product-name">
+                    Designer Silk Saree
+                </div>
+
+                <div class="rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+
+                    <span class="rating-number">
+                        4.7 (1240)
+                    </span>
+                </div>
+
+                <div class="price">
+                    ₹899
+
+                    <span class="old-price">
+                        ₹2299
+                    </span>
+                </div>
+
+                <div class="discount">
+                    61% off
+                </div>
+
+                <div class="product-buttons">
+
+                    <button class="add-btn" onclick="addDealToCart(102)">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        Add to Cart
+                    </button>
+
+                    <button class="details-btn" onclick="showDealDetails(102)">
+                        Details
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- DEAL PRODUCT 3 -->
+            <div class="product-card">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80"
+                    alt="Black Jeans">
+
+                <div class="product-category">
+                    Jeans
+                </div>
+
+                <div class="product-name">
+                    Men's Premium Black Jeans
+                </div>
+
+                <div class="rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+
+                    <span class="rating-number">
+                        4.4 (920)
+                    </span>
+                </div>
+
+                <div class="price">
+                    ₹799
+
+                    <span class="old-price">
+                        ₹1999
+                    </span>
+                </div>
+
+                <div class="discount">
+                    60% off
+                </div>
+
+                <div class="product-buttons">
+
+                    <button class="add-btn" onclick="addDealToCart(103)">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        Add to Cart
+                    </button>
+
+                    <button class="details-btn" onclick="showDealDetails(103)">
+                        Details
+                    </button>
+                </div>
+
+            </div>
+
+
+            <!-- DEAL PRODUCT 4 -->
+            <div class="product-card">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80"
+                    alt="Classic Watch">
+
+                <div class="product-category">
+                    Watches
+                </div>
+
+                <div class="product-name">
+                    Premium Classic Wrist Watch
+                </div>
+
+                <div class="rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+
+                    <span class="rating-number">
+                        4.4 (670)
+                    </span>
+                </div>
+
+                <div class="price">
+                    ₹999
+
+                    <span class="old-price">
+                        ₹2499
+                    </span>
+                </div>
+
+                <div class="discount">
+                    60% off
+                </div>
+
+                <div class="product-buttons">
+
+                    <button class="add-btn" onclick="addDealToCart(104)">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        Add to Cart
+                    </button>
+
+                    <button class="details-btn" onclick="showDealDetails(104)">
+                        Details
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- DEAL PRODUCT 5 -->
+            <div class="product-card">
+
+                <img class="product-image"
+                    src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=700&q=80"
+                    alt="Women's Sandals">
+
+                <div class="product-category">
+                    Sandals
+                </div>
+
+                <div class="product-name">
+                    Women's Stylish Flat Sandals
+                </div>
+
+                <div class="rating">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-regular fa-star"></i>
+
+                    <span class="rating-number">
+                        4.2 (540)
+                    </span>
+                </div>
+
+                <div class="price">
+                    ₹599
+
+                    <span class="old-price">
+                        ₹1499
+                    </span>
+                </div>
+
+                <div class="discount">
+                    60% off
+                </div>
+
+                <div class="product-buttons">
+
+                    <button class="add-btn" onclick="addDealToCart(105)">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        Add to Cart
+                    </button>
+
+                    <button class="details-btn" onclick="showDealDetails(105)">
+                        Details
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+                    SEARCH RESULTS
+===================================================== -->
+
+    <!-- <section id="searchResultsSection" style="display: none;">
+
+    <div class="products-header">
+
+        <h2 id="searchResultsTitle">
+            Search Results
+        </h2>
+
+    </div>
+
+    <div id="searchResultsGrid" class="product-grid"></div>
+
+</section> -->
+
+
+
+
+
+
+    <!-- =====================================================
+                       PRODUCT SECTION
+====================================================== -->
+
+    <section class="products-section" id="products">
+
+
+        <div class="products-header">
+
+            <h2 id="productTitle">
+                Popular Products
+            </h2>
+
+
+            <button class="btn btn-outline-dark" id="viewAllBtn" onclick="showAllProducts()">
+                View All
+            </button>
+
+            <button class="btn btn-danger" id="closeProductsBtn" onclick="closeProducts()" style="display: none;">
+                Close
+            </button>
+
+        </div>
+
+
+        <!-- PRODUCTS WILL COME HERE -->
+
+        <div class="product-grid" id="productGrid"></div>
+
+
+        <!-- NO RESULTS -->
+
+        <div class="no-results" id="noResults">
+
+            <i class="fa-solid fa-box-open"></i>
+
+            <h3>
+                No products found
+            </h3>
+
+            <p>
+                Try searching for saree, dress, watch,
+                jeans, sandals or electronics.
+            </p>
+
+            <button class="btn btn-warning" onclick="showCategory('All')">
+                View All Products
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+
+    <!-- =====================================================
+              TRENDING FASHION VIDEOS
+===================================================== -->
+
+    <!-- =====================================================
+              FASHION VIDEO COLLECTION
+===================================================== -->
+
+    <section class="fashion-video-section" id="videos">
+
+        <div class="video-heading">
+
+            <p class="video-small-title">◇ &nbsp; WATCH & BUY &nbsp; ◇</p>
+
+            <h2>Fashion Video Collection</h2>
+
+            <p class="video-subtitle">
+                Discover our latest dresses, lehengas, kurties & menswear
+            </p>
+
+            <div class="video-heading-line"></div>
+
+        </div>
+
+
+        <div class="video-carousel">
+
+            <!-- LEFT BUTTON -->
+
+            <button class="video-nav video-prev" id="videoPrev">
+                &#10094;
+            </button>
+
+
+            <!-- VIDEO TRACK -->
+
+            <div class="video-track" id="videoTrack">
+
+
+                <!-- ================= VIDEO 1 ================= -->
+
+                <div class="fashion-video-card">
+
+                    <div class="video-box">
+
+                        <video src="videos/video1.mp4" loop playsinline preload="metadata">
+                        </video>
+
+                        <button class="video-play-btn">
+                            ▶
+                        </button>
+
+                        <span class="video-label">
+                            WATCH & BUY
+                        </span>
+
+                    </div>
+
+
+                    <div class="video-product-details">
+
+                        <p class="video-category">
+                            Bridal Collection
+                        </p>
+
+                        <h3>Royal Bridal Lehenga</h3>
+
+                        <div class="video-stars">
+                            ★★★★★
+                            <span>(42)</span>
+                        </div>
+
+                        <div class="video-price-row">
+
+                            <strong>₹2,999</strong>
+
+                            <del>₹4,999</del>
+
+                            <span>40% OFF</span>
+
+                        </div>
+
+                        <button class="video-cart-btn" onclick="addVideoToCart(15001)">
+                            🛒 Add to Cart
+                        </button>
+
+                        <button class="video-buy-btn" onclick="buyVideoNow(15001)">
+                            ⚡ Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= VIDEO 2 ================= -->
+
+                <div class="fashion-video-card">
+
+                    <div class="video-box">
+
+                        <video src="videos/video2.mp4" loop playsinline preload="metadata">
+                        </video>
+
+                        <button class="video-play-btn">
+                            ▶
+                        </button>
+
+                        <span class="video-label">
+                            WATCH & BUY
+                        </span>
+
+                    </div>
+
+
+                    <div class="video-product-details">
+
+                        <p class="video-category">
+                            Dress Collection
+                        </p>
+
+                        <h3>Elegant Party Dress</h3>
+
+                        <div class="video-stars">
+                            ★★★★★
+                            <span>(35)</span>
+                        </div>
+
+                        <div class="video-price-row">
+
+                            <strong>₹1,899</strong>
+
+                            <del>₹2,999</del>
+
+                            <span>37% OFF</span>
+
+                        </div>
+
+
+                        <button class="video-cart-btn" onclick="addVideoToCart(15002)">
+                            🛒 Add to Cart
+                        </button>
+
+                        <button class="video-buy-btn" onclick="buyVideoNow(15002)">
+                            ⚡ Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= VIDEO 3 ================= -->
+
+                <div class="fashion-video-card">
+
+                    <div class="video-box">
+
+                        <video src="videos/video3.mp4" loop playsinline preload="metadata">
+                        </video>
+
+                        <button class="video-play-btn">
+                            ▶
+                        </button>
+
+                        <span class="video-label">
+                            WATCH & BUY
+                        </span>
+
+                    </div>
+
+
+                    <div class="video-product-details">
+
+                        <p class="video-category">
+                            Kurti Collection
+                        </p>
+
+                        <h3>Designer Printed Kurti</h3>
+
+                        <div class="video-stars">
+                            ★★★★★
+                            <span>(46)</span>
+                        </div>
+
+                        <div class="video-price-row">
+
+                            <strong>₹1,299</strong>
+
+                            <del>₹1,999</del>
+
+                            <span>35% OFF</span>
+
+                        </div>
+
+
+                        <button class="video-cart-btn" onclick="addVideoToCart(15003)">
+                            🛒 Add to Cart
+                        </button>
+
+                        <button class="video-buy-btn" onclick="buyVideoNow(15003)">
+                            ⚡ Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= VIDEO 4 ================= -->
+
+                <div class="fashion-video-card">
+
+                    <div class="video-box">
+
+                        <video src="videos/video4.mp4" loop playsinline preload="metadata">
+                        </video>
+
+                        <button class="video-play-btn">▶</button>
+
+                        <span class="video-label">WATCH & BUY</span>
+
+                    </div>
+
+                    <div class="video-product-details">
+
+                        <p class="video-category">
+                            Menswear Collection
+                        </p>
+
+                        <h3>Premium Men's Outfit</h3>
+
+                        <div class="video-stars">
+                            ★★★★★ <span>(38)</span>
+                        </div>
+
+                        <div class="video-price-row">
+
+                            <strong>₹2,499</strong>
+                            <del>₹3,999</del>
+                            <span>38% OFF</span>
+
+                        </div>
+
+                        <button class="video-cart-btn" onclick="addVideoToCart(15004)">
+                            🛒 Add to Cart
+                        </button>
+
+                        <button class="video-buy-btn" onclick="buyVideoNow(15004)">
+                            ⚡ Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= VIDEO 5 ================= -->
+
+                <div class="fashion-video-card">
+
+                    <div class="video-box">
+
+                        <video src="videos/video5.mp4" loop playsinline preload="metadata">
+                        </video>
+
+                        <button class="video-play-btn">▶</button>
+
+                        <span class="video-label">WATCH & BUY</span>
+
+                    </div>
+
+                    <div class="video-product-details">
+
+                        <p class="video-category">
+                            Lehenga Collection
+                        </p>
+
+                        <h3>Wedding Designer Lehenga</h3>
+
+                        <div class="video-stars">
+                            ★★★★★ <span>(51)</span>
+                        </div>
+
+                        <div class="video-price-row">
+
+                            <strong>₹3,499</strong>
+                            <del>₹5,999</del>
+                            <span>42% OFF</span>
+
+                        </div>
+
+                        <button class="video-cart-btn" onclick="addVideoToCart(15005)">
+                            🛒 Add to Cart
+                        </button>
+
+                        <button class="video-buy-btn" onclick="buyVideoNow(15005)">
+                            ⚡ Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= VIDEO 6 ================= -->
+
+                <div class="fashion-video-card">
+
+                    <div class="video-box">
+
+                        <video src="videos/video6.mp4" loop playsinline preload="metadata">
+                        </video>
+
+                        <button class="video-play-btn">▶</button>
+
+                        <span class="video-label">WATCH & BUY</span>
+
+                    </div>
+
+                    <div class="video-product-details">
+
+                        <p class="video-category">
+                            Western Collection
+                        </p>
+
+                        <h3>Stylish Western Dress</h3>
+
+                        <div class="video-stars">
+                            ★★★★★ <span>(31)</span>
+                        </div>
+
+                        <div class="video-price-row">
+
+                            <strong>₹1,599</strong>
+                            <del>₹2,499</del>
+                            <span>36% OFF</span>
+
+                        </div>
+
+                        <button class="video-cart-btn" onclick="addVideoToCart(15006)">
+                            🛒 Add to Cart
+                        </button>
+
+                        <button class="video-buy-btn" onclick="buyVideoNow(15006)">
+                            ⚡ Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= VIDEO 7 ================= -->
+
+                <div class="fashion-video-card">
+
+                    <div class="video-box">
+
+                        <video src="videos/video7.mp4" loop playsinline preload="metadata">
+                        </video>
+
+                        <button class="video-play-btn">▶</button>
+
+                        <span class="video-label">WATCH & BUY</span>
+
+                    </div>
+
+                    <div class="video-product-details">
+
+                        <p class="video-category">
+                            Jewellery Collection
+                        </p>
+
+                        <h3>Bridal Jewellery Set</h3>
+
+                        <div class="video-stars">
+                            ★★★★★ <span>(44)</span>
+                        </div>
+
+                        <div class="video-price-row">
+
+                            <strong>₹1,999</strong>
+                            <del>₹2,999</del>
+                            <span>33% OFF</span>
+
+                        </div>
+
+                        <button class="video-cart-btn" onclick="addVideoToCart(15007)">
+                            🛒 Add to Cart
+                        </button>
+
+                        <button class="video-buy-btn" onclick="buyVideoNow(15007)">
+                            ⚡ Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= VIDEO 8 ================= -->
+
+                <div class="fashion-video-card">
+
+                    <div class="video-box">
+
+                        <video src="videos/video8.mp4" loop playsinline preload="metadata">
+                        </video>
+
+                        <button class="video-play-btn">▶</button>
+
+                        <span class="video-label">WATCH & BUY</span>
+
+                    </div>
+
+                    <div class="video-product-details">
+
+                        <p class="video-category">
+                            Saree Collection
+                        </p>
+
+                        <h3>Premium Silk Saree</h3>
+
+                        <div class="video-stars">
+                            ★★★★★ <span>(28)</span>
+                        </div>
+
+                        <div class="video-price-row">
+
+                            <strong>₹1,499</strong>
+                            <del>₹2,199</del>
+                            <span>32% OFF</span>
+
+                        </div>
+
+                        <button class="video-cart-btn" onclick="addVideoToCart(15008)">
+                            🛒 Add to Cart
+                        </button>
+
+                        <button class="video-buy-btn" onclick="buyVideoNow(15008)">
+                            ⚡ Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= VIDEO 9 ================= -->
+
+                <div class="fashion-video-card">
+
+                    <div class="video-box">
+
+                        <video src="videos/video9.mp4" loop playsinline preload="metadata">
+                        </video>
+
+                        <button class="video-play-btn">▶</button>
+
+                        <span class="video-label">WATCH & BUY</span>
+
+                    </div>
+
+                    <div class="video-product-details">
+
+                        <p class="video-category">
+                            Watch Collection
+                        </p>
+
+                        <h3>Luxury Fashion Watch</h3>
+
+                        <div class="video-stars">
+                            ★★★★★ <span>(39)</span>
+                        </div>
+
+                        <div class="video-price-row">
+
+                            <strong>₹1,799</strong>
+                            <del>₹2,999</del>
+                            <span>40% OFF</span>
+
+                        </div>
+
+                        <button class="video-cart-btn" onclick="addVideoToCart(15009)">
+                            🛒 Add to Cart
+                        </button>
+
+                        <button class="video-buy-btn" onclick="buyVideoNow(15009)">
+                            ⚡ Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= VIDEO 10 ================= -->
+
+                <div class="fashion-video-card">
+
+                    <div class="video-box">
+
+                        <video src="videos/video10.mp4" loop playsinline preload="metadata">
+                        </video>
+
+                        <button class="video-play-btn">▶</button>
+
+                        <span class="video-label">WATCH & BUY</span>
+
+                    </div>
+
+                    <div class="video-product-details">
+
+                        <p class="video-category">
+                            Menswear Collection
+                        </p>
+
+                        <h3>Classic Men's Shirt</h3>
+
+                        <div class="video-stars">
+                            ★★★★★ <span>(41)</span>
+                        </div>
+
+                        <div class="video-price-row">
+
+                            <strong>₹999</strong>
+                            <del>₹1,599</del>
+                            <span>37% OFF</span>
+
+                        </div>
+
+                        <button class="video-cart-btn" onclick="addVideoToCart(15010)">
+                            🛒 Add to Cart
+                        </button>
+
+                        <button class="video-buy-btn" onclick="buyVideoNow(15010)">
+                            ⚡ Buy Now
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= VIDEO 11 ================= -->
+
+                <div class="fashion-video-card">
+
+                    <div class="video-box">
+
+                        <video src="videos/video11.mp4" loop playsinline preload="metadata">
+                        </video>
+
+                        <button class="video-play-btn">▶</button>
+
+                        <span class="video-label">WATCH & BUY</span>
+
+                    </div>
+
+                    <div class="video-product-details">
+
+                        <p class="video-category">
+                            Dress Collection
+                        </p>
+
+                        <h3>Elegant Anarkali Dress</h3>
+
+                        <div class="video-stars">
+                            ★★★★★ <span>(48)</span>
+                        </div>
+
+                        <div class="video-price-row">
+
+                            <strong>₹2,199</strong>
+                            <del>₹3,499</del>
+                            <span>37% OFF</span>
+
+                        </div>
+
+                        <button class="video-cart-btn" onclick="addVideoToCart(150011)">
+                            🛒 Add to Cart
+                        </button>
+
+                        <button class="video-buy-btn" onclick="buyVideoNow(15011)">
+                            ⚡ Buy Now
+                        </button>
+                    </div>
+
+                </div>
+
+
+
+                <!-- ================= VIDEO 12 ================= -->
+
+                <div class="fashion-video-card">
+
+                    <div class="video-box">
+
+                        <video src="videos/video12.mp4" loop playsinline preload="metadata">
+                        </video>
+
+                        <button class="video-play-btn">▶</button>
+
+                        <span class="video-label">WATCH & BUY</span>
+
+                    </div>
+
+                    <div class="video-product-details">
+
+                        <p class="video-category">
+                            Traditional Collection
+                        </p>
+
+                        <h3>Traditional Paithani Saree</h3>
+
+                        <div class="video-stars">
+                            ★★★★★ <span>(41)</span>
+                        </div>
+
+                        <div class="video-price-row">
+
+                            <strong>₹2,899</strong>
+                            <del>₹3,999</del>
+                            <span>28% OFF</span>
+
+                        </div>
+
+                        <button class="video-cart-btn" onclick="addVideoToCart(15012)">
+                            🛒 Add to Cart
+                        </button>
+
+                        <button class="video-buy-btn" onclick="buyVideoNow(15012)">
+                            ⚡ Buy Now
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT BUTTON -->
+
+            <button class="video-nav video-next" id="videoNext">
+                &#10095;
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                    ABOUT US SECTION
+===================================================== -->
+
+    <section id="aboutUs" class="py-5 bg-light">
+
+        <div class="container">
+
+            <div class="text-center mb-5">
+
+                <h2 class="fw-bold">
+                    About ShopKart
+                </h2>
+
+                <p class="text-muted">
+                    Your trusted destination for quality products,
+                    great prices and a smooth shopping experience.
+                </p>
+
+            </div>
+
+
+            <div class="row align-items-center g-4">
+
+                <!-- ABOUT IMAGE -->
+
+                <div class="col-lg-6">
+
+                    <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=900&q=80"
+                        class="img-fluid rounded-4 shadow" alt="About ShopKart" style="
+                        width:100%;
+                        height:350px;
+                        object-fit:cover;
+                    ">
+
+                </div>
+
+
+                <!-- ABOUT CONTENT -->
+
+                <div class="col-lg-6">
+
+                    <h3 class="fw-bold mb-3">
+                        Welcome to ShopKart
+                    </h3>
+
+                    <p class="text-muted">
+
+                        ShopKart is your one-stop online shopping
+                        destination where you can discover fashion,
+                        electronics, beauty products, furniture,
+                        jewellery and many more products.
+
+                    </p>
+
+                    <p class="text-muted">
+
+                        Our goal is to make online shopping simple,
+                        convenient and enjoyable by offering quality
+                        products at affordable prices.
+
+                    </p>
+
+
+                    <div class="row mt-4">
+
+                        <div class="col-6 mb-3">
+
+                            <h4 class="fw-bold text-warning">
+                                1000+
+                            </h4>
+
+                            <small class="text-muted">
+                                Products
+                            </small>
+
+                        </div>
+
+
+                        <div class="col-6 mb-3">
+
+                            <h4 class="fw-bold text-warning">
+                                100+
+                            </h4>
+
+                            <small class="text-muted">
+                                Happy Customers
+                            </small>
+
+                        </div>
+
+
+                        <div class="col-6">
+
+                            <h4 class="fw-bold text-warning">
+                                24/7
+                            </h4>
+
+                            <small class="text-muted">
+                                Customer Support
+                            </small>
+
+                        </div>
+
+
+                        <div class="col-6">
+
+                            <h4 class="fw-bold text-warning">
+                                100%
+                            </h4>
+
+                            <small class="text-muted">
+                                Secure Shopping
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                WHY CHOOSE SHOPKART
+===================================================== -->
+
+    <section class="why-shopkart-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Why Choose ShopKart?</h2>
+                <p>Everything you need for a better shopping experience</p>
+            </div>
+
+            <div class="why-shopkart-grid">
+
+                <!-- CARD 1 -->
+                <div class="why-shopkart-card">
+
+                    <div class="why-icon">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+
+                    <h4>Fast Delivery</h4>
+
+                    <p>
+                        Get your favourite products delivered
+                        quickly and safely to your doorstep.
+                    </p>
+
+                </div>
+
+
+                <!-- CARD 2 -->
+                <div class="why-shopkart-card">
+
+                    <div class="why-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+
+                    <h4>Secure Shopping</h4>
+
+                    <p>
+                        Shop with confidence with a safe
+                        and secure shopping experience.
+                    </p>
+
+                </div>
+
+
+                <!-- CARD 3 -->
+                <div class="why-shopkart-card">
+
+                    <div class="why-icon">
+                        <i class="fa-solid fa-tags"></i>
+                    </div>
+
+                    <h4>Best Prices</h4>
+
+                    <p>
+                        Find great products at attractive prices
+                        and exciting deals.
+                    </p>
+
+                </div>
+
+
+                <!-- CARD 4 -->
+                <div class="why-shopkart-card">
+
+                    <div class="why-icon">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+
+                    <h4>Customer Support</h4>
+
+                    <p>
+                        Our customer support is always ready
+                        to help you with your shopping needs.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+
+    <!-- =====================================================
+                CUSTOMER REVIEWS
+===================================================== -->
+
+    <section class="customer-reviews-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>What Our Customers Say</h2>
+                <p>Real experiences from our happy customers</p>
+            </div>
+
+
+            <div class="customer-reviews-grid">
+
+                <!-- REVIEW 1 -->
+                <div class="review-card">
+
+                    <div class="review-stars">
+                        ★★★★★
+                    </div>
+
+                    <p class="review-text">
+                        "Great shopping experience! The product quality
+                        was very good and delivery was also fast."
+                    </p>
+
+                    <div class="review-user">
+
+                        <div class="review-avatar">
+                            R
+                        </div>
+
+                        <div>
+                            <strong>Rahul Patil</strong>
+                            <small>Verified Customer</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REVIEW 2 -->
+                <div class="review-card">
+
+                    <div class="review-stars">
+                        ★★★★★
+                    </div>
+
+                    <p class="review-text">
+                        "I really liked the variety of products available
+                        on ShopKart. Prices are also reasonable."
+                    </p>
+
+                    <div class="review-user">
+
+                        <div class="review-avatar">
+                            P
+                        </div>
+
+                        <div>
+                            <strong>Priya Sharma</strong>
+                            <small>Verified Customer</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- REVIEW 3 -->
+                <div class="review-card">
+
+                    <div class="review-stars">
+                        ★★★★☆
+                    </div>
+
+                    <p class="review-text">
+                        "The website is easy to use and ordering products
+                        was very simple. I will shop again."
+                    </p>
+
+                    <div class="review-user">
+
+                        <div class="review-avatar">
+                            A
+                        </div>
+
+                        <div>
+                            <strong>Akash More</strong>
+                            <small>Verified Customer</small>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+
+    <!-- =====================================================
+                TRUSTED BRANDS
+===================================================== -->
+
+   
+
+
+
+
+
+    <!-- =====================================================
+                           FOOTER
+====================================================== -->
+
+    <div class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+
+        <i class="fa-solid fa-arrow-up"></i>
+        Back to top
+
+    </div>
+
+
+    <footer>
+
+
+        <div class="footer-grid">
+
+
+            <div class="footer-column">
+
+                <h5>
+                    Get to Know Us
+                </h5>
+                <a href="#" onclick="showAboutUs(); return false;">
+                    About Us
+                </a>
+                <a>About ShopKart</a>
+                <a>Careers</a>
+                <a>Press Releases</a>
+                <a>Our Technology</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h5>
+                    Make Money With Us
+                </h5>
+
+                <a>Sell on ShopKart</a>
+                <a>Become an Affiliate</a>
+                <a>Advertise Your Products</a>
+                <a>Become a Seller</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h5>
+                    Customer Support
+                </h5>
+
+                <a>Your Account</a>
+                <a href="#" onclick="showOrders(); return false;">
+                    Your Orders
+                </a>
+
+                <a data-bs-toggle="modal" data-bs-target="#contactModal">
+                    Contact Us
+                </a>
+
+                <a>Shipping Information</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h5>
+                    Help
+                </h5>
+
+                <!-- <a>Returns</a> -->
+                <a href="#" onclick="showOrders(); return false;">
+                    Returns
+                </a>
+                <a>Privacy</a>
+                <a>Terms & Conditions</a>
+                <a>Help Center</a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="brand-logo">
+                Shop<span>Kart</span>
+            </div>
+
+            <p>
+                © 2026 ShopKart. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+
+
+    <!-- =====================================================
+                         CART OFFCANVAS
+====================================================== -->
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartCanvas">
+
+
+        <div class="offcanvas-header">
+
+            <h4>
+                <i class="fa-solid fa-cart-shopping"></i>
+                Shopping Cart
+            </h4>
+
+
+            <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+
+        </div>
+
+
+        <div class="offcanvas-body">
+
+
+            <div id="cartItems"></div>
+
+
+            <hr>
+
+
+            <div class="d-flex justify-content-between cart-total">
+
+                <span>
+                    Total:
+                </span>
+
+                <span>
+                    ₹<span id="cartTotal">0</span>
+                </span>
+
+            </div>
+
+
+            <button class="btn btn-warning w-100 mt-3" onclick="checkout()">
+
+                <i class="fa-solid fa-bag-shopping"></i>
+                Proceed to Checkout
+
+            </button>
+
+        </div>
+
+    </div>
+
+
+
+
+    <!-- =====================================================
+                           ALL MENU
+====================================================== -->
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="allMenu">
+
+
+        <div class="menu-header">
+
+            <h5>
+                <i class="fa-solid fa-user"></i>
+                Hello, Welcome
+            </h5>
+
+            <p class="mb-0">
+                ShopKart Menu
+            </p>
+
+        </div>
+
+
+        <div class="menu-section">
+
+            <h5>
+                Trending
+            </h5>
+
+            <a class="menu-link" onclick="showCategory('All')" data-bs-dismiss="offcanvas">
+                Best Sellers
+            </a>
+
+            <a class="menu-link" onclick="showCategory('All')" data-bs-dismiss="offcanvas">
+                New Arrivals
+            </a>
+
+            <a class="menu-link" onclick="showCategory('All')" data-bs-dismiss="offcanvas">
+                Today's Deals
+            </a>
+
+
+            <hr>
+
+
+            <h5>
+                Shop By Category
+            </h5>
+
+            <a class="menu-link" onclick="showCategory('Clothes')" data-bs-dismiss="offcanvas">
+                Clothes
+            </a>
+
+            <a class="menu-link" onclick="showCategory('Sarees')" data-bs-dismiss="offcanvas">
+                Sarees
+            </a>
+
+            <a class="menu-link" onclick="showCategory('Western Dresses')" data-bs-dismiss="offcanvas">
+                Western Dresses
+            </a>
+
+            <a class="menu-link" onclick="showCategory('Jeans')" data-bs-dismiss="offcanvas">
+                Jeans
+            </a>
+
+            <a class="menu-link" onclick="showCategory('Watches')" data-bs-dismiss="offcanvas">
+                Watches
+            </a>
+
+            <a class="menu-link" onclick="showCategory('Sandals')" data-bs-dismiss="offcanvas">
+                Sandals
+            </a>
+
+            <a class="menu-link" onclick="showCategory('Electronics')" data-bs-dismiss="offcanvas">
+                Electronics
+            </a>
+
+            <a class="menu-link" onclick="showCategory('Beauty')" data-bs-dismiss="offcanvas">
+                Beauty
+            </a>
+
+
+            <hr>
+
+
+            <h5>
+                Help & Settings
+            </h5>
+
+            <a class="menu-link" onclick="showYourAccount()" data-bs-dismiss="offcanvas">
+
+                <i class="fa-solid fa-user me-2"></i>
+
+                Your Account
+
+            </a>
+
+            <a class="menu-link" onclick="showHomeWishlist()" data-bs-dismiss="offcanvas">
+
+                <i class="fa-regular fa-heart me-2"></i>
+
+                Wishlist
+
+                <span id="homeWishlistCount" class="badge bg-danger ms-2">
+                    0
+                </span>
+
+            </a>
+
+            <a class="menu-link" data-bs-toggle="modal" data-bs-target="#loginModal" data-bs-dismiss="offcanvas">
+                Sign In
+            </a>
+
+            <a class="menu-link" data-bs-toggle="modal" data-bs-target="#contactModal" data-bs-dismiss="offcanvas">
+                Customer Service
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <!-- =====================================================
+                         PRODUCT DETAILS MODAL
+====================================================== -->
+
+    <div class="modal fade" id="productModal" tabindex="-1">
+
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        Product Details
+                    </h5>
+
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+
+                <div class="modal-body" id="productDetails"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <
+
+
+    <!-- =====================================================
+                    LOCATION MODAL
+===================================================== -->
+
+    <div class="modal fade" id="locationModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="fa-solid fa-location-dot"></i>
+                        Select Delivery Location
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+                </div>
+
+                <div class="modal-body">
+
+                    <p class="text-muted">
+                        Enter your pincode to see your delivery location.
+                    </p>
+
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Pincode
+                        </label>
+
+                        <input type="text" id="locationPincode" class="form-control" maxlength="6"
+                            placeholder="Enter 6 digit pincode">
+                    </div>
+
+                    <div id="locationMessage" class="mb-3">
+                    </div>
+
+                    <div class="d-grid gap-2">
+
+                        <button class="btn btn-primary" onclick="saveLocation()">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Save Location
+                        </button>
+
+                        <button class="btn btn-outline-secondary" onclick="openShopKartMap()">
+                            <i class="fa-solid fa-map"></i>
+                            Open Map
+                        </button>
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <!-- =====================================================
+                    ORDERS MODAL
+===================================================== -->
+
+    <div class="modal fade" id="ordersModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        <i class="fa-solid fa-box"></i>
+                        Your Orders
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="ordersBody">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+    <!-- =====================================================
+                    PAYMENT MODAL
+===================================================== -->
+
+    <div class="modal fade" id="paymentModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        <i class="fa-solid fa-credit-card me-2"></i>
+                        Choose Payment Method
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="payment-option">
+
+                        <label>
+                            <input type="radio" name="paymentMethod" value="COD" checked>
+
+                            <i class="fa-solid fa-money-bill-wave"></i>
+
+                            Cash on Delivery
+                        </label>
+
+                    </div>
+
+
+                    <div class="payment-option">
+
+                        <label>
+                            <input type="radio" name="paymentMethod" value="UPI">
+
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+
+                            UPI
+                        </label>
+
+                    </div>
+
+
+                    <div class="payment-option">
+
+                        <label>
+                            <input type="radio" name="paymentMethod" value="CARD">
+
+                            <i class="fa-solid fa-credit-card"></i>
+
+                            Credit / Debit Card
+                        </label>
+
+                    </div>
+
+
+                    <button class="btn btn-warning w-100 mt-3" onclick="placePaymentOrder()">
+
+                        <i class="fa-solid fa-check me-2"></i>
+
+                        Place Order
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                ORDER CONFIRMATION MODAL
+===================================================== -->
+
+    <div class="modal fade" id="orderConfirmationModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content text-center">
+
+                <div class="modal-body p-4">
+
+                    <div class="mb-3">
+                        <i class="fa-solid fa-circle-check text-success" style="font-size: 60px;"></i>
+                    </div>
+
+                    <h3 class="fw-bold">
+                        Order Placed Successfully!
+                    </h3>
+
+                    <p class="text-muted">
+                        Thank you for shopping with ShopKart.
+                    </p>
+
+                    <div class="text-start mt-4">
+
+                        <p>
+                            <strong>Order ID:</strong>
+                            <span id="confirmationOrderId"></span>
+                        </p>
+
+                        <p>
+                            <strong>Total:</strong>
+                            ₹<span id="confirmationOrderTotal"></span>
+                        </p>
+
+                        <p>
+                            <strong>Payment:</strong>
+                            <span id="confirmationPaymentMethod"></span>
+                        </p>
+
+                        <p>
+                            <strong>Status:</strong>
+                            <span class="text-success fw-bold">
+                                Order Placed
+                            </span>
+                        </p>
+
+                    </div>
+
+                    <button class="btn btn-warning w-100 mt-3" onclick="showOrders()">
+
+                        <i class="fa-solid fa-box me-2"></i>
+                        View My Orders
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                          SIGNUP MODAL
+====================================================== -->
+
+    <div class="modal fade" id="signupModal" tabindex="-1">
+
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+
+                <div class="modal-header">
+
+                    <h5>
+                        Create Account
+                    </h5>
+
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+
+                <div class="modal-body">
+
+
+                    <label class="form-label">
+                        Your Name
+                    </label>
+
+                    <input type="text" id="signupName" class="form-control" placeholder="Enter your name">
+
+
+                    <label class="form-label mt-3">
+                        Email / Mobile
+                    </label>
+
+                    <input type="text" id="signupEmail" class="form-control" placeholder="Enter email or mobile">
+
+
+                    <label class="form-label mt-3">
+                        Password
+                    </label>
+
+                    <input type="password" id="signupPassword" class="form-control" placeholder="Create password">
+
+
+                    <button class="btn btn-warning w-100 mt-4" onclick="signupUser()">
+
+                        Create Account
+
+                    </button>
+
+
+                    <p id="signupMessage" class="mt-3 text-center"></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+
+
+    <!-- =====================================================
+                    WISHLIST MODAL
+====================================================== -->
+
+    <div class="modal fade" id="homeWishlistModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+
+                        <i class="fa-solid fa-heart text-danger"></i>
+
+                        My Wishlist
+
+                        <span class="badge bg-danger ms-2" id="homeWishlistModalCount">
+                            0
+                        </span>
+
+                    </h5>
+
+                    <button class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+
+                <div class="modal-body" id="homeWishlistBody">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+                    ABOUT US MODAL
+===================================================== -->
+
+    <div class="modal fade" id="aboutUsModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        <i class="fa-solid fa-store me-2"></i>
+                        About ShopKart
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <h4 class="fw-bold">
+                        Welcome to ShopKart 🛍️
+                    </h4>
+
+                    <p>
+                        ShopKart is your one-stop online shopping
+                        destination where you can discover a wide
+                        range of quality products at attractive prices.
+                    </p>
+
+                    <p>
+                        From fashion and beauty to electronics,
+                        furniture, jewellery, kids products and more,
+                        we aim to make your shopping experience
+                        simple, convenient and enjoyable.
+                    </p>
+
+                    <h5 class="mt-4">
+                        Why ShopKart?
+                    </h5>
+
+                    <ul>
+                        <li>Wide range of products</li>
+                        <li>Great prices and exciting deals</li>
+                        <li>Easy and convenient shopping</li>
+                        <li>Secure shopping experience</li>
+                        <li>Fast and reliable delivery</li>
+                    </ul>
+
+                    <p class="mt-3 mb-0">
+                        Thank you for choosing ShopKart ❤️
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+                         CONTACT MODAL
+====================================================== -->
+
+    <div class="modal fade" id="contactModal" tabindex="-1">
+
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+
+                <div class="modal-header">
+
+                    <h5>
+                        Contact Us
+                    </h5>
+
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+
+                <div class="modal-body">
+
+
+                    <p class="text-muted">
+                        Have a question? Send us a message.
+                    </p>
+
+
+                    <label class="form-label">
+                        Name
+                    </label>
+
+                    <input type="text" id="contactName" class="form-control" placeholder="Your name">
+
+
+                    <label class="form-label mt-3">
+                        Email
+                    </label>
+
+                    <input type="email" id="contactEmail" class="form-control" placeholder="Your email">
+
+
+                    <label class="form-label mt-3">
+                        Subject
+                    </label>
+
+                    <input type="text" id="contactSubject" class="form-control" placeholder="Subject">
+
+
+                    <label class="form-label mt-3">
+                        Message
+                    </label>
+
+                    <textarea id="contactMessage" class="form-control" rows="4"
+                        placeholder="Write your message"></textarea>
+
+
+                    <button class="btn btn-warning w-100 mt-3" onclick="sendContact()">
+
+                        Send Message
+
+                    </button>
+
+
+                    <p id="contactResult" class="text-center mt-3"></p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+
+
+    <!-- =====================================================
+                           TOAST
+====================================================== -->
+
+    <div class="shop-toast" id="shopToast">
+    </div>
+
+
+
+
+
+    <!-- =====================================================
+                       BOOTSTRAP JS
+====================================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script src="products.js"></script>
+    <script src="index.js"></script>
+
+</body>
+
+</html>

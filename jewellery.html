@@ -1,0 +1,3586 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopKart - Jewellery Collection</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f3f3f3;
+            font-family: Arial, sans-serif;
+            color: #111;
+        }
+
+        /* =====================================================
+                           TOP NAVBAR
+        ===================================================== */
+
+        .top-navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: #131921;
+            color: white;
+            padding: 12px 25px;
+        }
+
+        .nav-container {
+            display: grid;
+            grid-template-columns: 220px 1fr 300px;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #ff9900;
+        }
+
+        .search-box {
+            display: flex;
+            width: 100%;
+        }
+
+        .search-box button:hover {
+            background-color: #ff9900;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 11px 15px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            border-radius: 5px 0 0 5px;
+        }
+
+        .search-box button {
+            width: 55px;
+            border: none;
+            background: #febd69;
+            cursor: pointer;
+            font-size: 18px;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .right-nav {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .right-nav a,
+        .right-nav button {
+            color: white;
+            text-decoration: none;
+            background: none;
+            border: 1px solid transparent;
+            border-radius: 3px;
+            font-size: 14px;
+            cursor: pointer;
+            padding: 10px 8px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .right-nav a:hover,
+        .right-nav button:hover {
+            border: 1px solid white;
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .right-nav i {
+            margin-right: 5px;
+        }
+
+        .count {
+            background: #ffd814;
+            color: #111;
+            padding: 2px 7px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+
+        /* =====================================================
+                           PAGE HEADER
+        ===================================================== */
+
+        .page-header {
+            background: white;
+            text-align: center;
+            padding: 45px 20px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .page-header h1 {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            max-width: 800px;
+            margin: auto;
+            color: #555;
+            font-size: 16px;
+        }
+
+
+        /* =====================================================
+                           PRODUCT SECTION
+        ===================================================== */
+
+        .product-section {
+            max-width: 1400px;
+            margin: auto;
+            padding: 40px 25px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 28px;
+            font-weight: 800;
+        }
+
+        .product-count {
+            color: #666;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+        }
+
+
+        /* =====================================================
+                           PRODUCT CARD
+        ===================================================== */
+
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.10);
+            transition: 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.18);
+        }
+
+        .product-image {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+            background: #eee;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .like-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: #555;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            z-index: 5;
+        }
+
+        .like-btn.liked {
+            color: red;
+        }
+
+        .product-info {
+            padding: 17px;
+        }
+
+        .product-info h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            min-height: 42px;
+        }
+
+        .category-name {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .rating {
+            color: #f5a623;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .rating span {
+            color: #555;
+            margin-left: 5px;
+        }
+
+        .price {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .old-price {
+            color: #777;
+            text-decoration: line-through;
+            margin-right: 8px;
+            font-size: 14px;
+        }
+
+        .discount {
+            color: #067d62;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .cart-btn {
+            flex: 1;
+            border: none;
+            background: #ffd814;
+            padding: 9px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .details-btn {
+            flex: 1;
+            border: 1px solid #aaa;
+            background: white;
+            padding: 9px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-btn:hover {
+            background: #f7ca00;
+        }
+
+        .details-btn:hover {
+            background: #f3f3f3;
+        }
+
+
+        /* =====================================================
+                           SEARCH MESSAGE
+        ===================================================== */
+
+        .no-result {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 8px;
+            color: #666;
+            font-size: 18px;
+        }
+
+
+        /* =====================================================
+                           INFO SECTION
+        ===================================================== */
+
+        .info-section {
+            background: white;
+            padding: 50px 25px;
+            margin-top: 20px;
+        }
+
+        .info-section h2 {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .info-section > p {
+            max-width: 900px;
+            margin: auto;
+            text-align: center;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .info-boxes {
+            max-width: 1000px;
+            margin: 35px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .info-box {
+            text-align: center;
+            padding: 25px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .info-box i {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .info-box h4 {
+            font-weight: 700;
+        }
+
+        .info-box p {
+            color: #666;
+            margin: 0;
+        }
+
+
+        /* =====================================================
+                           FOOTER
+        ===================================================== */
+
+        footer {
+            background: #131921;
+            color: white;
+            padding: 45px 25px 20px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 35px;
+        }
+
+        footer h4 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        footer p,
+        footer a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        footer a {
+            display: block;
+        }
+
+        footer a:hover {
+            color: #ffd814;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #3a4553;
+            margin-top: 35px;
+            padding-top: 20px;
+            text-align: center;
+            color: #aaa;
+        }
+
+        .back-top {
+            background: #37475a;
+            color: white;
+            text-align: center;
+            padding: 16px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .back-top:hover {
+            background: #485769;
+        }
+
+
+        /* =====================================================
+                           MODAL
+        ===================================================== */
+
+        .modal-product-image {
+            width: 80%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .modal-price {
+            font-size: 25px;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+
+        /* =====================================================
+                           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width:1100px) {
+
+            .nav-container {
+                grid-template-columns: 180px 1fr;
+            }
+
+            .right-nav {
+                grid-column: 1 / -1;
+                justify-content: center;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .top-navbar {
+                padding: 12px 15px;
+            }
+
+            .nav-container {
+                display: block;
+            }
+
+            .logo {
+                display: block;
+                text-align: center;
+                margin-bottom: 12px;
+            }
+
+            .right-nav {
+                margin-top: 12px;
+                gap: 12px;
+                flex-wrap: wrap;
+            }
+
+            .page-header h1 {
+                font-size: 30px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-image {
+                height: 250px;
+            }
+
+            .info-boxes {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width:480px) {
+
+            .product-section {
+                padding: 30px 12px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image {
+                height: 320px;
+            }
+
+            .section-heading {
+                display: block;
+            }
+
+            .section-heading h2 {
+                font-size: 24px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+                       TOP NAVBAR
+    ===================================================== -->
+
+    <nav class="top-navbar">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                Shop<span>Kart</span>
+            </a>
+
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="jewellerySearch"
+                    placeholder="Search Jewellery..."
+                    onkeyup="searchJewellery()"
+                >
+
+                <button onclick="searchJewellery()">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+            </div>
+
+            <div class="right-nav">
+
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+
+                <button onclick="showJewelleryWishlist()">
+
+                    <i class="fa-solid fa-heart"></i>
+                    Wishlist
+
+                    <span class="count" id="wishlistCount">
+                        0
+                    </span>
+
+                </button>
+
+                <button onclick="openJewelleryCart()">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    Cart
+
+                    <span class="count" id="cartCount">
+                        0
+                    </span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================================
+                       PAGE HEADER
+    ===================================================== -->
+
+    <section class="page-header">
+
+        <h1>Jewellery Collection</h1>
+
+        <p>
+            Discover beautiful bangles, bracelets, earrings, rings,
+            nose rings, necklaces, anklets, jewellery sets,
+            pendants and traditional jewellery at ShopKart.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+                       PRODUCTS
+    ===================================================== -->
+
+    <section class="product-section">
+
+        <div class="section-heading">
+
+            <h2>
+                Jewellery Products
+            </h2>
+<!-- 
+            <div class="product-count">
+                <span id="productCount">20</span> Products
+            </div> -->
+
+        </div>
+
+
+        <div class="product-grid" id="jewelleryGrid">
+
+
+            <!-- PRODUCT 1 -->
+
+            <!-- <div class="product-card" data-name="Gold Designer Bangles">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80"
+                        alt="Gold Designer Bangles"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8001"
+                        onclick="toggleJewelleryLike(8001)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Bangles
+                    </div>
+
+                    <h3>
+                        Gold Designer Bangles
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(142)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹2,499
+                    </div>
+
+                    <span class="old-price">
+                        ₹3,999
+                    </span>
+
+                    <span class="discount">
+                        38% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8001)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8001)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 2 -->
+
+            <!-- <div class="product-card" data-name="Diamond Bracelet">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=700&q=80"
+                        alt="Diamond Bracelet"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8002"
+                        onclick="toggleJewelleryLike(8002)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Bracelets
+                    </div>
+
+                    <h3>
+                        Diamond Bracelet
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(118)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹3,499
+                    </div>
+
+                    <span class="old-price">
+                        ₹5,499
+                    </span>
+
+                    <span class="discount">
+                        36% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8002)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8002)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 3 -->
+
+            <!-- <div class="product-card" data-name="Pearl Drop Earrings">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80"
+                        alt="Pearl Drop Earrings"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8003"
+                        onclick="toggleJewelleryLike(8003)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Earrings
+                    </div>
+
+                    <h3>
+                        Pearl Drop Earrings
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★☆
+                        <span>(96)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹899
+                    </div>
+
+                    <span class="old-price">
+                        ₹1,499
+                    </span>
+
+                    <span class="discount">
+                        40% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8003)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8003)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 4 -->
+
+            <!-- <div class="product-card" data-name="Gold Ring">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80"
+                        alt="Gold Ring"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8004"
+                        onclick="toggleJewelleryLike(8004)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Rings
+                    </div>
+
+                    <h3>
+                        Gold Ring
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(135)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹1,999
+                    </div>
+
+                    <span class="old-price">
+                        ₹3,299
+                    </span>
+
+                    <span class="discount">
+                        39% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8004)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8004)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 5 -->
+
+            <!-- <div class="product-card" data-name="Traditional Nose Ring">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80"
+                        alt="Traditional Nose Ring"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8005"
+                        onclick="toggleJewelleryLike(8005)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Nose Rings
+                    </div>
+
+                    <h3>
+                        Traditional Nose Ring
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★☆
+                        <span>(74)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹599
+                    </div>
+
+                    <span class="old-price">
+                        ₹999
+                    </span>
+
+                    <span class="discount">
+                        40% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8005)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8005)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 6 -->
+
+            <!-- <div class="product-card" data-name="Designer Gold Necklace">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=700&q=80"
+                        alt="Designer Gold Necklace"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8006"
+                        onclick="toggleJewelleryLike(8006)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Necklaces
+                    </div>
+
+                    <h3>
+                        Designer Gold Necklace
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(168)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹4,999
+                    </div>
+
+                    <span class="old-price">
+                        ₹7,999
+                    </span>
+
+                    <span class="discount">
+                        38% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8006)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8006)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 7 -->
+
+            <!-- <div class="product-card" data-name="Silver Anklet">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1619119069152-a2b331eb392a?auto=format&fit=crop&w=700&q=80"
+                        alt="Silver Anklet"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8007"
+                        onclick="toggleJewelleryLike(8007)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Anklets
+                    </div>
+
+                    <h3>
+                        Silver Anklet
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(109)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹799
+                    </div>
+
+                    <span class="old-price">
+                        ₹1,299
+                    </span>
+
+                    <span class="discount">
+                        38% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8007)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8007)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 8 -->
+
+            <!-- <div class="product-card" data-name="Bridal Jewellery Set">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=80"
+                        alt="Bridal Jewellery Set"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8008"
+                        onclick="toggleJewelleryLike(8008)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Jewellery Sets
+                    </div>
+
+                    <h3>
+                        Bridal Jewellery Set
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(187)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹5,499
+                    </div>
+
+                    <span class="old-price">
+                        ₹8,999
+                    </span>
+
+                    <span class="discount">
+                        39% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8008)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8008)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 9 -->
+
+            <!-- <div class="product-card" data-name="Kundan Earrings">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?auto=format&fit=crop&w=700&q=80"
+                        alt="Kundan Earrings"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8009"
+                        onclick="toggleJewelleryLike(8009)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Earrings
+                    </div>
+
+                    <h3>
+                        Kundan Earrings
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(128)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹1,299
+                    </div>
+
+                    <span class="old-price">
+                        ₹2,099
+                    </span>
+
+                    <span class="discount">
+                        38% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8009)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8009)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 10 -->
+
+            <!-- <div class="product-card" data-name="Gold Pendant Set">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=700&q=80"
+                        alt="Gold Pendant Set"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8010"
+                        onclick="toggleJewelleryLike(8010)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Pendants
+                    </div>
+
+                    <h3>
+                        Gold Pendant Set
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★☆
+                        <span>(84)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹1,899
+                    </div>
+
+                    <span class="old-price">
+                        ₹2,999
+                    </span>
+
+                    <span class="discount">
+                        37% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8010)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8010)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 11 -->
+
+            <!-- <div class="product-card" data-name="Oxidised Silver Jhumka">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=80"
+                        alt="Oxidised Silver Jhumka"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8011"
+                        onclick="toggleJewelleryLike(8011)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Jhumkas
+                    </div>
+
+                    <h3>
+                        Oxidised Silver Jhumka
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(156)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹649
+                    </div>
+
+                    <span class="old-price">
+                        ₹999
+                    </span>
+
+                    <span class="discount">
+                        35% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8011)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8011)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 12 -->
+
+            <!-- <div class="product-card" data-name="American Diamond Necklace">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80"
+                        alt="American Diamond Necklace"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8012"
+                        onclick="toggleJewelleryLike(8012)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Necklaces
+                    </div>
+
+                    <h3>
+                        American Diamond Necklace
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(143)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹2,799
+                    </div>
+
+                    <span class="old-price">
+                        ₹4,499
+                    </span>
+
+                    <span class="discount">
+                        38% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8012)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8012)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 13 -->
+
+            <!-- <div class="product-card" data-name="Pearl Bracelet">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80"
+                        alt="Pearl Bracelet"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8013"
+                        onclick="toggleJewelleryLike(8013)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Bracelets
+                    </div>
+
+                    <h3>
+                        Pearl Bracelet
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★☆
+                        <span>(89)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹999
+                    </div>
+
+                    <span class="old-price">
+                        ₹1,599
+                    </span>
+
+                    <span class="discount">
+                        38% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8013)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8013)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 14 -->
+
+            <!-- <div class="product-card" data-name="Ruby Stone Ring">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=700&q=80"
+                        alt="Ruby Stone Ring"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8014"
+                        onclick="toggleJewelleryLike(8014)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Rings
+                    </div>
+
+                    <h3>
+                        Ruby Stone Ring
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(102)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹1,499
+                    </div>
+
+                    <span class="old-price">
+                        ₹2,499
+                    </span>
+
+                    <span class="discount">
+                        40% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8014)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8014)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 15 -->
+
+            <!-- <div class="product-card" data-name="Traditional Maang Tikka">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80"
+                        alt="Traditional Maang Tikka"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8015"
+                        onclick="toggleJewelleryLike(8015)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Maang Tikka
+                    </div>
+
+                    <h3>
+                        Traditional Maang Tikka
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(117)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹899
+                    </div>
+
+                    <span class="old-price">
+                        ₹1,499
+                    </span>
+
+                    <span class="discount">
+                        40% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8015)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8015)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 16 -->
+
+            <!-- <div class="product-card" data-name="Gold Chain">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1598560917807-1bae44bd2be8?auto=format&fit=crop&w=700&q=80"
+                        alt="Gold Chain"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8016"
+                        onclick="toggleJewelleryLike(8016)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Chains
+                    </div>
+
+                    <h3>
+                        Gold Chain
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(131)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹2,999
+                    </div>
+
+                    <span class="old-price">
+                        ₹4,799
+                    </span>
+
+                    <span class="discount">
+                        38% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8016)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8016)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 17 -->
+
+            <!-- <div class="product-card" data-name="Designer Hoop Earrings">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=700&q=80"
+                        alt="Designer Hoop Earrings"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8017"
+                        onclick="toggleJewelleryLike(8017)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Earrings
+                    </div>
+
+                    <h3>
+                        Designer Hoop Earrings
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★☆
+                        <span>(93)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹749
+                    </div>
+
+                    <span class="old-price">
+                        ₹1,199
+                    </span>
+
+                    <span class="discount">
+                        37% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8017)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8017)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 18 -->
+
+            <!-- <div class="product-card" data-name="Silver Toe Rings">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=700&q=80"
+                        alt="Silver Toe Rings"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8018"
+                        onclick="toggleJewelleryLike(8018)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Toe Rings
+                    </div>
+
+                    <h3>
+                        Silver Toe Rings
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(81)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹499
+                    </div>
+
+                    <span class="old-price">
+                        ₹799
+                    </span>
+
+                    <span class="discount">
+                        38% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8018)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8018)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 19 -->
+
+            <!-- <div class="product-card" data-name="Kundan Jewellery Set">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80"
+                        alt="Kundan Jewellery Set"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8019"
+                        onclick="toggleJewelleryLike(8019)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Jewellery Sets
+                    </div>
+
+                    <h3>
+                        Kundan Jewellery Set
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(164)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹3,299
+                    </div>
+
+                    <span class="old-price">
+                        ₹5,499
+                    </span>
+
+                    <span class="discount">
+                        40% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8019)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8019)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+
+            <!-- PRODUCT 20 -->
+
+            <!-- <div class="product-card" data-name="Temple Jewellery Necklace">
+
+                <div class="product-image">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=80"
+                        alt="Temple Jewellery Necklace"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-8020"
+                        onclick="toggleJewelleryLike(8020)"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        Traditional Jewellery
+                    </div>
+
+                    <h3>
+                        Temple Jewellery Necklace
+                    </h3>
+
+                    <div class="rating">
+                        ★★★★★
+                        <span>(149)</span>
+                    </div>
+
+                    <div class="price">
+                        ₹3,899
+                    </div>
+
+                    <span class="old-price">
+                        ₹6,299
+                    </span>
+
+                    <span class="discount">
+                        38% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(8020)"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(8020)"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div> -->
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                       INFO SECTION
+    ===================================================== -->
+
+    <section class="info-section">
+
+        <h2>
+            About Our Jewellery Collection
+        </h2>
+
+        <p>
+            ShopKart brings you a beautiful collection of jewellery
+            including bangles, bracelets, earrings, rings, nose rings,
+            necklaces, anklets, jewellery sets, pendants and traditional
+            jewellery for every occasion.
+        </p>
+
+        <div class="info-boxes">
+
+            <div class="info-box">
+
+                <i class="fa-solid fa-gem"></i>
+
+                <h4>
+                    Beautiful Designs
+                </h4>
+
+                <p>
+                    Elegant jewellery designs for every style and occasion.
+                </p>
+
+            </div>
+
+            <div class="info-box">
+
+                <i class="fa-solid fa-tags"></i>
+
+                <h4>
+                    Best Prices
+                </h4>
+
+                <p>
+                    Stylish jewellery at attractive and affordable prices.
+                </p>
+
+            </div>
+
+            <div class="info-box">
+
+                <i class="fa-solid fa-truck-fast"></i>
+
+                <h4>
+                    Fast Delivery
+                </h4>
+
+                <p>
+                    Get your favourite jewellery delivered quickly.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                         BACK TO TOP
+    ===================================================== -->
+
+    <div
+        class="back-top"
+        onclick="window.scrollTo({top:0,behavior:'smooth'})"
+    >
+
+        <i class="fa-solid fa-arrow-up"></i>
+
+        Back to top
+
+    </div>
+
+
+    <!-- =====================================================
+                       FOOTER
+    ===================================================== -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div>
+
+                <h4>
+                    ShopKart
+                </h4>
+
+                <p>
+                    Your favourite online shopping destination for
+                    fashion and lifestyle products.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Quick Links
+                </h4>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="index.html#categories">
+                    Categories
+                </a>
+
+                <a href="index.html#products">
+                    Popular Products
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Jewellery
+                </h4>
+
+                <a href="#">
+                    Bangles
+                </a>
+
+                <a href="#">
+                    Earrings
+                </a>
+
+                <a href="#">
+                    Necklaces
+                </a>
+
+                <a href="#">
+                    Rings
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Customer Service
+                </h4>
+
+                <a href="#" onclick="showContact()">
+                    Contact Us
+                </a>
+
+                <a href="#">
+                    Help Center
+                </a>
+
+                <a href="#">
+                    Returns
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            © 2026 ShopKart. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+                    DETAILS MODAL
+    ===================================================== -->
+
+    <div class="modal fade" id="detailsModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="detailsTitle">
+                        Product Details
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                    ></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <img
+                        id="detailsImage"
+                        class="modal-product-image"
+                        src=""
+                        alt=""
+                    >
+
+                    <h3
+                        id="detailsProductName"
+                        class="mt-3"
+                    ></h3>
+
+                    <p id="detailsCategory"></p>
+
+                    <div
+                        id="detailsRating"
+                        class="rating"
+                    ></div>
+
+                    <div
+                        id="detailsPrice"
+                        class="modal-price"
+                    ></div>
+
+                    <p
+                        id="detailsDescription"
+                        class="mt-3"
+                    ></p>
+
+                    <button
+                        id="detailsCartBtn"
+                        class="btn btn-warning w-100 mt-3"
+                    >
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                       WISHLIST MODAL
+    ===================================================== -->
+
+    <div class="modal fade" id="wishlistModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        My Jewellery Wishlist
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                    ></button>
+
+                </div>
+
+                <div
+                    class="modal-body"
+                    id="wishlistBody"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                         CART MODAL
+    ===================================================== -->
+
+    <div class="modal fade" id="cartModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        Shopping Cart
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                    ></button>
+
+                </div>
+
+                <div
+                    class="modal-body"
+                    id="cartBody"
+                ></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                       CONTACT MODAL
+    ===================================================== -->
+
+    <div class="modal fade" id="contactModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        Contact Us
+                    </h5>
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                    ></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <input
+                        type="text"
+                        id="contactName"
+                        class="form-control mb-3"
+                        placeholder="Your Name"
+                    >
+
+                    <input
+                        type="email"
+                        id="contactEmail"
+                        class="form-control mb-3"
+                        placeholder="Your Email"
+                    >
+
+                    <textarea
+                        id="contactMessage"
+                        class="form-control mb-3"
+                        rows="4"
+                        placeholder="Your Message"
+                    ></textarea>
+
+                    <button
+                        class="btn btn-warning w-100"
+                        onclick="sendContact()"
+                    >
+                        Send Message
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+ <script src="products.js"></script>
+    <script>
+
+        // /* =====================================================
+        //                        PRODUCT DATA
+        // ===================================================== */
+
+        // const jewelleryProducts = [
+
+        //     {
+        //         id: 8001,
+        //         name: "Gold Designer Bangles",
+        //         category: "Bangles",
+        //         price: 2499,
+        //         oldPrice: 3999,
+        //         rating: "★★★★★",
+        //         reviews: 142,
+        //         image: "https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=700&q=80",
+        //         description: "Elegant gold designer bangles perfect for festive occasions, weddings and traditional outfits."
+        //     },
+
+        //     {
+        //         id: 8002,
+        //         name: "Diamond Bracelet",
+        //         category: "Bracelets",
+        //         price: 3499,
+        //         oldPrice: 5499,
+        //         rating: "★★★★★",
+        //         reviews: 118,
+        //         image: "https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=700&q=80",
+        //         description: "Elegant diamond-style bracelet designed to add a premium touch to your look."
+        //     },
+
+        //     {
+        //         id: 8003,
+        //         name: "Pearl Drop Earrings",
+        //         category: "Earrings",
+        //         price: 899,
+        //         oldPrice: 1499,
+        //         rating: "★★★★☆",
+        //         reviews: 96,
+        //         image: "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=700&q=80",
+        //         description: "Beautiful pearl drop earrings suitable for casual outings, parties and special occasions."
+        //     },
+
+        //     {
+        //         id: 8004,
+        //         name: "Gold Ring",
+        //         category: "Rings",
+        //         price: 1999,
+        //         oldPrice: 3299,
+        //         rating: "★★★★★",
+        //         reviews: 135,
+        //         image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?auto=format&fit=crop&w=700&q=80",
+        //         description: "Classic gold-style ring with an elegant design for everyday and special wear."
+        //     },
+
+        //     {
+        //         id: 8005,
+        //         name: "Traditional Nose Ring",
+        //         category: "Nose Rings",
+        //         price: 599,
+        //         oldPrice: 999,
+        //         rating: "★★★★☆",
+        //         reviews: 74,
+        //         image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80",
+        //         description: "Traditional nose ring that beautifully complements ethnic and festive outfits."
+        //     },
+
+        //     {
+        //         id: 8006,
+        //         name: "Designer Gold Necklace",
+        //         category: "Necklaces",
+        //         price: 4999,
+        //         oldPrice: 7999,
+        //         rating: "★★★★★",
+        //         reviews: 168,
+        //         image: "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&w=700&q=80",
+        //         description: "Designer necklace with a rich traditional look, perfect for weddings and celebrations."
+        //     },
+
+        //     {
+        //         id: 8007,
+        //         name: "Silver Anklet",
+        //         category: "Anklets",
+        //         price: 799,
+        //         oldPrice: 1299,
+        //         rating: "★★★★★",
+        //         reviews: 109,
+        //         image: "https://images.unsplash.com/photo-1619119069152-a2b331eb392a?auto=format&fit=crop&w=700&q=80",
+        //         description: "Stylish silver anklet designed for traditional and everyday fashion."
+        //     },
+
+        //     {
+        //         id: 8008,
+        //         name: "Bridal Jewellery Set",
+        //         category: "Jewellery Sets",
+        //         price: 5499,
+        //         oldPrice: 8999,
+        //         rating: "★★★★★",
+        //         reviews: 187,
+        //         image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=80",
+        //         description: "Beautiful bridal jewellery set designed for weddings, receptions and festive occasions."
+        //     },
+
+        //     {
+        //         id: 8009,
+        //         name: "Kundan Earrings",
+        //         category: "Earrings",
+        //         price: 1299,
+        //         oldPrice: 2099,
+        //         rating: "★★★★★",
+        //         reviews: 128,
+        //         image: "https://images.unsplash.com/photo-1535632787350-4e68ef0ac584?auto=format&fit=crop&w=700&q=80",
+        //         description: "Traditional Kundan earrings that add elegance to ethnic and festive outfits."
+        //     },
+
+        //     {
+        //         id: 8010,
+        //         name: "Gold Pendant Set",
+        //         category: "Pendants",
+        //         price: 1899,
+        //         oldPrice: 2999,
+        //         rating: "★★★★☆",
+        //         reviews: 84,
+        //         image: "https://images.unsplash.com/photo-1601121141461-9d6647bca1ed?auto=format&fit=crop&w=700&q=80",
+        //         description: "Elegant pendant set designed for simple, stylish and sophisticated everyday looks."
+        //     },
+
+        //     {
+        //         id: 8011,
+        //         name: "Oxidised Silver Jhumka",
+        //         category: "Jhumkas",
+        //         price: 649,
+        //         oldPrice: 999,
+        //         rating: "★★★★★",
+        //         reviews: 156,
+        //         image: "https://images.unsplash.com/photo-1630019852942-f89202989a59?auto=format&fit=crop&w=700&q=80",
+        //         description: "Trendy oxidised silver jhumkas perfect for ethnic, casual and festive outfits."
+        //     },
+
+        //     {
+        //         id: 8012,
+        //         name: "American Diamond Necklace",
+        //         category: "Necklaces",
+        //         price: 2799,
+        //         oldPrice: 4499,
+        //         rating: "★★★★★",
+        //         reviews: 143,
+        //         image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80",
+        //         description: "Sparkling American Diamond necklace for parties, celebrations and special occasions."
+        //     },
+
+        //     {
+        //         id: 8013,
+        //         name: "Pearl Bracelet",
+        //         category: "Bracelets",
+        //         price: 999,
+        //         oldPrice: 1599,
+        //         rating: "★★★★☆",
+        //         reviews: 89,
+        //         image: "https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=700&q=80",
+        //         description: "Elegant pearl bracelet that gives a classy and graceful finish to your outfit."
+        //     },
+
+        //     {
+        //         id: 8014,
+        //         name: "Ruby Stone Ring",
+        //         category: "Rings",
+        //         price: 1499,
+        //         oldPrice: 2499,
+        //         rating: "★★★★★",
+        //         reviews: 102,
+        //         image: "https://images.unsplash.com/photo-1603561591411-07134e71a2a9?auto=format&fit=crop&w=700&q=80",
+        //         description: "Stylish ruby stone ring with an attractive design for festive and special occasions."
+        //     },
+
+        //     {
+        //         id: 8015,
+        //         name: "Traditional Maang Tikka",
+        //         category: "Maang Tikka",
+        //         price: 899,
+        //         oldPrice: 1499,
+        //         rating: "★★★★★",
+        //         reviews: 117,
+        //         image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=700&q=80",
+        //         description: "Beautiful traditional maang tikka perfect for bridal, festive and wedding looks."
+        //     },
+
+        //     {
+        //         id: 8016,
+        //         name: "Gold Chain",
+        //         category: "Chains",
+        //         price: 2999,
+        //         oldPrice: 4799,
+        //         rating: "★★★★★",
+        //         reviews: 131,
+        //         image: "https://images.unsplash.com/photo-1598560917807-1bae44bd2be8?auto=format&fit=crop&w=700&q=80",
+        //         description: "Classic gold-style chain with a simple and elegant design for everyday wear."
+        //     },
+
+        //     {
+        //         id: 8017,
+        //         name: "Designer Hoop Earrings",
+        //         category: "Earrings",
+        //         price: 749,
+        //         oldPrice: 1199,
+        //         rating: "★★★★☆",
+        //         reviews: 93,
+        //         image: "https://images.unsplash.com/photo-1635767798638-3e25273a8236?auto=format&fit=crop&w=700&q=80",
+        //         description: "Modern hoop earrings perfect for casual outfits, parties and everyday styling."
+        //     },
+
+        //     {
+        //         id: 8018,
+        //         name: "Silver Toe Rings",
+        //         category: "Toe Rings",
+        //         price: 499,
+        //         oldPrice: 799,
+        //         rating: "★★★★★",
+        //         reviews: 81,
+        //         image: "https://images.unsplash.com/photo-1602173574767-37ac01994b2a?auto=format&fit=crop&w=700&q=80",
+        //         description: "Stylish silver toe rings with a traditional design for everyday ethnic wear."
+        //     },
+
+        //     {
+        //         id: 8019,
+        //         name: "Kundan Jewellery Set",
+        //         category: "Jewellery Sets",
+        //         price: 3299,
+        //         oldPrice: 5499,
+        //         rating: "★★★★★",
+        //         reviews: 164,
+        //         image: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=700&q=80",
+        //         description: "Beautiful Kundan jewellery set designed for weddings, festivals and traditional occasions."
+        //     },
+
+        //     {
+        //         id: 8020,
+        //         name: "Temple Jewellery Necklace",
+        //         category: "Traditional Jewellery",
+        //         price: 3899,
+        //         oldPrice: 6299,
+        //         rating: "★★★★★",
+        //         reviews: 149,
+        //         image: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=700&q=80",
+        //         description: "Traditional temple jewellery necklace with an elegant ethnic design for special occasions."
+        //     }
+
+        // ];
+
+
+
+/* =====================================================
+                    DISPLAY JEWELLERY PRODUCTS
+===================================================== */
+
+function displayJewelleryProducts(products = jewelleryProducts) {
+
+    const grid = document.getElementById("jewelleryGrid");
+
+    if (!grid) return;
+
+    grid.innerHTML = "";
+
+    if (products.length === 0) {
+
+        grid.innerHTML = `
+            <div class="no-result">
+                No jewellery products found.
+            </div>
+        `;
+
+        return;
+    }
+
+    products.forEach(product => {
+
+        const discount = product.oldPrice
+            ? Math.round(
+                ((product.oldPrice - product.price) /
+                product.oldPrice) * 100
+              )
+            : 0;
+
+        grid.innerHTML += `
+
+            <div class="product-card"
+                 data-name="${product.name}">
+
+                <div class="product-image">
+
+                    <img
+                        src="${product.image}"
+                        alt="${product.name}"
+                    >
+
+                    <button
+                        class="like-btn"
+                        id="like-${product.id}"
+                        onclick="toggleJewelleryLike(${product.id})"
+                    >
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <div class="category-name">
+                        ${product.category}
+                    </div>
+
+                    <h3>
+                        ${product.name}
+                    </h3>
+
+                    <div class="rating">
+
+                        ${product.rating}
+
+                        <span>
+                            (${product.reviews})
+                        </span>
+
+                    </div>
+
+                    <div class="price">
+                        ₹${product.price.toLocaleString("en-IN")}
+                    </div>
+
+                    <span class="old-price">
+                        ₹${product.oldPrice.toLocaleString("en-IN")}
+                    </span>
+
+                    <span class="discount">
+                        ${discount}% off
+                    </span>
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="cart-btn"
+                            onclick="addToJewelleryCart(${product.id})"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="details-btn"
+                            onclick="showJewelleryDetails(${product.id})"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+    updateJewelleryLikeButtons();
+
+}
+
+
+
+
+
+        /* =====================================================
+                               WISHLIST
+        ===================================================== */
+
+
+
+
+/* =====================================================
+                    SHOPKART WISHLIST
+====================================================== */
+
+let shopkartWishlist =
+    JSON.parse(localStorage.getItem("shopkartWishlist")) || [];
+
+
+/* =====================================================
+                    TOGGLE JEWELLERY LIKE
+====================================================== */
+
+function toggleJewelleryLike(id) {
+
+    const product =
+        jewelleryProducts.find(
+            p => p.id === id
+        );
+
+    if (!product) return;
+
+
+    const index =
+        shopkartWishlist.findIndex(
+            item => item.id === id
+        );
+
+
+    if (index === -1) {
+
+        shopkartWishlist.push(product);
+
+    } else {
+
+        shopkartWishlist.splice(index, 1);
+
+    }
+
+
+    localStorage.setItem(
+        "shopkartWishlist",
+        JSON.stringify(shopkartWishlist)
+    );
+
+
+    updateWishlistCount();
+
+    updateJewelleryLikeButtons();
+
+}
+
+
+/* =====================================================
+                RESTORE JEWELLERY HEARTS
+====================================================== */
+
+function updateJewelleryLikeButtons() {
+
+    jewelleryProducts.forEach(product => {
+
+        const button =
+            document.getElementById(
+                "like-" + product.id
+            );
+
+        if (!button) return;
+
+
+        const liked =
+            shopkartWishlist.some(
+                item => item.id === product.id
+            );
+
+
+        if (liked) {
+
+            button.classList.add("liked");
+
+            button.innerHTML =
+                '<i class="fa-solid fa-heart"></i>';
+
+        } else {
+
+            button.classList.remove("liked");
+
+            button.innerHTML =
+                '<i class="fa-regular fa-heart"></i>';
+
+        }
+
+    });
+
+}
+
+
+/* =====================================================
+                    WISHLIST COUNT
+====================================================== */
+
+function updateWishlistCount() {
+
+    document.getElementById(
+        "wishlistCount"
+    ).textContent =
+        shopkartWishlist.length;
+
+}
+
+
+/* =====================================================
+                    SHOW WISHLIST
+====================================================== */
+
+function showJewelleryWishlist() {
+
+    const body =
+        document.getElementById(
+            "wishlistBody"
+        );
+
+
+    if (shopkartWishlist.length === 0) {
+
+        body.innerHTML = `
+
+            <div class="text-center py-5">
+
+                <i
+                    class="fa-regular fa-heart fa-3x mb-3"
+                    style="color:#aaa;"
+                ></i>
+
+                <h5>
+                    Your Wishlist is Empty
+                </h5>
+
+                <p class="text-muted">
+                    Add your favourite jewellery products.
+                </p>
+
+            </div>
+
+        `;
+
+    } else {
+
+        body.innerHTML = "";
+
+
+        shopkartWishlist.forEach(product => {
+
+            body.innerHTML += `
+
+                <div
+                    class="d-flex align-items-center
+                           border-bottom pb-3 mb-3"
+                >
+
+                    <img
+                        src="${product.image}"
+                        alt="${product.name}"
+                        style="
+                            width:80px;
+                            height:80px;
+                            object-fit:cover;
+                            border-radius:8px;
+                            flex-shrink:0;
+                        "
+                    >
+
+
+                    <div class="ms-3 flex-grow-1">
+
+                        <h6 class="mb-1">
+                            ${product.name}
+                        </h6>
+
+                        <strong>
+                            ₹${product.price.toLocaleString("en-IN")}
+                        </strong>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-warning btn-sm me-2"
+                        onclick="addToJewelleryCart(${product.id})"
+                    >
+                        Add to Cart
+                    </button>
+
+
+                    <button
+                        class="btn btn-danger btn-sm"
+                        onclick="removeFromWishlist(${product.id})"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+
+    new bootstrap.Modal(
+        document.getElementById(
+            "wishlistModal"
+        )
+    ).show();
+
+}
+
+
+/* =====================================================
+                REMOVE FROM WISHLIST
+====================================================== */
+
+function removeFromWishlist(id) {
+
+    shopkartWishlist =
+        shopkartWishlist.filter(
+            product => product.id !== id
+        );
+
+
+    localStorage.setItem(
+        "shopkartWishlist",
+        JSON.stringify(shopkartWishlist)
+    );
+
+
+    updateWishlistCount();
+
+    updateJewelleryLikeButtons();
+
+    showJewelleryWishlist();
+
+}
+
+
+
+        /* =====================================================
+                                 CART
+        ===================================================== */
+
+        let shopkartCart =
+            JSON.parse(localStorage.getItem("shopkartCart")) || [];
+
+
+        function addToJewelleryCart(id) {
+
+            const product =
+                jewelleryProducts.find(p => p.id === id);
+
+            if (!product) return;
+
+            const existing =
+                shopkartCart.find(item => item.id === id);
+
+            if (existing) {
+
+                existing.quantity++;
+
+            } else {
+
+                shopkartCart.push({
+
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+
+                });
+
+            }
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(shopkartCart)
+            );
+
+            updateCartCount();
+
+            alert(product.name + " added to cart!");
+
+        }
+
+
+        /* =====================================================
+                            UPDATE CART COUNT
+        ===================================================== */
+
+        function updateCartCount() {
+
+            const total =
+                shopkartCart.reduce(
+                    (sum, item) => sum + item.quantity,
+                    0
+                );
+
+            document.getElementById("cartCount").textContent =
+                total;
+
+        }
+
+
+        /* =====================================================
+                               OPEN CART
+        ===================================================== */
+
+        function openJewelleryCart() {
+
+            renderJewelleryCart();
+
+            new bootstrap.Modal(
+                document.getElementById("cartModal")
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                             RENDER CART
+        ===================================================== */
+
+        function renderJewelleryCart() {
+
+            const body =
+                document.getElementById("cartBody");
+
+            if (shopkartCart.length === 0) {
+
+                body.innerHTML = `
+
+                    <div class="text-center py-5">
+
+                        <i class="fa-solid fa-cart-shopping fa-3x mb-3"></i>
+
+                        <h5>
+                            Your cart is empty
+                        </h5>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+            let total = 0;
+
+            body.innerHTML = "";
+
+            shopkartCart.forEach(item => {
+
+                const itemTotal =
+                    item.price * item.quantity;
+
+                total += itemTotal;
+
+                body.innerHTML += `
+
+                    <div class="d-flex align-items-center
+                                border-bottom pb-3 mb-3">
+
+                        <img
+                            src="${item.image}"
+                            style="
+                                width:80px;
+                                height:80px;
+                                object-fit:cover;
+                                border-radius:6px;
+                            "
+                        >
+
+                        <div class="ms-3 flex-grow-1">
+
+                            <h6>
+                                ${item.name}
+                            </h6>
+
+                            <strong>
+                                ₹${item.price.toLocaleString("en-IN")}
+                            </strong>
+
+                            <div class="mt-2">
+
+                                <button
+                                    class="btn btn-sm btn-outline-secondary"
+                                    onclick="changeJewelleryQuantity(${item.id}, -1)"
+                                >
+                                    −
+                                </button>
+
+                                <span class="mx-3">
+                                    ${item.quantity}
+                                </span>
+
+                                <button
+                                    class="btn btn-sm btn-outline-secondary"
+                                    onclick="changeJewelleryQuantity(${item.id}, 1)"
+                                >
+                                    +
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                        <div class="text-end">
+
+                            <strong>
+                                ₹${itemTotal.toLocaleString("en-IN")}
+                            </strong>
+
+                            <br>
+
+                            <button
+                                class="btn btn-sm btn-danger mt-2"
+                                onclick="removeFromJewelleryCart(${item.id})"
+                            >
+                                Remove
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+
+            body.innerHTML += `
+
+                <div class="text-end">
+
+                    <h4>
+                        Total:
+                        ₹${total.toLocaleString("en-IN")}
+                    </h4>
+
+                    <button
+                        class="btn btn-warning px-5"
+                        onclick="checkoutJewelleryCart()"
+                    >
+                        Proceed to Checkout
+                    </button>
+
+                </div>
+
+            `;
+
+        }
+
+
+        /* =====================================================
+                           CHANGE QUANTITY
+        ===================================================== */
+
+        function changeJewelleryQuantity(id, change) {
+
+            const item =
+                shopkartCart.find(item => item.id === id);
+
+            if (!item) return;
+
+            item.quantity += change;
+
+            if (item.quantity <= 0) {
+
+                shopkartCart =
+                    shopkartCart.filter(item => item.id !== id);
+
+            }
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(shopkartCart)
+            );
+
+            updateCartCount();
+
+            renderJewelleryCart();
+
+        }
+
+
+        /* =====================================================
+                           REMOVE FROM CART
+        ===================================================== */
+
+        function removeFromJewelleryCart(id) {
+
+            shopkartCart =
+                shopkartCart.filter(item => item.id !== id);
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(shopkartCart)
+            );
+
+            updateCartCount();
+
+            renderJewelleryCart();
+
+        }
+
+
+        /* =====================================================
+                               CHECKOUT
+        ===================================================== */
+
+        function checkoutJewelleryCart() {
+
+            if (shopkartCart.length === 0) {
+
+                alert("Your cart is empty!");
+
+                return;
+
+            }
+
+            alert(
+                "Thank you for shopping with ShopKart!"
+            );
+
+        }
+
+
+        /* =====================================================
+                            PRODUCT DETAILS
+        ===================================================== */
+
+        function showJewelleryDetails(id) {
+
+            const product =
+                jewelleryProducts.find(p => p.id === id);
+
+            if (!product) return;
+
+            document.getElementById(
+                "detailsTitle"
+            ).textContent = product.name;
+
+            document.getElementById(
+                "detailsProductName"
+            ).textContent = product.name;
+
+            document.getElementById(
+                "detailsImage"
+            ).src = product.image;
+
+            document.getElementById(
+                "detailsCategory"
+            ).textContent =
+                "Category: " + product.category;
+
+            document.getElementById(
+                "detailsRating"
+            ).innerHTML =
+                product.rating +
+                " <span>(" +
+                product.reviews +
+                " reviews)</span>";
+
+            document.getElementById(
+                "detailsPrice"
+            ).textContent =
+                "₹" +
+                product.price.toLocaleString("en-IN");
+
+            document.getElementById(
+                "detailsDescription"
+            ).textContent =
+                product.description;
+
+            document.getElementById(
+                "detailsCartBtn"
+            ).onclick = function () {
+
+                addToJewelleryCart(product.id);
+
+            };
+
+            new bootstrap.Modal(
+                document.getElementById("detailsModal")
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                                 SEARCH
+        ===================================================== */
+
+        function searchJewellery() {
+
+            const input =
+                document.getElementById(
+                    "jewellerySearch"
+                ).value
+                    .toLowerCase()
+                    .trim();
+
+            const cards =
+                document.querySelectorAll(
+                    "#jewelleryGrid .product-card"
+                );
+
+            let found = 0;
+
+            cards.forEach(card => {
+
+                const name =
+                    card.dataset.name || "";
+
+                if (
+                    input === "" ||
+                    name.toLowerCase().includes(input)
+                ) {
+
+                    card.style.display = "";
+
+                    found++;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+            document.getElementById(
+                "productCount"
+            ).textContent = found;
+
+        }
+
+
+        /* =====================================================
+                               CONTACT
+        ===================================================== */
+
+        function showContact() {
+
+            new bootstrap.Modal(
+                document.getElementById("contactModal")
+            ).show();
+
+        }
+
+
+        function sendContact() {
+
+            const name =
+                document.getElementById("contactName").value.trim();
+
+            const email =
+                document.getElementById("contactEmail").value.trim();
+
+            const message =
+                document.getElementById("contactMessage").value.trim();
+
+            if (!name || !email || !message) {
+
+                alert("Please fill all fields.");
+
+                return;
+
+            }
+
+            alert(
+                "Thank you " +
+                name +
+                "! Your message has been sent."
+            );
+
+            document.getElementById(
+                "contactName"
+            ).value = "";
+
+            document.getElementById(
+                "contactEmail"
+            ).value = "";
+
+            document.getElementById(
+                "contactMessage"
+            ).value = "";
+
+        }
+
+
+        /* =====================================================
+                               PAGE LOAD
+        ===================================================== */
+
+        document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        displayJewelleryProducts();
+
+        updateWishlistCount();
+
+        updateCartCount();
+
+        updateJewelleryLikeButtons();
+
+    }
+);
+
+    </script>
+
+</body>
+
+</html>

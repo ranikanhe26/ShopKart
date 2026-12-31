@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopKart - Electronics</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            color: #222;
+        }
+
+
+        .top-navbar {
+            background: #131921;
+            color: white;
+            min-height: 70px;
+
+            display: grid;
+
+            grid-template-columns:
+                1fr minmax(350px, 650px) 1fr;
+
+            align-items: center;
+
+            gap: 30px;
+
+            padding: 10px 25px;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+
+        /* LOGO */
+
+        .brand-logo {
+            justify-self: start;
+
+            font-size: 28px;
+            font-weight: bold;
+
+            color: white;
+
+            cursor: pointer;
+        }
+
+        .brand-logo span {
+            color: #ff9900;
+        }
+
+
+        /* SEARCH */
+
+        .search-area {
+            width: 100%;
+            height: 42px;
+
+            display: flex;
+
+            justify-self: center;
+        }
+
+        .search-area input {
+            width: 100%;
+
+            border: none;
+            outline: none;
+
+            padding: 0 15px;
+
+            font-size: 15px;
+
+            border-radius: 5px 0 0 5px;
+        }
+
+        .search-btn {
+            width: 52px;
+
+            border: none;
+
+            background: #febd69;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            border-radius: 0 5px 5px 0;
+        }
+
+        .search-btn:hover {
+            background: #f3a847;
+        }
+
+
+        /* RIGHT SIDE */
+
+        .nav-right {
+            justify-self: end;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            white-space: nowrap;
+        }
+
+
+        /* HOME + WISHLIST */
+
+        .nav-link-box {
+            color: white;
+
+            text-decoration: none;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            padding: 10px 8px;
+
+            cursor: pointer;
+        }
+
+        .nav-link-box:hover {
+            border: 1px solid white;
+
+            border-radius: 3px;
+
+            color: white;
+        }
+
+        .nav-link-box i {
+            margin-right: 5px;
+        }
+
+
+        /* CART */
+
+        .cart-nav {
+            color: white;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            cursor: pointer;
+
+            padding: 10px 8px;
+        }
+
+        .cart-nav:hover {
+            border: 1px solid white;
+
+            border-radius: 3px;
+        }
+
+        .cart-nav i {
+            font-size: 24px;
+        }
+
+        .cart-text {
+            font-size: 14px;
+
+            font-weight: bold;
+        }
+
+        .cart-count {
+            background: #ff9900;
+
+            color: #111;
+
+            min-width: 20px;
+
+            height: 20px;
+
+            border-radius: 50%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-size: 12px;
+
+            font-weight: bold;
+        }
+
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+
+            .top-navbar {
+                grid-template-columns: 1fr;
+
+                gap: 12px;
+
+                justify-items: center;
+            }
+
+            .brand-logo {
+                justify-self: center;
+            }
+
+            .search-area {
+                max-width: 600px;
+            }
+
+            .nav-right {
+                justify-self: center;
+            }
+
+        }
+
+
+        /* =====================================================
+                        ELECTRONICS HEADER
+        ====================================================== */
+
+        .electronics-header {
+            background: white;
+            padding: 35px 5%;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .electronics-header h1 {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .electronics-header p {
+            color: #666;
+            max-width: 800px;
+            margin: auto;
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+                        PRODUCTS SECTION
+        ====================================================== */
+
+        .products-section {
+            padding: 35px 3%;
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .products-section h2 {
+            font-size: 27px;
+            font-weight: 800;
+            margin-bottom: 25px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+        }
+
+        .product-card {
+            position: relative;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            padding: 12px;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            min-height: 450px;
+            transition: .25s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 18px rgba(0, 0, 0, .12);
+        }
+
+
+        /* =====================================================
+                            LIKE BUTTON
+        ====================================================== */
+
+        .electronics-like-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 42px;
+            height: 42px;
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            background: white;
+            color: #555;
+            font-size: 19px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 20;
+            transition: .2s;
+        }
+
+        .electronics-like-btn:hover {
+            color: red;
+            border-color: red;
+            transform: scale(1.08);
+        }
+
+        .electronics-like-btn.liked {
+            color: red;
+            border-color: red;
+            background: #fff0f0;
+        }
+
+        .electronics-like-btn.liked i {
+            font-weight: 900;
+        }
+
+
+        /* =====================================================
+                            PRODUCT IMAGE
+        ====================================================== */
+
+        .product-image {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            margin-bottom: 12px;
+        }
+
+        .product-category {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.4;
+            min-height: 45px;
+        }
+
+        .rating {
+            margin: 7px 0;
+            color: #f08804;
+            font-size: 14px;
+        }
+
+        .rating span {
+            color: #555;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 800;
+            margin-top: 5px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #777;
+            font-size: 13px;
+            margin-left: 7px;
+            font-weight: normal;
+        }
+
+        .product-buttons {
+            margin-top: auto;
+            display: flex;
+            gap: 7px;
+        }
+
+        .product-buttons button {
+            flex: 1;
+            border-radius: 5px;
+            padding: 9px 5px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            border: 1px solid #ffd814;
+            background: #ffd814;
+            color: #111;
+        }
+
+        .add-btn:hover {
+            background: #f7ca00;
+        }
+
+        .details-btn {
+            border: 1px solid #aaa;
+            background: white;
+            color: #222;
+        }
+
+        .details-btn:hover {
+            background: #eee;
+        }
+
+
+        /* =====================================================
+                        FASHION/ELECTRONICS INFO
+        ====================================================== */
+
+        .electronics-info-section {
+            background: #f7f7f7;
+            padding: 45px 5%;
+            margin-top: 10px;
+            border-top: 1px solid #ddd;
+        }
+
+        .electronics-info-container {
+            max-width: 1200px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .electronics-info-container h2 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .electronics-info-container>p {
+            max-width: 850px;
+            margin: 0 auto 30px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .electronics-info-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .electronics-info-card {
+            background: white;
+            padding: 25px 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .electronics-info-card i {
+            font-size: 30px;
+            margin-bottom: 15px;
+        }
+
+        .electronics-info-card h4 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .electronics-info-card p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+
+        /* =====================================================
+                            FOOTER
+        ====================================================== */
+
+        .back-top {
+            background: #37475a;
+            color: white;
+            text-align: center;
+            padding: 16px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .back-top:hover {
+            background: #485769;
+        }
+
+        footer {
+            background: #232f3e;
+            color: white;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            padding: 50px 8%;
+        }
+
+        .footer-column h5 {
+            font-size: 16px;
+            margin-bottom: 18px;
+            font-weight: bold;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #ddd;
+            margin-bottom: 11px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .footer-column a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            background: #131a22;
+            padding: 25px;
+            text-align: center;
+            color: #ddd;
+            font-size: 13px;
+        }
+
+
+        /* =====================================================
+                            CART MODAL
+        ====================================================== */
+
+        .cart-item {
+            display: flex;
+            gap: 12px;
+            padding: 15px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .cart-item-price {
+            font-weight: bold;
+            margin: 5px 0;
+        }
+
+        .quantity-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .quantity-box button {
+            width: 28px;
+            height: 28px;
+            border: 1px solid #aaa;
+            background: #eee;
+            border-radius: 3px;
+        }
+
+        .remove-btn {
+    border: 1px solid #ddd;
+    background:red;
+    color:white;
+    font-size: 13px;
+    padding: 6px 12px;
+    margin-top: 8px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.remove-btn:hover {
+    background:rgb(243, 88, 88);
+   
+}
+
+        .cart-total {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        
+        .cart-item .btn-warning {
+    width: 100px;
+    height: 32px;
+    padding: 4px 8px;
+    font-size: 12px;
+}
+        
+
+        /* =====================================================
+                            TOAST
+        ====================================================== */
+
+        .shop-toast {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            background: #232f3e;
+            color: white;
+            padding: 14px 22px;
+            border-radius: 5px;
+            z-index: 99999;
+            display: none;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .3);
+        }
+
+
+        /* =====================================================
+                        RESPONSIVE TABLET
+        ====================================================== */
+
+        @media(max-width:1100px) {
+
+            .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .electronics-info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        /* =====================================================
+                        RESPONSIVE MOBILE
+        ====================================================== */
+
+        @media(max-width:768px) {
+
+            .top-navbar {
+                flex-wrap: wrap;
+            }
+
+            .brand-logo {
+                font-size: 23px;
+            }
+
+            .nav-link-box {
+                display: none;
+            }
+
+            .search-area {
+                order: 10;
+                flex-basis: 100%;
+                max-width: 100%;
+            }
+
+            .electronics-header h1 {
+                font-size: 25px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .product-card {
+                min-height: 410px;
+                padding: 9px;
+            }
+
+            .product-image {
+                height: 170px;
+            }
+
+            .product-name {
+                font-size: 14px;
+            }
+
+            .price {
+                font-size: 18px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 35px 20px;
+            }
+
+        }
+
+
+        /* =====================================================
+                        SMALL MOBILE
+        ====================================================== */
+
+        @media(max-width:480px) {
+
+            .brand-logo {
+                font-size: 20px;
+            }
+
+            .product-card {
+                min-height: 390px;
+            }
+
+            .product-image {
+                height: 140px;
+            }
+
+            .product-buttons {
+                flex-direction: column;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .electronics-info-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        .footer-bottom {
+            background: #131a22;
+            padding: 25px;
+            text-align: center;
+            color: #ddd;
+            font-size: 13px;
+        }
+
+        .footer-bottom .brand-logo {
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin: 0 auto 10px;
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .footer-bottom .brand-logo span {
+            color: #ff9900;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+        }
+    </style>
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+                            NAVBAR
+====================================================== -->
+
+    <nav class="top-navbar">
+
+        <!-- LEFT : LOGO -->
+        <div class="brand-logo" onclick="window.location.href='index.html'">
+            Shop<span>Kart</span>
+        </div>
+
+        <!-- CENTER : SEARCH -->
+        <div class="search-area">
+
+            <input type="text" id="electronicsSearch" placeholder="Search Electronics..." onkeyup="searchElectronics()">
+
+            <button class="search-btn" onclick="searchElectronics()">
+
+                <i class="fa-solid fa-search"></i>
+
+            </button>
+
+        </div>
+
+        <!-- RIGHT : HOME WISHLIST CART -->
+        <div class="nav-right">
+
+            <a href="index.html" class="nav-link-box">
+
+                <i class="fa-solid fa-house"></i>
+                Home
+
+            </a>
+
+            <a class="nav-link-box" onclick="showWishlist()">
+
+                <i class="fa-regular fa-heart"></i>
+
+                Wishlist
+                (<span id="wishlistCount">0</span>)
+
+            </a>
+
+            <div class="cart-nav" onclick="openElectronicsCart()">
+
+                <i class="fa-solid fa-cart-shopping"></i>
+
+                <span class="cart-text">
+                    Cart
+                </span>
+
+                <span class="cart-count" id="cartCount">
+                    0
+                </span>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================================
+                    ELECTRONICS HEADER
+====================================================== -->
+
+    <section class="electronics-header">
+
+        <h1>
+            <i class="fa-solid fa-laptop"></i>
+            Electronics Collection
+        </h1>
+
+        <p>
+            Explore smartphones, laptops, headphones, smart watches,
+            speakers, keyboards, mice and other useful electronics
+            products at ShopKart.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+                        PRODUCTS
+====================================================== -->
+
+    <section class="products-section">
+
+        <h2 id="productTitle">
+            Electronics Products
+        </h2>
+
+        <div class="product-grid" id="electronicsGrid">
+
+
+            <!-- PRODUCT 1 -->
+
+            <!-- <div class="product-card"
+             data-name="Wireless Bluetooth Headphones">
+
+            <button
+                class="electronics-like-btn"
+                id="like-14001"
+                onclick="toggleLike(14001)"
+            >
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"
+                alt="Wireless Bluetooth Headphones"
+            >
+
+            <div class="product-category">
+                Audio
+            </div>
+
+            <div class="product-name">
+                Wireless Bluetooth Headphones
+            </div>
+
+            <div class="rating">
+                ★★★★☆ <span>4.5 (820)</span>
+            </div>
+
+            <div class="price">
+                ₹1,499
+                <span class="old-price">₹2,999</span>
+            </div>
+
+            <div class="product-buttons">
+
+                <button
+                    class="add-btn"
+                    onclick="addToElectronicsCart(14001)"
+                >
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+                <button
+                    class="details-btn"
+                    onclick="showElectronicsDetails(14001)"
+                >
+                    Details
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT 2 -->
+
+            <!-- <div class="product-card"
+             data-name="Smart Watch">
+
+            <button
+                class="electronics-like-btn"
+                id="like-14002"
+                onclick="toggleLike(14002)"
+            >
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"
+                alt="Smart Watch"
+            >
+
+            <div class="product-category">
+                Wearables
+            </div>
+
+            <div class="product-name">
+                Smart Watch
+            </div>
+
+            <div class="rating">
+                ★★★★★ <span>4.6 (950)</span>
+            </div>
+
+            <div class="price">
+                ₹1,999
+                <span class="old-price">₹3,999</span>
+            </div>
+
+            <div class="product-buttons">
+
+                <button
+                    class="add-btn"
+                    onclick="addToElectronicsCart(14002)"
+                >
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+                <button
+                    class="details-btn"
+                    onclick="showElectronicsDetails(14002)"
+                >
+                    Details
+                </button>
+
+            </div>
+
+        </div> -->
+
+
+            <!-- PRODUCT 3 -->
+
+            <!-- <div class="product-card"
+             data-name="Wireless Earbuds">
+
+            <button
+                class="electronics-like-btn"
+                id="like-14003"
+                onclick="toggleLike(14003)"
+            >
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=600&q=80"
+                alt="Wireless Earbuds"
+            >
+
+            <div class="product-category">
+                Audio
+            </div>
+
+            <div class="product-name">
+                Wireless Earbuds
+            </div>
+
+            <div class="rating">
+                ★★★★☆ <span>4.4 (670)</span>
+            </div>
+
+            <div class="price">
+                ₹999
+                <span class="old-price">₹1,999</span>
+            </div>
+
+            <div class="product-buttons">
+
+                <button
+                    class="add-btn"
+                    onclick="addToElectronicsCart(14003)"
+                >
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+                <button
+                    class="details-btn"
+                    onclick="showElectronicsDetails(14003)"
+                >
+                    Details
+                </button>
+
+            </div>
+
+        </div> -->
+
+
+            <!-- PRODUCT 4 -->
+
+            <!-- <div class="product-card"
+             data-name="Bluetooth Speaker">
+
+            <button
+                class="electronics-like-btn"
+                id="like-14004"
+                onclick="toggleLike(14004)"
+            >
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80"
+                alt="Bluetooth Speaker"
+            >
+
+            <div class="product-category">
+                Speakers
+            </div>
+
+            <div class="product-name">
+                Portable Bluetooth Speaker
+            </div>
+
+            <div class="rating">
+                ★★★★☆ <span>4.3 (520)</span>
+            </div>
+
+            <div class="price">
+                ₹1,299
+                <span class="old-price">₹2,499</span>
+            </div>
+
+            <div class="product-buttons">
+
+                <button
+                    class="add-btn"
+                    onclick="addToElectronicsCart(14004)"
+                >
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+                <button
+                    class="details-btn"
+                    onclick="showElectronicsDetails(14004)"
+                >
+                    Details
+                </button>
+
+            </div>
+
+        </div> -->
+
+
+            <!-- PRODUCT 5 -->
+
+            <!-- <div class="product-card"
+             data-name="Smartphone">
+
+            <button
+                class="electronics-like-btn"
+                id="like-14005"
+                onclick="toggleLike(14005)"
+            >
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80"
+                alt="Smartphone"
+            >
+
+            <div class="product-category">
+                Mobiles
+            </div>
+
+            <div class="product-name">
+                Latest Android Smartphone
+            </div>
+
+            <div class="rating">
+                ★★★★★ <span>4.7 (1,240)</span>
+            </div>
+
+            <div class="price">
+                ₹14,999
+                <span class="old-price">₹19,999</span>
+            </div>
+
+            <div class="product-buttons">
+
+                <button
+                    class="add-btn"
+                    onclick="addToElectronicsCart(14005)"
+                >
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+                <button
+                    class="details-btn"
+                    onclick="showElectronicsDetails(14005)"
+                >
+                    Details
+                </button>
+
+            </div>
+
+        </div> -->
+
+
+            <!-- PRODUCT 6 -->
+
+            <!-- <div class="product-card"
+             data-name="Laptop">
+
+            <button
+                class="electronics-like-btn"
+                id="like-14006"
+                onclick="toggleLike(14006)"
+            >
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80"
+                alt="Laptop"
+            >
+
+            <div class="product-category">
+                Computers
+            </div>
+
+            <div class="product-name">
+                Slim Performance Laptop
+            </div>
+
+            <div class="rating">
+                ★★★★☆ <span>4.6 (730)</span>
+            </div>
+
+            <div class="price">
+                ₹49,999
+                <span class="old-price">₹59,999</span>
+            </div>
+
+            <div class="product-buttons">
+
+                <button
+                    class="add-btn"
+                    onclick="addToElectronicsCart(14006)"
+                >
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+                <button
+                    class="details-btn"
+                    onclick="showElectronicsDetails(14006)"
+                >
+                    Details
+                </button>
+
+            </div>
+
+        </div> -->
+
+
+            <!-- PRODUCT 7 -->
+
+            <!-- <div class="product-card"
+             data-name="Smart LED TV">
+
+            <button
+                class="electronics-like-btn"
+                id="like-14007"
+                onclick="toggleLike(14007)"
+            >
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&q=80"
+                alt="Smart LED TV"
+            >
+
+            <div class="product-category">
+                Television
+            </div>
+
+            <div class="product-name">
+                Smart LED TV
+            </div>
+
+            <div class="rating">
+                ★★★★☆ <span>4.5 (640)</span>
+            </div>
+
+            <div class="price">
+                ₹24,999
+                <span class="old-price">₹34,999</span>
+            </div>
+
+            <div class="product-buttons">
+
+                <button
+                    class="add-btn"
+                    onclick="addToElectronicsCart(14007)"
+                >
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+                <button
+                    class="details-btn"
+                    onclick="showElectronicsDetails(14007)"
+                >
+                    Details
+                </button>
+
+            </div>
+
+        </div> -->
+
+
+            <!-- PRODUCT 8 -->
+
+            <!-- <div class="product-card"
+             data-name="Power Bank">
+
+            <button
+                class="electronics-like-btn"
+                id="like-14008"
+                onclick="toggleLike(14008)"
+            >
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1609592424871-5a3c0d1b7a1d?auto=format&fit=crop&w=600&q=80"
+                alt="Power Bank"
+            >
+
+            <div class="product-category">
+                Accessories
+            </div>
+
+            <div class="product-name">
+                Fast Charging Power Bank
+            </div>
+
+            <div class="rating">
+                ★★★★☆ <span>4.3 (480)</span>
+            </div>
+
+            <div class="price">
+                ₹899
+                <span class="old-price">₹1,599</span>
+            </div>
+
+            <div class="product-buttons">
+
+                <button
+                    class="add-btn"
+                    onclick="addToElectronicsCart(14008)"
+                >
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+                <button
+                    class="details-btn"
+                    onclick="showElectronicsDetails(14008)"
+                >
+                    Details
+                </button>
+
+            </div>
+
+        </div> -->
+
+
+            <!-- PRODUCT 9 -->
+
+            <!-- <div class="product-card"
+             data-name="Mechanical Keyboard">
+
+            <button
+                class="electronics-like-btn"
+                id="like-14009"
+                onclick="toggleLike(14009)"
+            >
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80"
+                alt="Mechanical Keyboard"
+            >
+
+            <div class="product-category">
+                Computer Accessories
+            </div>
+
+            <div class="product-name">
+                RGB Mechanical Keyboard
+            </div>
+
+            <div class="rating">
+                ★★★★☆ <span>4.4 (390)</span>
+            </div>
+
+            <div class="price">
+                ₹1,799
+                <span class="old-price">₹2,999</span>
+            </div>
+
+            <div class="product-buttons">
+
+                <button
+                    class="add-btn"
+                    onclick="addToElectronicsCart(14009)"
+                >
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+                <button
+                    class="details-btn"
+                    onclick="showElectronicsDetails(14009)"
+                >
+                    Details
+                </button>
+
+            </div>
+
+        </div> -->
+
+
+            <!-- PRODUCT 10 -->
+
+            <!-- <div class="product-card"
+             data-name="Wireless Mouse">
+
+            <button
+                class="electronics-like-btn"
+                id="like-14010"
+                onclick="toggleLike(14010)"
+            >
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <img
+                class="product-image"
+                src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=600&q=80"
+                alt="Wireless Mouse"
+            >
+
+            <div class="product-category">
+                Computer Accessories
+            </div>
+
+            <div class="product-name">
+                Ergonomic Wireless Mouse
+            </div>
+
+            <div class="rating">
+                ★★★★☆ <span>4.2 (310)</span>
+            </div>
+
+            <div class="price">
+                ₹699
+                <span class="old-price">₹1,299</span>
+            </div>
+
+            <div class="product-buttons">
+
+                <button
+                    class="add-btn"
+                    onclick="addToElectronicsCart(14010)"
+                >
+                    <i class="fa-solid fa-cart-plus"></i>
+                    Add to Cart
+                </button>
+
+                <button
+                    class="details-btn"
+                    onclick="showElectronicsDetails(14010)"
+                >
+                    Details
+                </button>
+
+            </div>
+
+        </div>  -->
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                    ELECTRONICS INFORMATION
+====================================================== -->
+
+    <section class="electronics-info-section">
+
+        <div class="electronics-info-container">
+
+            <h2>
+                About Our Electronics Collection
+            </h2>
+
+            <p>
+                Explore the latest electronics collection at ShopKart.
+                Discover smartphones, laptops, headphones, smart watches,
+                speakers, computer accessories and more for your everyday needs.
+            </p>
+
+            <div class="electronics-info-grid">
+
+                <div class="electronics-info-card">
+
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+
+                    <h4>
+                        Smart Technology
+                    </h4>
+
+                    <p>
+                        Discover useful gadgets and modern technology
+                        for everyday life.
+                    </p>
+
+                </div>
+
+
+                <div class="electronics-info-card">
+
+                    <i class="fa-solid fa-tags"></i>
+
+                    <h4>
+                        Great Deals
+                    </h4>
+
+                    <p>
+                        Explore attractive prices and exciting
+                        electronics offers.
+                    </p>
+
+                </div>
+
+
+                <div class="electronics-info-card">
+
+                    <i class="fa-solid fa-headphones"></i>
+
+                    <h4>
+                        Audio & Accessories
+                    </h4>
+
+                    <p>
+                        Find headphones, earbuds, speakers and
+                        useful electronic accessories.
+                    </p>
+
+                </div>
+
+
+                <div class="electronics-info-card">
+
+                    <i class="fa-solid fa-laptop"></i>
+
+                    <h4>
+                        Work & Entertainment
+                    </h4>
+
+                    <p>
+                        Shop laptops, keyboards, mice, TVs and
+                        other useful products.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                           FOOTER
+====================================================== -->
+
+    <div class="back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+
+        <i class="fa-solid fa-arrow-up"></i>
+        Back to top
+
+    </div>
+
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div class="footer-column">
+
+                <h5>
+                    Get to Know Us
+                </h5>
+
+                <a>About ShopKart</a>
+                <a>Careers</a>
+                <a>Press Releases</a>
+                <a>Our Technology</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h5>
+                    Make Money With Us
+                </h5>
+
+                <a>Sell on ShopKart</a>
+                <a>Become an Affiliate</a>
+                <a>Advertise Your Products</a>
+                <a>Become a Seller</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h5>
+                    Customer Support
+                </h5>
+
+                <a>Your Account</a>
+                <a>Your Orders</a>
+
+                <a data-bs-toggle="modal" data-bs-target="#contactModal">
+                    Contact Us
+                </a>
+
+                <a>Shipping Information</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h5>
+                    Help
+                </h5>
+
+                <a>Returns</a>
+                <a>Privacy</a>
+                <a>Terms & Conditions</a>
+                <a>Help Center</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="brand-logo">
+                Shop<span>Kart</span>
+            </div>
+
+            <p>
+                © 2026 ShopKart. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =====================================================
+                        WISHLIST MODAL
+====================================================== -->
+
+    <div class="modal fade" id="wishlistModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        <i class="fa-regular fa-heart"></i>
+                        My Wishlist
+                    </h5>
+
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body" id="wishlistItems"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                         CART MODAL
+====================================================== -->
+
+    <div class="modal fade" id="electronicsCartModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Shopping Cart
+                    </h5>
+
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div id="electronicsCartItems"></div>
+
+                    <hr>
+
+                    <div class="d-flex justify-content-between cart-total">
+
+                        <span>
+                            Total:
+                        </span>
+
+                        <span>
+                            ₹<span id="electronicsCartTotal">0</span>
+                        </span>
+
+                    </div>
+
+                    <button class="btn btn-warning w-100 mt-3" onclick="checkoutElectronicsCart()">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        roceed to Checkout
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                    PRODUCT DETAILS MODAL
+====================================================== -->
+
+    <div class="modal fade" id="electronicsDetailsModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        Product Details
+                    </h5>
+
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body" id="electronicsDetails"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                        CONTACT MODAL
+====================================================== -->
+
+    <div class="modal fade" id="contactModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        Contact ShopKart
+                    </h5>
+
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <input type="text" id="contactName" class="form-control mb-3" placeholder="Your Name">
+
+                    <input type="email" id="contactEmail" class="form-control mb-3" placeholder="Your Email">
+
+                    <input type="text" id="contactSubject" class="form-control mb-3" placeholder="Subject">
+
+                    <textarea id="contactMessage" class="form-control mb-3" rows="4"
+                        placeholder="Your Message"></textarea>
+
+                    <button class="btn btn-warning w-100" onclick="sendContact()">
+                        Send Message
+                    </button>
+
+                    <div id="contactResult" class="mt-3 text-center"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                            TOAST
+====================================================== -->
+
+    <div class="shop-toast" id="shopToast"></div>
+
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script src="products.js"></script>
+    <script>
+
+        /* =====================================================
+                            PRODUCT DATA
+        ====================================================== */
+
+        // const electronicsProducts = [
+
+        //     {
+        //         id: 14001,
+        //         name: "Wireless Bluetooth Headphones",
+        //         category: "Audio",
+        //         price: 1499,
+        //         oldPrice: 2999,
+        //         rating: 4.5,
+        //         reviews: 820,
+        //         image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"
+        //     },
+
+        //     {
+        //         id: 14002,
+        //         name: "Smart Watch",
+        //         category: "Wearables",
+        //         price: 1999,
+        //         oldPrice: 3999,
+        //         rating: 4.6,
+        //         reviews: 950,
+        //         image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"
+        //     },
+
+        //     {
+        //         id: 14003,
+        //         name: "Wireless Earbuds",
+        //         category: "Audio",
+        //         price: 999,
+        //         oldPrice: 1999,
+        //         rating: 4.4,
+        //         reviews: 670,
+        //         image: "https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?auto=format&fit=crop&w=600&q=80"
+        //     },
+
+        //     {
+        //         id:14004,
+        //         name: "Portable Bluetooth Speaker",
+        //         category: "Speakers",
+        //         price: 1299,
+        //         oldPrice: 2499,
+        //         rating: 4.3,
+        //         reviews: 520,
+        //         image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80"
+        //     },
+
+        //     {
+        //         id: 14005,
+        //         name: "Latest Android Smartphone",
+        //         category: "Mobiles",
+        //         price: 14999,
+        //         oldPrice: 19999,
+        //         rating: 4.7,
+        //         reviews: 1240,
+        //         image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80"
+        //     },
+
+        //     {
+        //         id: 14006,
+        //         name: "Slim Performance Laptop",
+        //         category: "Computers",
+        //         price: 49999,
+        //         oldPrice: 59999,
+        //         rating: 4.6,
+        //         reviews: 730,
+        //         image: "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=600&q=80"
+        //     },
+
+        //     {
+        //         id: 14007,
+        //         name: "Smart LED TV",
+        //         category: "Television",
+        //         price: 24999,
+        //         oldPrice: 34999,
+        //         rating: 4.5,
+        //         reviews: 640,
+        //         image: "https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&q=80"
+        //     },
+
+        //     {
+        //         id: 14008,
+        //         name: "Fast Charging Power Bank",
+        //         category: "Accessories",
+        //         price: 899,
+        //         oldPrice: 1599,
+        //         rating: 4.3,
+        //         reviews: 480,
+        //         image: "https://images.unsplash.com/photo-1609592424871-5a3c0d1b7a1d?auto=format&fit=crop&w=600&q=80"
+        //     },
+
+        //     {
+        //         id: 14009,
+        //         name: "RGB Mechanical Keyboard",
+        //         category: "Computer Accessories",
+        //         price: 1799,
+        //         oldPrice: 2999,
+        //         rating: 4.4,
+        //         reviews: 390,
+        //         image: "https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=600&q=80"
+        //     },
+
+        //     {
+        //         id: 14010,
+        //         name: "Ergonomic Wireless Mouse",
+        //         category: "Computer Accessories",
+        //         price: 699,
+        //         oldPrice: 1299,
+        //         rating: 4.2,
+        //         reviews: 310,
+        //         image: "https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=600&q=80"
+        //     }
+
+        // ];
+
+
+        /* =====================================================
+                            WISHLIST
+        ====================================================== */
+
+        /* =====================================================
+                        WISHLIST
+    ====================================================== */
+
+        let shopkartWishlist =
+            JSON.parse(localStorage.getItem("shopkartWishlist")) || [];
+
+
+        /* =====================================================
+                            TOGGLE LIKE
+        ====================================================== */
+
+        function toggleLike(id) {
+
+            const product =
+                electronicsb2Products.find(
+                    p => p.id === id
+                );
+
+            if (!product) return;
+
+
+            const index =
+                shopkartWishlist.findIndex(
+                    p => p.id === id
+                );
+
+
+            if (index === -1) {
+
+                shopkartWishlist.push(product);
+
+                showToast("Added to Wishlist ❤️");
+
+            } else {
+
+                shopkartWishlist.splice(index, 1);
+
+                showToast("Removed from Wishlist");
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartWishlist",
+                JSON.stringify(shopkartWishlist)
+            );
+
+
+            restoreWishlistButtons();
+
+            updateWishlistCount();
+
+        }
+
+
+        /* =====================================================
+                        RESTORE HEART BUTTONS
+        ====================================================== */
+
+        function restoreWishlistButtons() {
+
+            electronicsb2Products.forEach(product => {
+
+                const button =
+                    document.getElementById(
+                        "like-" + product.id
+                    );
+
+                if (!button) return;
+
+
+                const liked =
+                    shopkartWishlist.some(
+                        p => p.id === product.id
+                    );
+
+
+                if (liked) {
+
+                    button.classList.add("liked");
+
+                    button.innerHTML =
+                        '<i class="fa-solid fa-heart"></i>';
+
+                } else {
+
+                    button.classList.remove("liked");
+
+                    button.innerHTML =
+                        '<i class="fa-regular fa-heart"></i>';
+
+                }
+
+            });
+
+        }
+
+
+        /* =====================================================
+                        WISHLIST COUNT
+        ====================================================== */
+
+        function updateWishlistCount() {
+
+            document.getElementById(
+                "wishlistCount"
+            ).textContent =
+                shopkartWishlist.length;
+
+        }
+
+
+        /* =====================================================
+                            SHOW WISHLIST
+        ====================================================== */
+
+        function showWishlist() {
+
+            const container =
+                document.getElementById(
+                    "wishlistItems"
+                );
+
+
+            if (shopkartWishlist.length === 0) {
+
+                container.innerHTML = `
+
+            <div class="text-center p-4">
+
+                <i
+                    class="fa-regular fa-heart"
+                    style="font-size:45px;color:#aaa;"
+                ></i>
+
+                <h5 class="mt-3">
+                    Your Wishlist is Empty
+                </h5>
+
+                <p class="text-muted">
+                    Add your favourite electronics products.
+                </p>
+
+            </div>
+
+        `;
+
+            } else {
+
+                container.innerHTML =
+                    shopkartWishlist.map(product => `
+
+                <div class="cart-item">
+
+                    <img
+                        src="${product.image}"
+                        alt="${product.name}"
+                    >
+
+                    <div class="cart-item-info">
+
+                        <div class="cart-item-name">
+                            ${product.name}
+                        </div>
+
+                        <div class="cart-item-price">
+                            ₹${product.price}
+                        </div>
+
+                        <button
+                            class="remove-btn"
+                            onclick="removeFromWishlist(${product.id})"
+                        >
+                            Remove
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        class="btn btn-warning btn-sm"
+                        onclick="addToElectronicsCart(${product.id})"
+                    >
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            `).join("");
+
+            }
+
+
+            new bootstrap.Modal(
+                document.getElementById(
+                    "wishlistModal"
+                )
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                        REMOVE FROM WISHLIST
+        ====================================================== */
+
+        function removeFromWishlist(id) {
+
+            shopkartWishlist =
+                shopkartWishlist.filter(
+                    product => product.id !== id
+                );
+
+
+            localStorage.setItem(
+                "shopkartWishlist",
+                JSON.stringify(shopkartWishlist)
+            );
+
+
+            updateWishlistCount();
+
+            restoreWishlistButtons();
+
+            showWishlist();
+
+        }
+
+        /* =====================================================
+                                CART
+        ====================================================== */
+
+        let electronicsCart =
+            JSON.parse(localStorage.getItem("shopkartCart")) || [];
+
+
+        function addToElectronicsCart(id) {
+
+            const product =
+                electronicsb2Products.find(p => p.id === id);
+
+            if (!product) return;
+
+
+            const existing =
+                electronicsCart.find(p => p.id === id);
+
+
+            if (existing) {
+
+                existing.quantity++;
+
+            } else {
+
+                electronicsCart.push({
+                    ...product,
+                    quantity: 1
+                });
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(electronicsCart)
+            );
+
+
+            updateCartCount();
+
+            showToast("Added to Cart 🛒");
+
+        }
+
+
+        function updateCartCount() {
+
+            const total =
+                electronicsCart.reduce(
+                    (sum, item) => sum + item.quantity,
+                    0
+                );
+
+
+            document.getElementById("cartCount").textContent =
+                total;
+
+        }
+
+
+        function openElectronicsCart() {
+
+            renderElectronicsCart();
+
+
+            new bootstrap.Modal(
+                document.getElementById("electronicsCartModal")
+            ).show();
+
+        }
+
+
+        function renderElectronicsCart() {
+
+            const container =
+                document.getElementById("electronicsCartItems");
+
+            const totalElement =
+                document.getElementById("electronicsCartTotal");
+
+
+            if (electronicsCart.length === 0) {
+
+                container.innerHTML = `
+                <div class="text-center p-4">
+
+                    <i class="fa-solid fa-cart-shopping"
+                       style="font-size:45px;color:#aaa;"></i>
+
+                    <h5 class="mt-3">
+                        Your Cart is Empty
+                    </h5>
+
+                </div>
+            `;
+
+                totalElement.textContent = "0";
+
+                return;
+
+            }
+
+
+            let total = 0;
+
+
+            container.innerHTML =
+                electronicsCart.map(item => {
+
+                    total += item.price * item.quantity;
+
+
+                    return `
+
+                    <div class="cart-item">
+
+                        <img
+                            src="${item.image}"
+                            alt="${item.name}"
+                        >
+
+                        <div class="cart-item-info">
+
+                            <div class="cart-item-name">
+                                ${item.name}
+                            </div>
+
+                            <div class="cart-item-price">
+                                ₹${item.price}
+                            </div>
+
+                            <div class="quantity-box">
+
+                                <button
+                                    onclick="changeElectronicsQuantity(${item.id}, -1)"
+                                >
+                                    -
+                                </button>
+
+                                <span>
+                                    ${item.quantity}
+                                </span>
+
+                                <button
+                                    onclick="changeElectronicsQuantity(${item.id}, 1)"
+                                >
+                                    +
+                                </button>
+
+                            </div>
+
+                            <button
+                                class="remove-btn"
+                                onclick="removeFromElectronicsCart(${item.id})"
+                            >
+                                Remove
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+                }).join("");
+
+
+            totalElement.textContent =
+                total.toLocaleString("en-IN");
+
+        }
+
+
+        function changeElectronicsQuantity(id, change) {
+
+            const item =
+                electronicsCart.find(p => p.id === id);
+
+            if (!item) return;
+
+
+            item.quantity += change;
+
+
+            if (item.quantity <= 0) {
+
+                electronicsCart =
+                    electronicsCart.filter(
+                        p => p.id !== id
+                    );
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(electronicsCart)
+            );
+
+
+            updateCartCount();
+
+            renderElectronicsCart();
+
+        }
+
+
+        function removeFromElectronicsCart(id) {
+
+            electronicsCart =
+                electronicsCart.filter(
+                    item => item.id !== id
+                );
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(electronicsCart)
+            );
+
+
+            updateCartCount();
+
+            renderElectronicsCart();
+
+        }
+
+
+        function checkoutElectronicsCart() {
+
+            if (electronicsCart.length === 0) {
+
+                alert("Your cart is empty.");
+
+                return;
+
+            }
+
+
+            alert(
+                "Checkout page will be added next."
+            );
+
+        }
+
+
+        /* =====================================================
+                            PRODUCT DETAILS
+        ====================================================== */
+
+        function showElectronicsDetails(id) {
+
+            const product =
+                electronicsb2Products.find(p => p.id === id);
+
+            if (!product) return;
+
+
+            document.getElementById(
+                "electronicsDetails"
+            ).innerHTML = `
+
+            <div class="row align-items-center">
+
+                <div class="col-md-5 text-center">
+
+                    <img
+                        src="${product.image}"
+                        alt="${product.name}"
+                        style="
+                            width:100%;
+                            height:300px;
+                            object-fit:contain;
+                        "
+                    >
+
+                </div>
+
+
+                <div class="col-md-7">
+
+                    <h3>
+                        ${product.name}
+                    </h3>
+
+                    <p class="text-muted">
+                        Category: ${product.category}
+                    </p>
+
+                    <div class="rating">
+                        ★★★★☆
+                        <span>
+                            ${product.rating}
+                            (${product.reviews} reviews)
+                        </span>
+                    </div>
+
+                    <h3 class="mt-3">
+                        ₹${product.price}
+                        <del
+                            style="
+                                color:#777;
+                                font-size:16px;
+                                font-weight:normal;
+                            "
+                        >
+                            ₹${product.oldPrice}
+                        </del>
+                    </h3>
+
+                    <p class="mt-3">
+                        Explore this electronics product
+                        and add it to your ShopKart cart.
+                    </p>
+
+                    <button
+                        class="btn btn-warning"
+                        onclick="addToElectronicsCart(${product.id})"
+                    >
+                        <i class="fa-solid fa-cart-plus"></i>
+                        Add to Cart
+                    </button>
+
+                </div>
+
+            </div>
+
+        `;
+
+
+            new bootstrap.Modal(
+                document.getElementById(
+                    "electronicsDetailsModal"
+                )
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                                SEARCH
+        ====================================================== */
+
+        function searchElectronics() {
+
+            const search =
+                document.getElementById(
+                    "electronicsSearch"
+                ).value.toLowerCase();
+
+
+            const cards =
+                document.querySelectorAll(
+                    "#electronicsGrid .product-card"
+                );
+
+
+            let found = 0;
+
+
+            cards.forEach(card => {
+
+                const name =
+                    card.dataset.name.toLowerCase();
+
+
+                if (name.includes(search)) {
+
+                    card.style.display = "flex";
+
+                    found++;
+
+                } else {
+
+                    card.style.display = "none";
+
+                }
+
+            });
+
+
+            document.getElementById(
+                "productTitle"
+            ).textContent =
+                search
+                    ? `Search Results (${found})`
+                    : "Electronics Products";
+
+        }
+
+
+        /* =====================================================
+                                TOAST
+        ====================================================== */
+
+        function showToast(message) {
+
+            const toast =
+                document.getElementById("shopToast");
+
+
+            toast.textContent = message;
+
+            toast.style.display = "block";
+
+
+            setTimeout(() => {
+
+                toast.style.display = "none";
+
+            }, 2000);
+
+        }
+
+
+        /* =====================================================
+                            CONTACT
+        ====================================================== */
+
+        function sendContact() {
+
+            const name =
+                document.getElementById("contactName").value.trim();
+
+            const email =
+                document.getElementById("contactEmail").value.trim();
+
+            const subject =
+                document.getElementById("contactSubject").value.trim();
+
+            const message =
+                document.getElementById("contactMessage").value.trim();
+
+
+            if (!name || !email || !subject || !message) {
+
+                document.getElementById(
+                    "contactResult"
+                ).innerHTML =
+                    `<span class="text-danger">
+                    Please fill all fields.
+                </span>`;
+
+                return;
+
+            }
+
+
+            document.getElementById(
+                "contactResult"
+            ).innerHTML =
+                `<span class="text-success">
+                Message sent successfully!
+            </span>`;
+
+        }
+
+
+
+        /* =====================================================
+                    DISPLAY PRODUCTS
+    ====================================================== */
+
+        function displayElectronicsB2Products(list = electronicsb2Products) {
+
+            const grid = document.getElementById("electronicsGrid");
+
+            if (!grid) return;
+
+            if (list.length === 0) {
+
+                grid.innerHTML = `
+            <div class="text-center p-5">
+                <h5>No products found</h5>
+            </div>
+        `;
+
+                return;
+            }
+
+            grid.innerHTML = list.map(product => `
+
+        <div class="product-card"
+             data-name="${product.name.toLowerCase()}">
+
+            <button
+                class="electronics-like-btn"
+                id="like-${product.id}"
+                onclick="toggleLike(${product.id})"
+            >
+                <i class="fa-regular fa-heart"></i>
+            </button>
+
+            <img
+                class="product-image"
+                src="${product.image}"
+                alt="${product.name}"
+            >
+
+            <div class="product-category">
+                ${product.category || ""}
+            </div>
+
+            <div class="product-name">
+                ${product.name}
+            </div>
+
+            <div class="rating">
+                ★★★★☆
+                <span>
+                    ${product.rating}
+                    (${product.reviews})
+                </span>
+            </div>
+
+            <div class="price">
+                ₹${product.price}
+                <span class="old-price">
+                    ₹${product.oldPrice}
+                </span>
+            </div>
+
+            <div class="product-buttons">
+
+                 <button 
+        class="btn btn-warning" 
+        onclick="addToElectronicsCart(${product.id})" 
+    > 
+        <i class="fa-solid fa-cart-plus"></i> 
+        Add to Cart 
+    </button> 
+
+                <button
+                    class="details-btn"
+                    onclick="showElectronicsDetails(${product.id})"
+                >
+                    Details
+                </button>
+
+            </div>
+
+        </div>
+
+    `).join("");
+
+            restoreWishlistButtons();
+        }
+
+        /* =====================================================
+                            PAGE LOAD
+        ====================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                displayElectronicsB2Products();
+
+                updateWishlistCount();
+
+                restoreWishlistButtons();
+
+                updateCartCount();
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

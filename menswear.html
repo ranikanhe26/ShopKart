@@ -1,0 +1,2611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ShopKart - Menswear Collection</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            color: #111;
+        }
+
+        /* =====================================================
+                           NAVBAR
+        ===================================================== */
+
+        .navbar-custom {
+            background: #131921;
+            padding: 12px 25px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 220px 1fr 320px;
+
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            color: white;
+            font-size: 30px;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: #ff9900;
+        }
+
+        /* SEARCH */
+
+        .search-area {
+            width: 100%;
+            height: 42px;
+
+            display: flex;
+            justify-self: center;
+        }
+
+        .search-area input {
+            width: 100%;
+            border: none;
+            outline: none;
+
+            padding: 0 15px;
+            font-size: 15px;
+
+            border-radius: 5px 0 0 5px;
+        }
+
+        .search-btn {
+            width: 52px;
+
+            border: none;
+            background: #febd69;
+
+            font-size: 18px;
+            cursor: pointer;
+
+            border-radius: 0 5px 5px 0;
+
+            transition: .2s;
+        }
+
+        .search-btn:hover {
+            background: #f7a233;
+        }
+
+        /* RIGHT NAV */
+
+        .nav-right {
+            justify-self: end;
+
+            display: flex;
+            align-items: center;
+            gap: 10px;
+
+            white-space: nowrap;
+        }
+
+        .nav-link-box {
+            color: white;
+            text-decoration: none;
+
+            font-size: 14px;
+            font-weight: 600;
+
+            padding: 10px 8px;
+
+            cursor: pointer;
+
+            background: none;
+            border: 1px solid transparent;
+
+            border-radius: 3px;
+
+            transition: .2s;
+        }
+
+        .nav-link-box:hover {
+            border: 1px solid white;
+            color: white;
+            background: rgba(255, 255, 255, .05);
+        }
+
+        .nav-link-box i {
+            margin-right: 5px;
+        }
+
+        .cart-nav {
+            color: white;
+
+            display: flex;
+            align-items: center;
+            gap: 6px;
+
+            cursor: pointer;
+
+            padding: 10px 8px;
+
+            border: 1px solid transparent;
+            border-radius: 3px;
+
+            transition: .2s;
+        }
+
+        .cart-nav:hover {
+            border: 1px solid white;
+            background: rgba(255, 255, 255, .05);
+        }
+
+        .cart-nav i {
+            font-size: 24px;
+        }
+
+        .cart-text {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .cart-count {
+            background: #ff9900;
+            color: #111;
+
+            min-width: 20px;
+            height: 20px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* =====================================================
+                           PAGE HEADER
+        ===================================================== */
+
+        .page-header {
+            background: white;
+            text-align: center;
+            padding: 35px 20px;
+            margin-bottom: 25px;
+        }
+
+        .page-header h1 {
+            margin: 0;
+
+            font-size: 32px;
+            font-weight: 800;
+        }
+
+        .page-header p {
+            margin-top: 10px;
+            color: #666;
+        }
+
+        /* =====================================================
+                           PRODUCTS
+        ===================================================== */
+
+        .products-section {
+            max-width: 1400px;
+            margin: auto;
+            padding: 0 25px 40px;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 20px;
+        }
+
+        .products-header h2 {
+            font-size: 25px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .product-count {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .product-grid {
+            display: grid;
+
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+        .product-card {
+            background: white;
+
+            border-radius: 8px;
+
+            overflow: hidden;
+
+            position: relative;
+
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .10);
+
+            transition: .25s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .15);
+        }
+
+        .product-image-box {
+            height: 260px;
+            background: #f7f7f7;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image-box img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: .3s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .like-btn {
+            position: absolute;
+
+            top: 12px;
+            right: 12px;
+
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            border: none;
+
+            background: white;
+
+            color: #555;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            cursor: pointer;
+
+            box-shadow: 0 2px 7px rgba(0, 0, 0, .18);
+
+            z-index: 5;
+        }
+
+        .like-btn.active {
+            color: red;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-info h3 {
+            font-size: 17px;
+            font-weight: 700;
+
+            margin: 0 0 6px;
+        }
+
+        .product-category {
+            color: #777;
+            font-size: 13px;
+
+            margin-bottom: 8px;
+        }
+
+        .rating {
+            color: #f5a623;
+            font-size: 14px;
+
+            margin-bottom: 7px;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: 800;
+
+            margin-bottom: 12px;
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-cart {
+            flex: 1;
+
+            border: none;
+
+            background: #ffd814;
+            color: #111;
+
+            padding: 9px;
+
+            border-radius: 5px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+        }
+
+        .btn-cart:hover {
+            background: #f7ca00;
+        }
+
+        .btn-details {
+            width: 45px;
+
+            border: 1px solid #ddd;
+
+            background: white;
+
+            border-radius: 5px;
+
+            cursor: pointer;
+        }
+
+        .btn-details:hover {
+            background: #eee;
+        }
+
+        /* =====================================================
+                           INFO SECTION
+        ===================================================== */
+
+        .info-section {
+            background: white;
+
+            padding: 45px 25px;
+
+            margin-top: 20px;
+        }
+
+        .info-container {
+            max-width: 1100px;
+            margin: auto;
+
+            text-align: center;
+        }
+
+        .info-container h2 {
+            font-size: 27px;
+            font-weight: 800;
+
+            margin-bottom: 15px;
+        }
+
+        .info-container p {
+            color: #555;
+
+            line-height: 1.7;
+        }
+
+        /* =====================================================
+                  INFO FEATURES
+===================================================== */
+
+        .info-intro {
+            max-width: 850px;
+            margin: 0 auto 30px;
+        }
+
+        .info-features {
+            max-width: 1100px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+        .info-box {
+            background: #f8f8f8;
+
+            padding: 25px 18px;
+
+            border-radius: 8px;
+
+            text-align: center;
+
+            transition: .25s;
+
+            border: 1px solid #eee;
+        }
+
+        .info-box:hover {
+            transform: translateY(-5px);
+
+            box-shadow: 0 5px 15px rgba(0, 0, 0, .12);
+        }
+
+        .info-icon {
+            width: 55px;
+            height: 55px;
+
+            margin: 0 auto 15px;
+
+            border-radius: 50%;
+
+            background: #ffd814;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 23px;
+
+            color: #111;
+        }
+
+        .info-box h4 {
+            font-size: 17px;
+
+            font-weight: 700;
+
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            font-size: 13px;
+
+            color: #666;
+
+            line-height: 1.6;
+
+            margin: 0;
+        }
+
+        @media(max-width:768px) {
+
+            .info-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width:480px) {
+
+            .info-features {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        /* =====================================================
+                           BACK TO TOP
+        ===================================================== */
+
+        .back-top {
+            display: block;
+
+            text-align: center;
+
+            background: #37475a;
+
+            color: white;
+
+            padding: 15px;
+
+            text-decoration: none;
+
+            font-weight: 600;
+        }
+
+        .back-top:hover {
+            background: #485769;
+            color: white;
+        }
+
+        /* =====================================================
+                           FOOTER
+        ===================================================== */
+
+        footer {
+            background: #131921;
+            color: white;
+            padding: 45px 25px 20px;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 35px;
+        }
+
+        footer h4 {
+            color: white;
+            margin-bottom: 15px;
+        }
+
+        footer p,
+        footer a {
+            color: #ddd;
+            text-decoration: none;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        footer a {
+            display: block;
+        }
+
+        footer a:hover {
+            color: #ffd814;
+        }
+
+        .footer-bottom {
+            background: #030b14;
+
+            padding: 25px;
+
+            text-align: center;
+
+            color: #ddd;
+
+            font-size: 13px;
+        }
+
+        .footer-bottom .brand-logo {
+            display: block;
+
+            width: 100%;
+
+            text-align: center;
+
+            margin: 0 auto 10px;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            color: white;
+        }
+
+        .footer-bottom .brand-logo span {
+            color: #ff9900;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+            align-items: center;
+        }
+
+        @media (max-width: 768px) {
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 25px;
+            }
+
+        }
+
+        @media (max-width: 480px) {
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            footer {
+                padding: 35px 20px 15px;
+            }
+
+        }
+
+        /* =====================================================
+                           MODAL
+        ===================================================== */
+
+        .modal-product-image {
+            width: 100%;
+            height: 300px;
+
+            object-fit: cover;
+
+            border-radius: 6px;
+        }
+
+        .modal-price {
+            font-size: 24px;
+            font-weight: 800;
+
+            margin: 10px 0;
+        }
+
+        /* =====================================================
+                           CART
+        ===================================================== */
+
+        .cart-item {
+            display: flex;
+
+            gap: 12px;
+
+            padding: 12px 0;
+
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-item img {
+            width: 70px;
+            height: 70px;
+
+            object-fit: cover;
+
+            border-radius: 5px;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h6 {
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .cart-price {
+            font-weight: 700;
+        }
+
+        .quantity-box {
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            margin-top: 5px;
+        }
+
+        .quantity-box button {
+            width: 28px;
+            height: 28px;
+
+            border: 1px solid #ccc;
+
+            background: white;
+
+            border-radius: 4px;
+
+            cursor: pointer;
+        }
+
+        .remove-btn {
+            border: none;
+
+            background: none;
+
+            color: red;
+
+            cursor: pointer;
+
+            font-size: 13px;
+        }
+
+        .cart-total {
+            font-size: 21px;
+
+            font-weight: 800;
+
+            text-align: right;
+
+            margin-top: 20px;
+        }
+
+        /* =====================================================
+                           RESPONSIVE
+        ===================================================== */
+
+        @media(max-width:1100px) {
+
+            .nav-container {
+                grid-template-columns: 180px 1fr 280px;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media(max-width:768px) {
+
+            .navbar-custom {
+                padding: 12px 15px;
+            }
+
+            .nav-container {
+                display: flex;
+
+                flex-wrap: wrap;
+
+                justify-content: space-between;
+            }
+
+            .logo {
+                font-size: 25px;
+            }
+
+            .search-area {
+                order: 3;
+
+                width: 100%;
+            }
+
+            .nav-right {
+                gap: 3px;
+            }
+
+            .nav-link-box {
+                padding: 8px 5px;
+                font-size: 12px;
+            }
+
+            .cart-text {
+                display: none;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .product-image-box {
+                height: 230px;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width:480px) {
+
+            .page-header h1 {
+                font-size: 25px;
+            }
+
+            .products-section {
+                padding: 0 12px 30px;
+            }
+
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .product-image-box {
+                height: 280px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-link-box i {
+                margin-right: 2px;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <!-- =====================================================
+                       NAVBAR
+===================================================== -->
+
+    <nav class="navbar-custom">
+
+        <div class="nav-container">
+
+            <a href="index.html" class="logo">
+                Shop<span>Kart</span>
+            </a>
+
+            <div class="search-area">
+
+                <input type="text" id="menswearSearch" placeholder="Search Menswear..." onkeyup="searchMenswear()">
+
+                <button class="search-btn" onclick="searchMenswear()">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+
+            </div>
+
+            <div class="nav-right">
+
+                <a href="index.html" class="nav-link-box">
+                    <i class="fa-solid fa-house"></i>
+                    Home
+                </a>
+
+                <button class="nav-link-box" onclick="showMenswearWishlist()">
+                    <i class="fa-solid fa-heart"></i>
+                    Wishlist
+                    <span class="cart-count" id="wishlistCount">0</span>
+                </button>
+
+                <div class="cart-nav" onclick="openMenswearCart()">
+
+                    <i class="fa-solid fa-cart-shopping"></i>
+
+                    <span class="cart-text">
+                        Cart
+                    </span>
+
+                    <span class="cart-count" id="cartCount">
+                        0
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- =====================================================
+                       PAGE HEADER
+===================================================== -->
+
+    <section class="page-header">
+
+        <h1>
+            Menswear Collection
+        </h1>
+
+        <p>
+            Discover stylish shirts, jeans, kurtas, jackets, blazers and more.
+        </p>
+
+    </section>
+
+
+    <!-- =====================================================
+                       PRODUCTS
+===================================================== -->
+
+    <section class="products-section">
+
+        <div class="products-header">
+
+            <h2>
+                Men's Fashion
+            </h2>
+
+            <span class="product-count" id="productCount">
+                20 Products
+            </span>
+
+        </div>
+
+        <div class="product-grid" id="menswearGrid"></div>
+
+    </section>
+
+
+    <!-- =====================================================
+                       INFO SECTION
+===================================================== -->
+
+    <!-- =====================================================
+                  MENSWEAR INFORMATION
+===================================================== -->
+
+    <section class="info-section">
+
+        <div class="info-container">
+
+            <h2>Why Shop Menswear at ShopKart?</h2>
+
+            <p class="info-intro">
+                Discover stylish and comfortable men's fashion for every occasion.
+                From trendy clothes to watches, shoes and slippers, find everything
+                you need in one place.
+            </p>
+
+            <div class="info-features">
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+
+                    <h4>Trendy Fashion</h4>
+
+                    <p>
+                        Latest shirts, T-shirts, jeans, kurtas and stylish outfits
+                        for everyday fashion.
+                    </p>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-shoe-prints"></i>
+                    </div>
+
+                    <h4>Shoes & Slippers</h4>
+
+                    <p>
+                        Choose from casual shoes, sports shoes, formal shoes and
+                        comfortable slippers.
+                    </p>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+
+                    <h4>Stylish Watches</h4>
+
+                    <p>
+                        Complete your look with classic, digital, sports and
+                        premium watches.
+                    </p>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <div class="info-icon">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+
+                    <h4>Men's Accessories</h4>
+
+                    <p>
+                        Upgrade your style with wallets, sunglasses and other
+                        useful accessories.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+                       BACK TO TOP
+===================================================== -->
+
+    <a href="#top" class="back-top">
+        Back to Top ↑
+    </a>
+
+
+    <!-- =====================================================
+                       FOOTER
+===================================================== -->
+
+    <!-- =====================================================
+                         FOOTER
+===================================================== -->
+
+    <footer class="shopkart-footer">
+
+        <!-- <a href="#top" class="back-top">
+        Back to Top ↑
+    </a> -->
+
+
+        <div class="footer-grid">
+
+
+            <!-- SHOPKART -->
+
+            <div>
+
+                <h4>
+                    ShopKart
+                </h4>
+
+                <p>
+                    Your favourite online shopping destination for
+                    men's fashion, footwear, watches and accessories.
+                </p>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <div>
+
+                <h4>
+                    Quick Links
+                </h4>
+
+                <a href="index.html">
+                    Home
+                </a>
+
+                <a href="index.html#categories">
+                    Categories
+                </a>
+
+                <a href="index.html#products">
+                    Popular Products
+                </a>
+
+            </div>
+
+
+            <!-- MENSWEAR -->
+
+            <div>
+
+                <h4>
+                    Menswear
+                </h4>
+
+                <a href="#">
+                    Shirts
+                </a>
+
+                <a href="#">
+                    T-Shirts
+                </a>
+
+                <a href="#">
+                    Jeans
+                </a>
+
+                <a href="#">
+                    Shoes & Slippers
+                </a>
+
+                <a href="#">
+                    Watches
+                </a>
+
+            </div>
+
+
+            <!-- CUSTOMER SERVICE -->
+
+            <div>
+
+                <h4>
+                    Customer Service
+                </h4>
+
+                <a href="#" onclick="showContact(); return false;">
+                    Contact Us
+                </a>
+
+                <a href="#">
+                    Help Center
+                </a>
+
+                <a href="#">
+                    Returns
+                </a>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="brand-logo">
+
+                Shop<span>Kart</span>
+
+            </div>
+
+            <p>
+                © 2026 ShopKart. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+    <!-- =====================================================
+                       DETAILS MODAL
+===================================================== -->
+
+    <div class="modal fade" id="detailsModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="detailsTitle">
+                        Product Details
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <img id="detailsImage" class="modal-product-image" src="" alt="Product">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <h3 id="detailsName"></h3>
+
+                            <p id="detailsCategory" class="text-muted"></p>
+
+                            <div id="detailsRating" class="rating"></div>
+
+                            <div id="detailsPrice" class="modal-price"></div>
+
+                            <p id="detailsDescription"></p>
+
+                            <button class="btn btn-warning" id="detailsCartBtn">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                Add to Cart
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                       WISHLIST MODAL
+===================================================== -->
+
+    <div class="modal fade" id="wishlistModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        My Wishlist ❤️
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body" id="wishlistBody"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                       CART MODAL
+===================================================== -->
+
+    <div class="modal fade" id="cartModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        Shopping Cart 🛒
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body" id="cartBody"></div>
+
+                <div class="modal-footer">
+
+                    <button
+    class="btn btn-warning"
+    onclick="checkoutMenswearCart()">
+    Proceed to Checkout
+</button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+                       CONTACT MODAL
+===================================================== -->
+
+    <div class="modal fade" id="contactModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        Contact Us
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <input type="text" id="contactName" class="form-control mb-3" placeholder="Your Name">
+
+                    <input type="email" id="contactEmail" class="form-control mb-3" placeholder="Your Email">
+
+                    <textarea id="contactMessage" class="form-control mb-3" rows="4"
+                        placeholder="Your Message"></textarea>
+
+                    <button class="btn btn-dark w-100" onclick="sendContact()">
+                        Send Message
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Bootstrap JS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script src="products.js"></script>
+
+
+    <script>
+
+        // /* =====================================================
+        //                     PRODUCT DATA
+        // ===================================================== */
+
+        // const menswearProducts = [
+
+        //     // ==================== CLOTHES ====================
+
+        //     {
+        //         id: 4001,
+        //         name: "Men's Casual Shirt",
+        //         category: "Shirts",
+        //         price: 799,
+        //         rating: 4.3,
+        //         image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80",
+        //         description: "Comfortable and stylish casual shirt for everyday wear."
+        //     },
+
+        //     {
+        //         id: 4002,
+        //         name: "Men's Formal Shirt",
+        //         category: "Formal Wear",
+        //         price: 999,
+        //         rating: 4.4,
+        //         image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80",
+        //         description: "Classic formal shirt suitable for office and professional occasions."
+        //     },
+
+        //     {
+        //         id: 4003,
+        //         name: "Men's Polo T-Shirt",
+        //         category: "T-Shirts",
+        //         price: 699,
+        //         rating: 4.2,
+        //         image: "https://images.unsplash.com/photo-1625910513413-5fc45f4b5f5a?auto=format&fit=crop&w=700&q=80",
+        //         description: "Smart polo T-shirt for casual and semi-casual looks."
+        //     },
+
+        //     {
+        //         id: 4004,
+        //         name: "Men's Printed T-Shirt",
+        //         category: "T-Shirts",
+        //         price: 499,
+        //         rating: 4.1,
+        //         image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=700&q=80",
+        //         description: "Trendy printed T-shirt for everyday casual wear."
+        //     },
+
+        //     {
+        //         id: 4005,
+        //         name: "Men's Slim Fit Jeans",
+        //         category: "Jeans",
+        //         price: 1299,
+        //         rating: 4.5,
+        //         image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80",
+        //         description: "Modern slim-fit jeans for stylish everyday outfits."
+        //     },
+
+        //     {
+        //         id: 4006,
+        //         name: "Men's Cotton Kurta",
+        //         category: "Ethnic Wear",
+        //         price: 899,
+        //         rating: 4.5,
+        //         image: "https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&w=700&q=80",
+        //         description: "Traditional cotton kurta perfect for festive occasions."
+        //     },
+
+        //     {
+        //         id: 4007,
+        //         name: "Men's Blazer",
+        //         category: "Blazers",
+        //         price: 2499,
+        //         rating: 4.6,
+        //         image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=700&q=80",
+        //         description: "Elegant men's blazer for parties and special occasions."
+        //     },
+
+
+        //     // ==================== SHOES ====================
+
+        //     {
+        //         id: 4008,
+        //         name: "Men's Running Shoes",
+        //         category: "Shoes",
+        //         price: 1599,
+        //         rating: 4.5,
+        //         image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80",
+        //         description: "Lightweight running shoes designed for comfort and daily workouts."
+        //     },
+
+        //     {
+        //         id: 4009,
+        //         name: "Men's Casual Sneakers",
+        //         category: "Shoes",
+        //         price: 1399,
+        //         rating: 4.4,
+        //         image: "https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?auto=format&fit=crop&w=700&q=80",
+        //         description: "Stylish casual sneakers for everyday fashion."
+        //     },
+
+        //     {
+        //         id: 4010,
+        //         name: "Men's Formal Shoes",
+        //         category: "Shoes",
+        //         price: 1899,
+        //         rating: 4.5,
+        //         image: "https://images.unsplash.com/photo-1614252369475-531eba835eb1?auto=format&fit=crop&w=700&q=80",
+        //         description: "Classic formal shoes suitable for office and special occasions."
+        //     },
+
+        //     {
+        //         id: 4011,
+        //         name: "Men's Sports Shoes",
+        //         category: "Sports Shoes",
+        //         price: 1699,
+        //         rating: 4.3,
+        //         image: "https://images.unsplash.com/photo-1552346154-21d32810aba3?auto=format&fit=crop&w=700&q=80",
+        //         description: "Comfortable sports shoes for active lifestyles."
+        //     },
+
+
+        //     // ==================== SLIPPERS ====================
+
+        //     {
+        //         id: 4012,
+        //         name: "Men's Casual Slippers",
+        //         category: "Slippers",
+        //         price: 399,
+        //         rating: 4.2,
+        //         image: "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=700&q=80",
+        //         description: "Comfortable everyday slippers for home and outdoor use."
+        //     },
+
+        //     {
+        //         id: 4013,
+        //         name: "Men's Flip Flops",
+        //         category: "Slippers",
+        //         price: 299,
+        //         rating: 4.1,
+        //         image: "https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=700&q=80",
+        //         description: "Lightweight flip flops perfect for casual everyday wear."
+        //     },
+
+        //     {
+        //         id: 4014,
+        //         name: "Men's Premium Slippers",
+        //         category: "Slippers",
+        //         price: 599,
+        //         rating: 4.4,
+        //         image: "https://images.unsplash.com/photo-1544966503-7cc5ac882d5f?auto=format&fit=crop&w=700&q=80",
+        //         description: "Premium comfortable slippers with a stylish design."
+        //     },
+
+
+        //     // ==================== WATCHES ====================
+
+        //     {
+        //         id: 4015,
+        //         name: "Men's Classic Analog Watch",
+        //         category: "Watches",
+        //         price: 1299,
+        //         rating: 4.4,
+        //         image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80",
+        //         description: "Classic analog watch with a stylish design for everyday wear."
+        //     },
+
+        //     {
+        //         id: 4016,
+        //         name: "Men's Luxury Watch",
+        //         category: "Watches",
+        //         price: 2499,
+        //         rating: 4.6,
+        //         image: "https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=700&q=80",
+        //         description: "Premium-looking watch for parties and special occasions."
+        //     },
+
+        //     {
+        //         id: 4017,
+        //         name: "Men's Sports Watch",
+        //         category: "Watches",
+        //         price: 1599,
+        //         rating: 4.3,
+        //         image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80",
+        //         description: "Sporty watch designed for active and casual lifestyles."
+        //     },
+
+        //     {
+        //         id: 4018,
+        //         name: "Men's Digital Watch",
+        //         category: "Watches",
+        //         price: 899,
+        //         rating: 4.2,
+        //         image: "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=700&q=80",
+        //         description: "Modern digital watch with a clean and stylish appearance."
+        //     },
+
+
+        //     // ==================== ACCESSORIES ====================
+
+        //     {
+        //         id: 4019,
+        //         name: "Men's Leather Wallet",
+        //         category: "Accessories",
+        //         price: 699,
+        //         rating: 4.4,
+        //         image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=700&q=80",
+        //         description: "Classic leather wallet with multiple compartments."
+        //     },
+
+        //     {
+        //         id: 4020,
+        //         name: "Men's Sunglasses",
+        //         category: "Accessories",
+        //         price: 799,
+        //         rating: 4.3,
+        //         image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=80",
+        //         description: "Stylish sunglasses for a modern and fashionable look."
+        //     }
+
+        // ];
+
+
+        /* =====================================================
+                            SHOPKART WISHLIST
+        ===================================================== */
+
+        let shopkartWishlist =
+            JSON.parse(localStorage.getItem("shopkartWishlist")) || [];
+
+
+        /* =====================================================
+                            SHOPKART CART
+        ===================================================== */
+
+        let shopkartCart =
+            JSON.parse(localStorage.getItem("shopkartCart")) || [];
+
+
+        /* =====================================================
+                            STAR RATING
+        ===================================================== */
+
+        function getStars(rating) {
+
+            let stars = "";
+
+            for (let i = 1; i <= 5; i++) {
+
+                if (rating >= i) {
+
+                    stars +=
+                        '<i class="fa-solid fa-star"></i>';
+
+                } else {
+
+                    stars +=
+                        '<i class="fa-regular fa-star"></i>';
+
+                }
+
+            }
+
+            return stars;
+        }
+
+
+        /* =====================================================
+                            TOGGLE LIKE
+        ===================================================== */
+
+        function toggleLike(id) {
+
+            const product =
+                menswearProducts.find(
+                    p => p.id === id
+                );
+
+            if (!product) return;
+
+
+            const index =
+                shopkartWishlist.findIndex(
+                    item => item.id === id
+                );
+
+
+            if (index === -1) {
+
+                shopkartWishlist.push(product);
+
+            } else {
+
+                shopkartWishlist.splice(index, 1);
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartWishlist",
+                JSON.stringify(shopkartWishlist)
+            );
+
+
+            updateWishlistCount();
+
+            restoreWishlistButtons();
+
+        }
+
+
+        /* =====================================================
+                        RESTORE HEART BUTTONS
+        ===================================================== */
+
+        function restoreWishlistButtons() {
+
+            menswearProducts.forEach(product => {
+
+                const button =
+                    document.getElementById(
+                        "like-" + product.id
+                    );
+
+                if (!button) return;
+
+
+                const liked =
+                    shopkartWishlist.some(
+                        item => item.id === product.id
+                    );
+
+
+                if (liked) {
+
+                    button.classList.add("active");
+
+                    button.innerHTML =
+                        '<i class="fa-solid fa-heart"></i>';
+
+                } else {
+
+                    button.classList.remove("active");
+
+                    button.innerHTML =
+                        '<i class="fa-regular fa-heart"></i>';
+
+                }
+
+            });
+
+        }
+
+
+        /* =====================================================
+                            WISHLIST COUNT
+        ===================================================== */
+
+        function updateWishlistCount() {
+
+            const count =
+                document.getElementById(
+                    "wishlistCount"
+                );
+
+            if (!count) return;
+
+
+            count.textContent =
+                shopkartWishlist.length;
+
+        }
+
+
+        /* =====================================================
+                            SHOW MENSWEAR WISHLIST
+        ===================================================== */
+
+        function showMenswearWishlist() {
+
+            const body =
+                document.getElementById(
+                    "wishlistBody"
+                );
+
+            if (!body) return;
+
+
+            if (shopkartWishlist.length === 0) {
+
+                body.innerHTML = `
+
+            <div class="text-center py-5">
+
+                <i
+                    class="fa-regular fa-heart"
+                    style="
+                        font-size:50px;
+                        color:#aaa;
+                    "
+                ></i>
+
+                <h5 class="mt-3">
+                    Your Wishlist is Empty
+                </h5>
+
+                <p class="text-muted">
+                    Add your favourite products.
+                </p>
+
+            </div>
+
+        `;
+
+            } else {
+
+                body.innerHTML = "";
+
+
+                shopkartWishlist.forEach(product => {
+
+                    body.innerHTML += `
+
+                <div class="cart-item">
+
+                    <img
+                        src="${product.image}"
+                        alt="${product.name}"
+                    >
+
+                    <div class="cart-item-info">
+
+                        <h6>
+                            ${product.name}
+                        </h6>
+
+                        <div class="cart-price">
+                            ₹${product.price.toLocaleString("en-IN")}
+                        </div>
+
+                        <button
+                            class="btn btn-sm btn-warning mt-2"
+                            onclick="addToMenswearCart(${product.id})"
+                        >
+                            <i class="fa-solid fa-cart-plus"></i>
+                            Add to Cart
+                        </button>
+
+                        <button
+                            class="remove-btn ms-2"
+                            onclick="removeFromWishlist(${product.id})"
+                        >
+                            Remove
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `;
+
+                });
+
+            }
+
+
+            new bootstrap.Modal(
+                document.getElementById(
+                    "wishlistModal"
+                )
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                        REMOVE FROM WISHLIST
+        ===================================================== */
+
+        function removeFromWishlist(id) {
+
+            shopkartWishlist =
+                shopkartWishlist.filter(
+                    product => product.id !== id
+                );
+
+
+            localStorage.setItem(
+                "shopkartWishlist",
+                JSON.stringify(shopkartWishlist)
+            );
+
+
+            updateWishlistCount();
+
+            restoreWishlistButtons();
+
+            showMenswearWishlist();
+
+        }
+
+
+        /* =====================================================
+                            DISPLAY PRODUCTS
+        ===================================================== */
+
+        function displayMenswearProducts(
+            products = menswearProducts
+        ) {
+
+            const grid =
+                document.getElementById(
+                    "menswearGrid"
+                );
+
+
+            const count =
+                document.getElementById(
+                    "productCount"
+                );
+
+
+            if (!grid) return;
+
+
+            if (count) {
+
+                count.textContent =
+                    products.length + " Products";
+
+            }
+
+
+            if (products.length === 0) {
+
+                grid.innerHTML = `
+
+            <div
+                style="
+                    grid-column:1/-1;
+                    text-align:center;
+                    padding:50px;
+                "
+            >
+
+                <i
+                    class="fa-solid fa-magnifying-glass"
+                    style="
+                        font-size:50px;
+                        color:#aaa;
+                    "
+                ></i>
+
+                <h4 class="mt-3">
+                    No products found
+                </h4>
+
+                <p class="text-muted">
+                    Try another search.
+                </p>
+
+            </div>
+
+        `;
+
+                return;
+
+            }
+
+
+            grid.innerHTML = "";
+
+
+            products.forEach(product => {
+
+                const liked =
+                    shopkartWishlist.some(
+                        item => item.id === product.id
+                    );
+
+
+                grid.innerHTML += `
+
+            <div class="product-card">
+
+                <div class="product-image-box">
+
+                    <img
+                        src="${product.image}"
+                        alt="${product.name}"
+                    >
+
+
+                    <button
+                        class="like-btn ${liked ? "active" : ""}"
+                        id="like-${product.id}"
+                        onclick="toggleLike(${product.id})"
+                        type="button"
+                    >
+
+                        <i
+                            class="fa-${liked ? "solid" : "regular"} fa-heart"
+                        ></i>
+
+                    </button>
+
+                </div>
+
+
+                <div class="product-info">
+
+                    <h3>
+                        ${product.name}
+                    </h3>
+
+
+                    <div class="product-category">
+                        ${product.category}
+                    </div>
+
+
+                    <div class="rating">
+
+                        ${getStars(product.rating)}
+
+                        <span style="color:#555;">
+                            ${product.rating}
+                        </span>
+
+                    </div>
+
+
+                    <div class="price">
+                        ₹${product.price.toLocaleString("en-IN")}
+                    </div>
+
+
+                    <div class="product-buttons">
+
+                        <button
+                            class="btn-cart"
+                            onclick="addToMenswearCart(${product.id})"
+                            type="button"
+                        >
+
+                            <i class="fa-solid fa-cart-plus"></i>
+
+                            Add to Cart
+
+                        </button>
+
+
+                        <button
+                            class="btn-details"
+                            onclick="showMenswearDetails(${product.id})"
+                            title="View Details"
+                            type="button"
+                        >
+
+                            <i class="fa-solid fa-eye"></i>
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+            });
+
+
+            restoreWishlistButtons();
+
+        }
+
+
+        /* =====================================================
+                            CURRENT SEARCH RESULTS
+        ===================================================== */
+
+        function getCurrentSearchResults() {
+
+            const input =
+                document.getElementById(
+                    "menswearSearch"
+                );
+
+            if (!input) {
+
+                return menswearProducts;
+
+            }
+
+
+            const search =
+                input.value
+                    .toLowerCase()
+                    .trim();
+
+
+            if (!search) {
+
+                return menswearProducts;
+
+            }
+
+
+            return menswearProducts.filter(
+                product =>
+
+                    product.name
+                        .toLowerCase()
+                        .includes(search)
+
+                    ||
+
+                    product.category
+                        .toLowerCase()
+                        .includes(search)
+            );
+
+        }
+
+
+        /* =====================================================
+                            SEARCH
+        ===================================================== */
+
+        function searchMenswear() {
+
+            const results =
+                getCurrentSearchResults();
+
+
+            displayMenswearProducts(
+                results
+            );
+
+        }
+
+
+        /* =====================================================
+                            ADD TO CART
+        ===================================================== */
+
+        function addToMenswearCart(id) {
+
+            const product =
+                menswearProducts.find(
+                    p => p.id === id
+                );
+
+            if (!product) return;
+
+
+            const existing =
+                shopkartCart.find(
+                    item => item.id === id
+                );
+
+
+            if (existing) {
+
+                existing.quantity += 1;
+
+            } else {
+
+                shopkartCart.push({
+
+                    id: product.id,
+
+                    name: product.name,
+
+                    price: product.price,
+
+                    image: product.image,
+
+                    quantity: 1
+
+                });
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(shopkartCart)
+            );
+
+
+            updateCartCount();
+
+            alert(
+                product.name +
+                " added to cart!"
+            );
+
+        }
+
+
+        /* =====================================================
+                            CART COUNT
+        ===================================================== */
+
+        function updateCartCount() {
+
+            const count =
+                document.getElementById(
+                    "cartCount"
+                );
+
+            if (!count) return;
+
+
+            const total =
+                shopkartCart.reduce(
+                    (sum, item) =>
+                        sum + item.quantity,
+                    0
+                );
+
+
+            count.textContent =
+                total;
+
+        }
+
+
+        /* =====================================================
+                            OPEN CART
+        ===================================================== */
+
+        function openMenswearCart() {
+
+            renderMenswearCart();
+
+
+            new bootstrap.Modal(
+                document.getElementById(
+                    "cartModal"
+                )
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                            RENDER CART
+        ===================================================== */
+
+        function renderMenswearCart() {
+
+            const body =
+                document.getElementById(
+                    "cartBody"
+                );
+
+            if (!body) return;
+
+
+            if (shopkartCart.length === 0) {
+
+                body.innerHTML = `
+
+            <div class="text-center py-5">
+
+                <i
+                    class="fa-solid fa-cart-shopping"
+                    style="
+                        font-size:50px;
+                        color:#aaa;
+                    "
+                ></i>
+
+                <h5 class="mt-3">
+                    Your cart is empty
+                </h5>
+
+            </div>
+
+        `;
+
+                return;
+
+            }
+
+
+            body.innerHTML = "";
+
+
+            let total = 0;
+
+
+            shopkartCart.forEach(item => {
+
+                const itemTotal =
+                    item.price *
+                    item.quantity;
+
+
+                total += itemTotal;
+
+
+                body.innerHTML += `
+
+            <div class="cart-item">
+
+                <img
+                    src="${item.image}"
+                    alt="${item.name}"
+                >
+
+
+                <div class="cart-item-info">
+
+                    <h6>
+                        ${item.name}
+                    </h6>
+
+
+                    <div class="cart-price">
+                        ₹${item.price.toLocaleString("en-IN")}
+                    </div>
+
+
+                    <div class="quantity-box">
+
+                        <button
+                            type="button"
+                            onclick="changeMenswearQuantity(${item.id}, -1)"
+                        >
+                            -
+                        </button>
+
+
+                        <span>
+                            ${item.quantity}
+                        </span>
+
+
+                        <button
+                            type="button"
+                            onclick="changeMenswearQuantity(${item.id}, 1)"
+                        >
+                            +
+                        </button>
+
+                    </div>
+
+
+                    <button
+                        class="remove-btn"
+                        type="button"
+                        onclick="removeFromMenswearCart(${item.id})"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+
+                <div
+                    style="
+                        font-weight:700;
+                        white-space:nowrap;
+                    "
+                >
+                    ₹${itemTotal.toLocaleString("en-IN")}
+                </div>
+
+            </div>
+
+        `;
+
+            });
+
+
+            body.innerHTML += `
+
+        <div class="cart-total">
+
+            Total:
+            ₹${total.toLocaleString("en-IN")}
+
+        </div>
+
+      
+
+    `;
+
+        }
+
+
+        /* =====================================================
+                            CHANGE QUANTITY
+        ===================================================== */
+
+        function changeMenswearQuantity(
+            id,
+            change
+        ) {
+
+            const item =
+                shopkartCart.find(
+                    item => item.id === id
+                );
+
+            if (!item) return;
+
+
+            item.quantity += change;
+
+
+            if (item.quantity <= 0) {
+
+                shopkartCart =
+                    shopkartCart.filter(
+                        item => item.id !== id
+                    );
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(shopkartCart)
+            );
+
+
+            updateCartCount();
+
+            renderMenswearCart();
+
+        }
+
+
+        /* =====================================================
+                            REMOVE CART ITEM
+        ===================================================== */
+
+        function removeFromMenswearCart(id) {
+
+            shopkartCart =
+                shopkartCart.filter(
+                    item => item.id !== id
+                );
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(shopkartCart)
+            );
+
+
+            updateCartCount();
+
+            renderMenswearCart();
+
+        }
+
+
+        /* =====================================================
+                            CHECKOUT
+        ===================================================== */
+
+        function checkoutMenswearCart() {
+
+            if (shopkartCart.length === 0) {
+
+                alert(
+                    "Your cart is empty!"
+                );
+
+                return;
+
+            }
+
+
+            alert(
+                "Thank you for shopping with ShopKart! Checkout successful."
+            );
+
+        }
+
+
+        /* =====================================================
+                            PRODUCT DETAILS
+        ===================================================== */
+
+        function showMenswearDetails(id) {
+
+            const product =
+                menswearProducts.find(
+                    p => p.id === id
+                );
+
+            if (!product) return;
+
+
+            document.getElementById(
+                "detailsTitle"
+            ).textContent =
+                product.name;
+
+
+            document.getElementById(
+                "detailsImage"
+            ).src =
+                product.image;
+
+
+            document.getElementById(
+                "detailsName"
+            ).textContent =
+                product.name;
+
+
+            document.getElementById(
+                "detailsCategory"
+            ).textContent =
+                product.category;
+
+
+            document.getElementById(
+                "detailsRating"
+            ).innerHTML =
+                getStars(product.rating) +
+                ` <span style="color:#555;">
+            ${product.rating}
+        </span>`;
+
+
+            document.getElementById(
+                "detailsPrice"
+            ).textContent =
+                "₹" +
+                product.price.toLocaleString(
+                    "en-IN"
+                );
+
+
+            document.getElementById(
+                "detailsDescription"
+            ).textContent =
+                product.description;
+
+
+            document.getElementById(
+                "detailsCartBtn"
+            ).onclick =
+                function () {
+
+                    addToMenswearCart(
+                        product.id
+                    );
+
+                };
+
+
+            new bootstrap.Modal(
+                document.getElementById(
+                    "detailsModal"
+                )
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                            CONTACT
+        ===================================================== */
+
+        function showContact() {
+
+            new bootstrap.Modal(
+                document.getElementById(
+                    "contactModal"
+                )
+            ).show();
+
+        }
+
+
+        function sendContact() {
+
+            const name =
+                document.getElementById(
+                    "contactName"
+                ).value.trim();
+
+
+            const email =
+                document.getElementById(
+                    "contactEmail"
+                ).value.trim();
+
+
+            const message =
+                document.getElementById(
+                    "contactMessage"
+                ).value.trim();
+
+
+            if (
+                !name ||
+                !email ||
+                !message
+            ) {
+
+                alert(
+                    "Please fill all fields."
+                );
+
+                return;
+
+            }
+
+
+            alert(
+                "Thank you " +
+                name +
+                "! Your message has been sent."
+            );
+
+
+            document.getElementById(
+                "contactName"
+            ).value = "";
+
+
+            document.getElementById(
+                "contactEmail"
+            ).value = "";
+
+
+            document.getElementById(
+                "contactMessage"
+            ).value = "";
+
+        }
+
+
+        /* =====================================================
+                            PAGE LOAD
+        ===================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                displayMenswearProducts();
+
+                updateWishlistCount();
+
+                updateCartCount();
+
+                restoreWishlistButtons();
+
+            }
+        );
+
+    </script>
+</body>
+
+</html>

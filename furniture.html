@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopKart - Furniture Collection</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f3f3;
+            color: #111;
+        }
+
+        /* ================= NAVBAR ================= */
+
+        .top-navbar {
+            background: #131921;
+            color: white;
+            min-height: 70px;
+            display: grid;
+            grid-template-columns: 1fr minmax(350px, 650px) 1fr;
+            align-items: center;
+            gap: 30px;
+            padding: 10px 25px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .brand-logo {
+            justify-self: start;
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+        }
+
+        .brand-logo span {
+            color: #ff9900;
+        }
+
+        .search-area {
+            width: 100%;
+            height: 42px;
+            display: flex;
+            justify-self: center;
+        }
+
+        .search-area input {
+            width: 100%;
+            border: none;
+            outline: none;
+            padding: 0 15px;
+            font-size: 15px;
+            border-radius: 5px 0 0 5px;
+        }
+
+        .search-btn {
+            width: 52px;
+            border: none;
+            background: #febd69;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .search-btn:hover {
+            background: #f3a847;
+        }
+
+        .nav-right {
+            justify-self: end;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+        }
+
+        .nav-link-box {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 8px;
+            cursor: pointer;
+            border: 1px solid transparent;
+            border-radius: 3px;
+            background: none;
+        }
+
+        .nav-link-box:hover {
+            border: 1px solid white;
+            color: white;
+        }
+
+        .nav-link-box i {
+            margin-right: 5px;
+        }
+
+        .cart-nav {
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            padding: 10px 8px;
+            border: 1px solid transparent;
+            border-radius: 3px;
+        }
+
+        .cart-nav:hover {
+            border: 1px solid white;
+        }
+
+        .cart-nav i {
+            font-size: 24px;
+        }
+
+        .cart-text {
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .cart-count {
+            background: #ff9900;
+            color: #111;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 0 5px;
+        }
+
+        /* ================= HEADER ================= */
+
+        .page-header {
+            background: white;
+            padding: 35px 20px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .page-header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: #666;
+            margin: 0;
+        }
+
+        /* ================= PRODUCTS ================= */
+
+        .products-section {
+            padding: 35px 5%;
+        }
+
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .products-header h2 {
+            font-size: 25px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .product-card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+            transition: 0.2s;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .product-image {
+            height: 220px;
+            background: #f8f8f8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .like-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            cursor: pointer;
+            font-size: 18px;
+            z-index: 5;
+        }
+
+        .like-btn:hover {
+            background: #f5f5f5;
+        }
+
+        .like-btn.liked {
+            color: red;
+        }
+
+        .product-info {
+            padding: 15px;
+        }
+
+        .product-info h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            min-height: 40px;
+        }
+
+        .rating {
+            color: #ffa41c;
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .current-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .old-price {
+            color: #777;
+            text-decoration: line-through;
+            font-size: 13px;
+            margin-left: 5px;
+        }
+
+        .discount {
+            color: #cc0c39;
+            font-size: 13px;
+            margin-left: 5px;
+        }
+
+        .product-buttons {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .product-buttons button {
+            flex: 1;
+            border: none;
+            padding: 9px 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .details-btn {
+            background: #e7e9ec;
+        }
+
+        .details-btn:hover {
+            background: #d5d9d9;
+        }
+
+        .cart-btn {
+            background: #ffd814;
+        }
+
+        .cart-btn:hover {
+            background: #f7ca00;
+        }
+
+        /* ================= INFO ================= */
+
+        .info-section {
+            background: white;
+            padding: 50px 5%;
+            margin-top: 20px;
+        }
+
+        .info-container {
+            max-width: 1200px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .info-container h2 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .info-intro {
+            max-width: 800px;
+            margin: 0 auto 35px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .info-features {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .info-box {
+            border: 1px solid #ddd;
+            padding: 25px 18px;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+
+        .info-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .info-box h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .info-box p {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* ================= BACK TOP ================= */
+
+        .back-top {
+            background: #37475a;
+            color: white;
+            text-align: center;
+            padding: 16px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .back-top:hover {
+            background: #485769;
+        }
+
+        /* ================= FOOTER ================= */
+
+        footer {
+            background: #232f3e;
+            color: white;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            padding: 50px 8%;
+        }
+
+        .footer-column h5 {
+            font-size: 16px;
+            margin-bottom: 18px;
+            font-weight: bold;
+        }
+
+        .footer-column a {
+            display: block;
+            color: #ddd;
+            margin-bottom: 11px;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .footer-column a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-bottom {
+            background: #131a22;
+            padding: 25px;
+            text-align: center;
+            color: #ddd;
+            font-size: 13px;
+        }
+
+        .footer-bottom .brand-logo {
+            display: block;
+            width: 100%;
+            text-align: center;
+            margin: 0 auto 10px;
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+        }
+
+        .footer-bottom .brand-logo span {
+            color: #ff9900;
+        }
+
+        .footer-bottom p {
+            margin: 0;
+        }
+
+        /* ================= TOAST ================= */
+
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #131921;
+            color: white;
+            padding: 14px 22px;
+            border-radius: 5px;
+            z-index: 9999;
+            display: none;
+        }
+
+        /* ================= RESPONSIVE ================= */
+
+        @media (max-width: 1100px) {
+            .product-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+
+            .top-navbar {
+                grid-template-columns: 180px 1fr auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-navbar {
+                grid-template-columns: 1fr;
+                gap: 10px;
+                padding: 12px 15px;
+            }
+
+            .brand-logo,
+            .nav-right {
+                justify-self: center;
+            }
+
+            .nav-right {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .info-features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .info-features {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body id="top">
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="top-navbar">
+
+        <div class="brand-logo" onclick="window.location.href='index.html'">
+            Shop<span>Kart</span>
+        </div>
+
+        <div class="search-area">
+            <input type="text" id="furnitureSearch" placeholder="Search Furniture..."
+                onkeydown="handleFurnitureSearch(event)">
+
+            <button class="search-btn" onclick="searchFurniture()">
+                <i class="fa-solid fa-search"></i>
+            </button>
+        </div>
+
+        <div class="nav-right">
+
+            <a href="index.html" class="nav-link-box">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a class="nav-link-box" onclick="showFurnitureWishlist()">
+                <i class="fa-regular fa-heart"></i>
+                Wishlist
+                (<span id="wishlistCount">0</span>)
+            </a>
+
+            <div class="cart-nav" onclick="openFurnitureCart()">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-text">Cart</span>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+
+        </div>
+    </nav>
+
+
+    <!-- ================= PAGE HEADER ================= -->
+
+    <section class="page-header">
+
+        <h1>Furniture Collection</h1>
+
+        <p>
+            Discover stylish, comfortable and modern furniture for your home and office.
+        </p>
+
+    </section>
+
+
+    <!-- ================= PRODUCTS ================= -->
+
+    <section class="products-section">
+
+        <div class="products-header">
+            <h2 id="productTitle">Furniture Products</h2>
+        </div>
+
+        <div id="furnitureProductGrid" class="product-grid"></div>
+
+    </section>
+
+
+    <!-- ================= INFO ================= -->
+
+    <section class="info-section">
+
+        <div class="info-container">
+
+            <h2>Why Shop Furniture at ShopKart?</h2>
+
+            <p class="info-intro">
+                Discover stylish and comfortable furniture for every room.
+                From sofas and beds to tables, chairs and storage solutions,
+                find everything you need to create a beautiful home.
+            </p>
+
+            <div class="info-features">
+
+                <div class="info-box">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-couch"></i>
+                    </div>
+
+                    <h4>Living Room</h4>
+
+                    <p>
+                        Stylish sofas, recliners, coffee tables and
+                        entertainment units for your living space.
+                    </p>
+                </div>
+
+
+                <div class="info-box">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-bed"></i>
+                    </div>
+
+                    <h4>Bedroom Furniture</h4>
+
+                    <p>
+                        Comfortable beds, bedside tables, wardrobes
+                        and dressing tables for your bedroom.
+                    </p>
+                </div>
+
+
+                <div class="info-box">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-chair"></i>
+                    </div>
+
+                    <h4>Office & Study</h4>
+
+                    <p>
+                        Study tables, office chairs and useful furniture
+                        designed for comfortable work and study.
+                    </p>
+                </div>
+
+
+                <div class="info-box">
+                    <div class="info-icon">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                    </div>
+
+                    <h4>Storage Solutions</h4>
+
+                    <p>
+                        Smart cabinets, bookshelves and shoe racks
+                        to keep your home organized.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= BACK TO TOP ================= -->
+
+    <div class="back-top" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+        Back to Top ↑
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div class="footer-column">
+
+                <h5>Get to Know Us</h5>
+
+                <a onclick="showContact()">Contact Us</a>
+                <a>About ShopKart</a>
+                <a>Careers</a>
+                <a>ShopKart Blog</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h5>Make Money With Us</h5>
+
+                <a>Sell on ShopKart</a>
+                <a>Become an Affiliate</a>
+                <a>Advertise Your Products</a>
+                <a>Become a Seller</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h5>Customer Service</h5>
+
+                <a>Your Account</a>
+                <a>Returns</a>
+                <a>Help Center</a>
+                <a>Shipping Information</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h5>Furniture Categories</h5>
+
+                <a>Sofas</a>
+                <a>Beds</a>
+                <a>Tables & Chairs</a>
+                <a>Storage Furniture</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <div class="brand-logo">
+                Shop<span>Kart</span>
+            </div>
+
+            <p>
+                © 2026 ShopKart. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= DETAILS MODAL ================= -->
+
+    <div class="modal fade" id="furnitureDetailsModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title" id="furnitureDetailsTitle">
+                        Product Details
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body" id="furnitureDetailsBody"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= WISHLIST MODAL ================= -->
+
+    <div class="modal fade" id="furnitureWishlistModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        ❤️ My Wishlist
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body" id="furnitureWishlistBody"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= CART MODAL ================= -->
+
+    <div class="modal fade" id="furnitureCartModal" tabindex="-1">
+
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        🛒 Shopping Cart
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body" id="furnitureCartBody"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= CONTACT MODAL ================= -->
+
+    <div class="modal fade" id="contactModal" tabindex="-1">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+
+                    <h5 class="modal-title">
+                        Contact ShopKart
+                    </h5>
+
+                    <button type="button" class="btn-close" data-bs-dismiss="modal">
+                    </button>
+
+                </div>
+
+                <div class="modal-body">
+
+                    <input type="text" id="contactName" class="form-control mb-3" placeholder="Your Name">
+
+                    <input type="email" id="contactEmail" class="form-control mb-3" placeholder="Your Email">
+
+                    <textarea id="contactMessage" class="form-control mb-3" rows="4" placeholder="Your Message">
+                </textarea>
+
+                    <button class="btn btn-warning w-100" onclick="sendContact()">
+                        Send Message
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div id="toastMessage" class="toast-message"></div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="products.js"></script>
+
+    <script>
+
+        /* =====================================================
+                            FURNITURE PRODUCTS
+        ===================================================== */
+
+        // const furnitureProducts = [
+
+        //     {
+        //         id:13001,
+        //         name: "Modern 3-Seater Sofa",
+        //         price: 24999,
+        //         oldPrice: 32999,
+        //         rating: 4.5,
+        //         image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=700&q=80",
+        //         description: "Modern 3-seater sofa with comfortable cushioning, stylish fabric upholstery and a strong frame. Perfect for living rooms and family spaces."
+        //     },
+
+        //     {
+        //         id:13002,
+        //         name: "King Size Wooden Bed",
+        //         price: 28999,
+        //         oldPrice: 37999,
+        //         rating: 4.6,
+        //         image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80",
+        //         description: "Spacious king size wooden bed with a sturdy frame and elegant design. Provides comfortable sleeping space while adding a premium look to the bedroom."
+        //     },
+
+        //     {
+        //         id: 13003,
+        //         name: "Wooden Dining Chair",
+        //         price: 3499,
+        //         oldPrice: 4999,
+        //         rating: 4.3,
+        //         image: "https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=700&q=80",
+        //         description: "Strong wooden dining chair with a comfortable seat and classic finish. Suitable for dining rooms, kitchens and everyday family meals."
+        //     },
+
+        //     {
+        //         id: 13004,
+        //         name: "6-Seater Dining Table",
+        //         price: 17999,
+        //         oldPrice: 23999,
+        //         rating: 4.5,
+        //         image: "https://images.unsplash.com/photo-1617098900591-3f90928e8c54?auto=format&fit=crop&w=700&q=80",
+        //         description: "Elegant 6-seater dining table designed for family meals and gatherings. Its spacious tabletop and sturdy construction provide everyday comfort and durability."
+        //     },
+
+        //     {
+        //         id: 13005,
+        //         name: "3-Door Wardrobe",
+        //         price: 21999,
+        //         oldPrice: 28999,
+        //         rating: 4.4,
+        //         image: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=700&q=80",
+        //         description: "Large 3-door wardrobe with spacious storage sections for clothes, accessories and daily essentials. Ideal for keeping your bedroom organized."
+        //     },
+
+        //     {
+        //         id: 13006,
+        //         name: "Dressing Table with Mirror",
+        //         price: 12999,
+        //         oldPrice: 16999,
+        //         rating: 4.3,
+        //         image: "https://images.unsplash.com/photo-1618220179428-22790b461013?auto=format&fit=crop&w=700&q=80",
+        //         description: "Stylish dressing table with a large mirror and useful storage space. Perfect for organizing cosmetics, accessories and everyday grooming essentials."
+        //     },
+
+        //     {
+        //         id: 13007,
+        //         name: "Wooden Bookshelf",
+        //         price: 6999,
+        //         oldPrice: 8999,
+        //         rating: 4.4,
+        //         image: "https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=700&q=80",
+        //         description: "Multi-level wooden bookshelf with spacious shelves for books, decorative items and office essentials. Great for homes, study rooms and offices."
+        //     },
+
+        //     {
+        //         id:13008,
+        //         name: "Computer Study Table",
+        //         price: 7499,
+        //         oldPrice: 9999,
+        //         rating: 4.2,
+        //         image: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=700&q=80",
+        //         description: "Compact computer study table with a practical work surface and storage space. Suitable for students, work-from-home setups and everyday computer use."
+        //     },
+
+        //     {
+        //         id: 13009,
+        //         name: "Ergonomic Office Chair",
+        //         price: 8999,
+        //         oldPrice: 11999,
+        //         rating: 4.5,
+        //         image: "https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=700&q=80",
+        //         description: "Ergonomic office chair with comfortable cushioning, supportive backrest and adjustable seating. Designed for long hours of office work and study."
+        //     },
+
+        //     {
+        //         id: 13010,
+        //         name: "Recliner Sofa Chair",
+        //         price: 15999,
+        //         oldPrice: 20999,
+        //         rating: 4.6,
+        //         image: "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=700&q=80",
+        //         description: "Comfortable recliner sofa chair with soft cushioning and relaxing seating position. Perfect for reading, watching movies and relaxing at home."
+        //     },
+
+        //     {
+        //         id:13011,
+        //         name: "Wooden Storage Cabinet",
+        //         price: 9999,
+        //         oldPrice: 13999,
+        //         rating: 4.3,
+        //         image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=700&q=80",
+        //         description: "Spacious wooden storage cabinet designed for organizing household items, documents and accessories. Its compact design fits easily into different rooms."
+        //     },
+
+        //     {
+        //         id: 13012,
+        //         name: "Bedside Table",
+        //         price: 3999,
+        //         oldPrice: 5499,
+        //         rating: 4.2,
+        //         image: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=700&q=80",
+        //         description: "Compact bedside table with useful storage space for books, lamps, phones and personal essentials. A practical addition to any bedroom."
+        //     },
+
+        //     {
+        //         id: 13013,
+        //         name: "Foldable Study Chair",
+        //         price: 2499,
+        //         oldPrice: 3499,
+        //         rating: 4.1,
+        //         image: "https://images.unsplash.com/photo-1549497538-303791108f95?auto=format&fit=crop&w=700&q=80",
+        //         description: "Lightweight foldable study chair with a comfortable seat and space-saving design. Easy to store and suitable for study rooms, offices and occasional seating."
+        //     },
+
+        //     {
+        //         id: 13014,
+        //         name: "L-Shaped Sofa",
+        //         price: 31999,
+        //         oldPrice: 41999,
+        //         rating: 4.7,
+        //         image: "https://images.unsplash.com/photo-1550254478-ead40cc54513?auto=format&fit=crop&w=700&q=80",
+        //         description: "Spacious L-shaped sofa with soft cushioning and modern styling. Ideal for large living rooms, family gatherings and comfortable everyday seating."
+        //     },
+
+        //     {
+        //         id: 13015,
+        //         name: "TV Entertainment Unit",
+        //         price: 10999,
+        //         oldPrice: 14999,
+        //         rating: 4.4,
+        //         image: "https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=700&q=80",
+        //         description: "Modern TV entertainment unit with storage sections for media devices, remotes and accessories. Designed to keep your entertainment area neat and stylish."
+        //     },
+
+        //     {
+        //         id:13016,
+        //         name: "Wooden Coffee Table",
+        //         price: 5999,
+        //         oldPrice: 7999,
+        //         rating: 4.3,
+        //         image: "https://images.unsplash.com/photo-1532372320572-cda25653a26d?auto=format&fit=crop&w=700&q=80",
+        //         description: "Elegant wooden coffee table with a spacious tabletop for drinks, books and decorative items. Perfect for modern living rooms and seating areas."
+        //     },
+
+        //     {
+        //         id: 13017,
+        //         name: "Shoe Rack",
+        //         price: 6499,
+        //         oldPrice: 8499,
+        //         rating: 4.2,
+        //         image: "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=700&q=80",
+        //         description: "Practical shoe rack with multiple storage levels for organizing footwear. Its compact structure helps keep entryways and bedrooms clean and organized."
+        //     },
+
+        //     {
+        //         id: 13018,
+        //         name: "Plastic Storage Cabinet",
+        //         price: 4499,
+        //         oldPrice: 5999,
+        //         rating: 4.1,
+        //         image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=700&q=80",
+        //         description: "Lightweight plastic storage cabinet with multiple compartments for clothes, accessories and household items. Easy to clean and convenient for everyday storage."
+        //     },
+
+        //     {
+        //         id: 13019,
+        //         name: "Accent Lounge Chair",
+        //         price: 8999,
+        //         oldPrice: 11999,
+        //         rating: 4.4,
+        //         image: "https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=700&q=80",
+        //         description: "Stylish accent lounge chair with comfortable cushioning and modern design. Adds a premium decorative touch to living rooms, bedrooms and reading corners."
+        //     },
+
+        //     {
+        //         id: 13020,
+        //         name: "Queen Size Bed",
+        //         price: 22999,
+        //         oldPrice: 29999,
+        //         rating: 4.5,
+        //         image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=80",
+        //         description: "Comfortable queen size bed with a sturdy frame and elegant appearance. Designed to provide reliable support and a relaxing sleeping experience."
+        //     }
+
+        // ];
+
+
+        /* =====================================================
+                            WISHLIST
+        ===================================================== */
+
+        let shopkartWishlist =
+            JSON.parse(localStorage.getItem("shopkartWishlist")) || [];
+
+
+        /* =====================================================
+                            CART
+        ===================================================== */
+
+        let furnitureCart =
+            JSON.parse(localStorage.getItem("shopkartCart")) || [];
+
+
+        /* =====================================================
+                        DISPLAY PRODUCTS
+        ===================================================== */
+
+        function displayFurnitureProducts(list = furnitureProducts) {
+
+            const grid =
+                document.getElementById("furnitureProductGrid");
+
+            if (!grid) return;
+
+            grid.innerHTML = "";
+
+            if (list.length === 0) {
+
+                grid.innerHTML = `
+            <div style="grid-column:1/-1;text-align:center;padding:50px;">
+                <h3>No Furniture Products Found</h3>
+                <p>Try searching with another product name.</p>
+            </div>
+        `;
+
+                return;
+            }
+
+            list.forEach(product => {
+
+                const liked =
+                    shopkartWishlist.some(item => item.id === product.id);
+
+                const discount = Math.round(
+                    ((product.oldPrice - product.price) / product.oldPrice) * 100
+                );
+
+                grid.innerHTML += `
+
+            <div class="product-card">
+
+                <div class="product-image">
+
+                    <img
+                        src="${product.image}"
+                        alt="${product.name}"
+                    >
+
+                    <button
+                        type="button"
+                        class="like-btn ${liked ? "liked" : ""}"
+                        id="like-${product.id}"
+                        onclick="toggleLike(${product.id})"
+                    >
+                        <i class="fa-${liked ? "solid" : "regular"} fa-heart"></i>
+                    </button>
+
+                </div>
+
+                <div class="product-info">
+
+                    <h3>
+                        ${product.name}
+                    </h3>
+
+                    <div class="rating">
+
+                        ${"★".repeat(Math.floor(product.rating))}
+
+                        <span style="color:#555;">
+                            ${product.rating}
+                        </span>
+
+                    </div>
+
+                    <div>
+
+                        <span class="current-price">
+                            ₹${product.price.toLocaleString("en-IN")}
+                        </span>
+
+                        <span class="old-price">
+                            ₹${product.oldPrice.toLocaleString("en-IN")}
+                        </span>
+
+                        <span class="discount">
+                            ${discount}% off
+                        </span>
+
+                    </div>
+
+                    <div class="product-buttons">
+
+                        <button
+                            type="button"
+                            class="cart-btn"
+                            onclick="addToFurnitureCart(${product.id})"
+                        >
+                            Add to Cart
+                        </button>
+
+                        <button
+                            type="button"
+                            class="details-btn"
+                            onclick="showFurnitureDetails(${product.id})"
+                        >
+                            Details
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        `;
+
+            });
+
+        }
+
+
+        /* =====================================================
+                            TOGGLE LIKE
+        ===================================================== */
+
+        function toggleLike(id) {
+
+            const product =
+                furnitureProducts.find(
+                    p => p.id === id
+                );
+
+            if (!product) return;
+
+
+            const index =
+                shopkartWishlist.findIndex(
+                    item => item.id === id
+                );
+
+
+            if (index === -1) {
+
+                shopkartWishlist.push(product);
+
+                showToast("Added to Wishlist ❤️");
+
+            } else {
+
+                shopkartWishlist.splice(index, 1);
+
+                showToast("Removed from Wishlist");
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartWishlist",
+                JSON.stringify(shopkartWishlist)
+            );
+
+
+            restoreWishlistButtons();
+
+            updateWishlistCount();
+
+        }
+
+
+        /* =====================================================
+                        RESTORE HEART BUTTONS
+        ===================================================== */
+
+        function restoreWishlistButtons() {
+
+            furnitureProducts.forEach(product => {
+
+                const button =
+                    document.getElementById(
+                        "like-" + product.id
+                    );
+
+                if (!button) return;
+
+
+                const liked =
+                    shopkartWishlist.some(
+                        item => item.id === product.id
+                    );
+
+
+                if (liked) {
+
+                    button.classList.add("liked");
+
+                    button.innerHTML =
+                        '<i class="fa-solid fa-heart"></i>';
+
+                } else {
+
+                    button.classList.remove("liked");
+
+                    button.innerHTML =
+                        '<i class="fa-regular fa-heart"></i>';
+
+                }
+
+            });
+
+        }
+
+
+        /* =====================================================
+                        WISHLIST COUNT
+        ===================================================== */
+
+        function updateWishlistCount() {
+
+            const count =
+                document.getElementById("wishlistCount");
+
+            if (count) {
+
+                count.textContent =
+                    shopkartWishlist.length;
+
+            }
+
+        }
+
+
+        /* =====================================================
+                        SHOW WISHLIST
+        ===================================================== */
+
+        function showFurnitureWishlist() {
+
+            const body =
+                document.getElementById(
+                    "furnitureWishlistBody"
+                );
+
+            if (!body) return;
+
+
+            if (shopkartWishlist.length === 0) {
+
+                body.innerHTML = `
+
+            <div class="text-center p-4">
+
+                <i
+                    class="fa-regular fa-heart"
+                    style="font-size:45px;color:#aaa;"
+                ></i>
+
+                <h5 class="mt-3">
+                    Your Wishlist is Empty ❤️
+                </h5>
+
+                <p class="text-muted">
+                    Add your favourite furniture products.
+                </p>
+
+            </div>
+
+        `;
+
+            } else {
+
+                body.innerHTML =
+                    shopkartWishlist.map(product => `
+
+                <div class="d-flex align-items-center border-bottom py-3">
+
+                    <img
+                        src="${product.image}"
+                        width="80"
+                        height="70"
+                        style="object-fit:cover;border-radius:5px;"
+                    >
+
+                    <div class="ms-3 flex-grow-1">
+
+                        <h6>
+                            ${product.name}
+                        </h6>
+
+                        <strong>
+                            ₹${product.price.toLocaleString("en-IN")}
+                        </strong>
+
+                    </div>
+
+                    <button
+                        class="btn btn-warning btn-sm me-2"
+                        onclick="addToFurnitureCart(${product.id})"
+                    >
+                        Add to Cart
+                    </button>
+
+                    <button
+                        class="btn btn-danger btn-sm"
+                        onclick="removeFromWishlist(${product.id})"
+                    >
+                        Remove
+                    </button>
+
+                </div>
+
+            `).join("");
+
+            }
+
+
+            new bootstrap.Modal(
+                document.getElementById(
+                    "furnitureWishlistModal"
+                )
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                        REMOVE FROM WISHLIST
+        ===================================================== */
+
+        function removeFromWishlist(id) {
+
+            shopkartWishlist =
+                shopkartWishlist.filter(
+                    product => product.id !== id
+                );
+
+
+            localStorage.setItem(
+                "shopkartWishlist",
+                JSON.stringify(shopkartWishlist)
+            );
+
+
+            updateWishlistCount();
+
+            restoreWishlistButtons();
+
+            showFurnitureWishlist();
+
+        }
+
+
+        /* =====================================================
+                            CART
+        ===================================================== */
+
+        function addToFurnitureCart(id) {
+
+            const product =
+                furnitureProducts.find(
+                    p => p.id === id
+                );
+
+            if (!product) return;
+
+
+            const existing =
+                furnitureCart.find(
+                    item => item.id === id
+                );
+
+
+            if (existing) {
+
+                existing.quantity++;
+
+            } else {
+
+                furnitureCart.push({
+
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+
+                });
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(furnitureCart)
+            );
+
+
+            updateCartCount();
+
+            showToast("Added to Cart 🛒");
+
+        }
+
+
+        /* =====================================================
+                        CART COUNT
+        ===================================================== */
+
+        function updateCartCount() {
+
+            const count =
+                furnitureCart.reduce(
+                    (total, item) =>
+                        total + item.quantity,
+                    0
+                );
+
+
+            const cartCount =
+                document.getElementById("cartCount");
+
+            if (cartCount) {
+
+                cartCount.textContent = count;
+
+            }
+
+        }
+
+
+        /* =====================================================
+                        OPEN CART
+        ===================================================== */
+
+        function openFurnitureCart() {
+
+            renderFurnitureCart();
+
+
+            new bootstrap.Modal(
+                document.getElementById(
+                    "furnitureCartModal"
+                )
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                        RENDER CART
+        ===================================================== */
+
+        function renderFurnitureCart() {
+
+            const body =
+                document.getElementById(
+                    "furnitureCartBody"
+                );
+
+            if (!body) return;
+
+
+            if (furnitureCart.length === 0) {
+
+                body.innerHTML = `
+
+            <div class="text-center p-4">
+
+                <h5>
+                    Your Cart is Empty 🛒
+                </h5>
+
+                <p>
+                    Add furniture products to your cart.
+                </p>
+
+            </div>
+
+        `;
+
+                return;
+
+            }
+
+
+            let total = 0;
+
+
+            body.innerHTML =
+                furnitureCart.map(item => {
+
+                    total +=
+                        item.price * item.quantity;
+
+
+                    return `
+
+                <div class="d-flex align-items-center border-bottom py-3">
+
+                    <img
+                        src="${item.image}"
+                        width="90"
+                        height="75"
+                        style="
+                            object-fit:cover;
+                            border-radius:5px;
+                        "
+                    >
+
+                    <div class="ms-3 flex-grow-1">
+
+                        <h6>
+                            ${item.name}
+                        </h6>
+
+                        <strong>
+                            ₹${item.price.toLocaleString("en-IN")}
+                        </strong>
+
+                        <div class="mt-2">
+
+                            <button
+                                class="btn btn-sm btn-secondary"
+                                onclick="changeFurnitureQuantity(${item.id}, -1)"
+                            >
+                                −
+                            </button>
+
+                            <span class="mx-2">
+                                ${item.quantity}
+                            </span>
+
+                            <button
+                                class="btn btn-sm btn-secondary"
+                                onclick="changeFurnitureQuantity(${item.id}, 1)"
+                            >
+                                +
+                            </button>
+
+                            <button
+                                class="btn btn-sm btn-danger ms-3"
+                                onclick="removeFromFurnitureCart(${item.id})"
+                            >
+                                Remove
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            `;
+
+                }).join("") +
+
+                `
+
+            <div class="text-end mt-4">
+
+                <h4>
+                    Total:
+                    ₹${total.toLocaleString("en-IN")}
+                </h4>
+
+                <button
+                    class="btn btn-warning mt-2"
+                    onclick="checkoutFurnitureCart()"
+                >
+                    Proceed to Checkout
+                </button>
+
+            </div>
+
+        `;
+
+        }
+
+
+        /* =====================================================
+                    CHANGE CART QUANTITY
+        ===================================================== */
+
+        function changeFurnitureQuantity(id, change) {
+
+            const item =
+                furnitureCart.find(
+                    item => item.id === id
+                );
+
+            if (!item) return;
+
+
+            item.quantity += change;
+
+
+            if (item.quantity <= 0) {
+
+                furnitureCart =
+                    furnitureCart.filter(
+                        item => item.id !== id
+                    );
+
+            }
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(furnitureCart)
+            );
+
+
+            updateCartCount();
+
+            renderFurnitureCart();
+
+        }
+
+
+        /* =====================================================
+                    REMOVE FROM CART
+        ===================================================== */
+
+        function removeFromFurnitureCart(id) {
+
+            furnitureCart =
+                furnitureCart.filter(
+                    item => item.id !== id
+                );
+
+
+            localStorage.setItem(
+                "shopkartCart",
+                JSON.stringify(furnitureCart)
+            );
+
+
+            updateCartCount();
+
+            renderFurnitureCart();
+
+            showToast("Removed from Cart");
+
+        }
+
+
+        /* =====================================================
+                        CHECKOUT
+        ===================================================== */
+
+        function checkoutFurnitureCart() {
+
+            if (furnitureCart.length === 0) {
+
+                showToast("Your cart is empty");
+
+                return;
+
+            }
+
+
+            alert(
+                "Checkout feature coming soon!"
+            );
+
+        }
+
+
+        /* =====================================================
+                            DETAILS
+        ===================================================== */
+
+        function showFurnitureDetails(id) {
+
+            const product =
+                furnitureProducts.find(
+                    p => p.id === id
+                );
+
+            if (!product) return;
+
+
+            document.getElementById(
+                "furnitureDetailsTitle"
+            ).textContent =
+                product.name;
+
+
+            document.getElementById(
+                "furnitureDetailsBody"
+            ).innerHTML = `
+
+        <div class="text-center">
+
+            <img
+                src="${product.image}"
+                style="
+                    width:220px;
+                    height:180px;
+                    object-fit:cover;
+                    border-radius:8px;
+                    margin-bottom:20px;
+                "
+            >
+
+        </div>
+
+        <h4>
+            ${product.name}
+        </h4>
+
+        <div class="rating mb-2">
+
+            ${"★".repeat(Math.floor(product.rating))}
+
+            ${product.rating}
+
+        </div>
+
+        <h4>
+            ₹${product.price.toLocaleString("en-IN")}
+        </h4>
+
+        <p class="text-muted mt-3">
+            ${product.description}
+        </p>
+
+        <button
+            class="btn btn-warning w-100"
+            onclick="addToFurnitureCart(${product.id})"
+        >
+            Add to Cart
+        </button>
+
+    `;
+
+
+            new bootstrap.Modal(
+                document.getElementById(
+                    "furnitureDetailsModal"
+                )
+            ).show();
+
+        }
+
+
+        /* =====================================================
+                            SEARCH
+        ===================================================== */
+
+        function getFurnitureSearchResults() {
+
+            const query =
+                document.getElementById(
+                    "furnitureSearch"
+                ).value.toLowerCase().trim();
+
+
+            if (!query) {
+
+                return furnitureProducts;
+
+            }
+
+
+            return furnitureProducts.filter(product =>
+
+                product.name
+                    .toLowerCase()
+                    .includes(query)
+
+                ||
+
+                product.description
+                    .toLowerCase()
+                    .includes(query)
+
+            );
+
+        }
+
+
+        function searchFurniture() {
+
+            const results =
+                getFurnitureSearchResults();
+
+            displayFurnitureProducts(results);
+
+        }
+
+
+        function handleFurnitureSearch(event) {
+
+            if (event.key === "Enter") {
+
+                searchFurniture();
+
+            }
+
+        }
+
+
+        /* =====================================================
+                            CONTACT
+        ===================================================== */
+
+        function showContact() {
+
+            new bootstrap.Modal(
+                document.getElementById(
+                    "contactModal"
+                )
+            ).show();
+
+        }
+
+
+        function sendContact() {
+
+            const name =
+                document.getElementById(
+                    "contactName"
+                ).value.trim();
+
+            const email =
+                document.getElementById(
+                    "contactEmail"
+                ).value.trim();
+
+            const message =
+                document.getElementById(
+                    "contactMessage"
+                ).value.trim();
+
+
+            if (!name || !email || !message) {
+
+                alert(
+                    "Please fill all fields."
+                );
+
+                return;
+
+            }
+
+
+            alert(
+                "Thank you! Your message has been sent."
+            );
+
+
+            document.getElementById(
+                "contactName"
+            ).value = "";
+
+            document.getElementById(
+                "contactEmail"
+            ).value = "";
+
+            document.getElementById(
+                "contactMessage"
+            ).value = "";
+
+        }
+
+
+        /* =====================================================
+                            TOAST
+        ===================================================== */
+
+        function showToast(message) {
+
+            const toast =
+                document.getElementById(
+                    "toastMessage"
+                );
+
+            if (!toast) return;
+
+
+            toast.textContent = message;
+
+            toast.style.display = "block";
+
+
+            setTimeout(() => {
+
+                toast.style.display = "none";
+
+            }, 2000);
+
+        }
+
+
+        /* =====================================================
+                            PAGE LOAD
+        ===================================================== */
+
+        document.addEventListener(
+            "DOMContentLoaded",
+            function () {
+
+                displayFurnitureProducts();
+
+                updateWishlistCount();
+
+                updateCartCount();
+
+                restoreWishlistButtons();
+
+            }
+        );
+
+
+    </script>
+
+</body>
+
+</html>
